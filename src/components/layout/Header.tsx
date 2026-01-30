@@ -3,22 +3,29 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, Mail, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-
-const navigation = [
-  { name: 'Acasă', href: '/' },
-  { name: 'Despre Noi', href: '/despre' },
-  { name: 'Servicii', href: '/servicii' },
-  { name: 'Blog', href: '/blog' },
-  { name: 'FAQ', href: '/faq' },
-  { name: 'Contact', href: '/contact' },
-];
-
+const navigation = [{
+  name: 'Acasă',
+  href: '/'
+}, {
+  name: 'Despre Noi',
+  href: '/despre'
+}, {
+  name: 'Servicii',
+  href: '/servicii'
+}, {
+  name: 'Blog',
+  href: '/blog'
+}, {
+  name: 'FAQ',
+  href: '/faq'
+}, {
+  name: 'Contact',
+  href: '/contact'
+}];
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-
-  return (
-    <header className="sticky top-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
+  return <header className="sticky top-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
       {/* Top bar */}
       <div className="gradient-hero">
         <div className="container-wide">
@@ -26,7 +33,7 @@ export default function Header() {
             <div className="hidden sm:flex items-center gap-6">
               <a href="tel:+40700000000" className="flex items-center gap-2 hover:text-primary-foreground transition-colors">
                 <Phone className="h-4 w-4" />
-                <span>+40 700 000 000</span>
+                <span>0755365650</span>
               </a>
               <a href="mailto:contact@alpha-insurance.ro" className="flex items-center gap-2 hover:text-primary-foreground transition-colors">
                 <Mail className="h-4 w-4" />
@@ -56,20 +63,9 @@ export default function Header() {
 
           {/* Desktop navigation */}
           <div className="hidden lg:flex items-center gap-1">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                className={cn(
-                  "px-4 py-2 text-sm font-medium rounded-lg transition-colors",
-                  location.pathname === item.href
-                    ? "bg-primary text-primary-foreground"
-                    : "text-foreground hover:bg-secondary"
-                )}
-              >
+            {navigation.map(item => <Link key={item.name} to={item.href} className={cn("px-4 py-2 text-sm font-medium rounded-lg transition-colors", location.pathname === item.href ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-secondary")}>
                 {item.name}
-              </Link>
-            ))}
+              </Link>)}
           </div>
 
           {/* CTA Button */}
@@ -80,48 +76,25 @@ export default function Header() {
           </div>
 
           {/* Mobile menu button */}
-          <button
-            type="button"
-            className="lg:hidden p-2 rounded-lg hover:bg-secondary"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
+          <button type="button" className="lg:hidden p-2 rounded-lg hover:bg-secondary" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
             <span className="sr-only">Deschide meniul</span>
-            {mobileMenuOpen ? (
-              <X className="h-6 w-6" aria-hidden="true" />
-            ) : (
-              <Menu className="h-6 w-6" aria-hidden="true" />
-            )}
+            {mobileMenuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
           </button>
         </div>
 
         {/* Mobile menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden pb-4 animate-fade-in">
+        {mobileMenuOpen && <div className="lg:hidden pb-4 animate-fade-in">
             <div className="flex flex-col gap-1">
-              {navigation.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.href}
-                  className={cn(
-                    "px-4 py-3 text-sm font-medium rounded-lg transition-colors",
-                    location.pathname === item.href
-                      ? "bg-primary text-primary-foreground"
-                      : "text-foreground hover:bg-secondary"
-                  )}
-                  onClick={() => setMobileMenuOpen(false)}
-                >
+              {navigation.map(item => <Link key={item.name} to={item.href} className={cn("px-4 py-3 text-sm font-medium rounded-lg transition-colors", location.pathname === item.href ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-secondary")} onClick={() => setMobileMenuOpen(false)}>
                   {item.name}
-                </Link>
-              ))}
+                </Link>)}
               <Button asChild className="mt-4 gradient-accent">
                 <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>
                   Solicită Ofertă
                 </Link>
               </Button>
             </div>
-          </div>
-        )}
+          </div>}
       </nav>
-    </header>
-  );
+    </header>;
 }
