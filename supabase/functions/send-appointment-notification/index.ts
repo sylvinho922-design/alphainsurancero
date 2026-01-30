@@ -142,7 +142,7 @@ const handler = async (req: Request): Promise<Response> => {
     `;
 
     const emailResult = await sendEmail(
-      ["appointments@alpha-insurance.ro"],
+      ["programari@alpha-insurance.ro"],
       `Programare Nouă: ${appointment.service} - ${appointment.name}`,
       companyEmailHtml
     );
@@ -189,12 +189,12 @@ const handler = async (req: Request): Promise<Response> => {
             
             <p>Dacă aveți întrebări, nu ezitați să ne contactați:</p>
             <ul>
-              <li>📞 Telefon: +40 700 000 000</li>
-              <li>📧 Email: contact@alpha-insurance.ro</li>
+              <li>📞 Telefon: +40 748 123 456</li>
+              <li>📧 Email: office@alpha-insurance.ro</li>
             </ul>
             
             <p style="text-align: center;">
-              <a href="tel:+40700000000" class="button">Sună Acum</a>
+              <a href="tel:+40748123456" class="button">Sună Acum</a>
             </p>
           </div>
           <div class="footer">

@@ -14,14 +14,14 @@ const contactInfo = [
   {
     icon: Phone,
     title: 'Telefon',
-    details: ['+40 700 000 000'],
-    action: 'tel:+40700000000',
+    details: ['+40 748 123 456'],
+    action: 'tel:+40748123456',
   },
   {
     icon: Mail,
     title: 'Email',
-    details: ['contact@alpha-insurance.ro', 'appointments@alpha-insurance.ro'],
-    action: 'mailto:contact@alpha-insurance.ro',
+    details: ['office@alpha-insurance.ro', 'programari@alpha-insurance.ro'],
+    action: 'mailto:office@alpha-insurance.ro',
   },
   {
     icon: MapPin,
@@ -400,9 +400,9 @@ export default function Contact() {
               size="lg" 
               className="gradient-gold text-primary font-semibold px-8 shadow-elevated"
             >
-              <a href="tel:+40700000000">
+              <a href="tel:+40748123456">
                 <Phone className="mr-2 h-5 w-5" />
-                Sună: +40 700 000 000
+                Sună: +40 748 123 456
               </a>
             </Button>
           </div>

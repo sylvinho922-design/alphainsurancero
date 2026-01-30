@@ -109,20 +109,20 @@ export default function Footer() {
             <ul className="space-y-4">
               <li>
                 <a 
-                  href="tel:+40700000000"
+                  href="tel:+40748123456"
                   className="flex items-start gap-3 text-primary-foreground/70 hover:text-primary-foreground transition-colors text-sm"
                 >
                   <Phone className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                  <span>+40 700 000 000</span>
+                  <span>+40 748 123 456</span>
                 </a>
               </li>
               <li>
                 <a 
-                  href="mailto:contact@alpha-insurance.ro"
+                  href="mailto:office@alpha-insurance.ro"
                   className="flex items-start gap-3 text-primary-foreground/70 hover:text-primary-foreground transition-colors text-sm"
                 >
                   <Mail className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                  <span>contact@alpha-insurance.ro</span>
+                  <span>office@alpha-insurance.ro</span>
                 </a>
               </li>
               <li className="flex items-start gap-3 text-primary-foreground/70 text-sm">
