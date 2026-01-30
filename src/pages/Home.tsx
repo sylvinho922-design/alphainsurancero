@@ -1,0 +1,341 @@
+import { Link } from 'react-router-dom';
+import { Shield, Car, FileCheck, Clock, Users, Award, ChevronRight, Phone, Star } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import Layout from '@/components/layout/Layout';
+import heroImage from '@/assets/hero-insurance.jpg';
+import rcaImage from '@/assets/rca-insurance.jpg';
+import cascoImage from '@/assets/casco-insurance.jpg';
+import teamImage from '@/assets/team-photo.jpg';
+
+const services = [
+  {
+    icon: FileCheck,
+    title: 'Asigurare RCA',
+    description: 'Asigurarea obligatorie de răspundere civilă auto pentru circulația pe drumurile publice din România.',
+    image: rcaImage,
+    href: '/servicii#rca',
+  },
+  {
+    icon: Car,
+    title: 'Asigurare CASCO',
+    description: 'Protecție completă pentru vehiculul tău împotriva furtului, daunelor și accidentelor.',
+    image: cascoImage,
+    href: '/servicii#casco',
+  },
+  {
+    icon: Shield,
+    title: 'Carte Verde',
+    description: 'Asigurare internațională pentru deplasări în străinătate cu autovehiculul.',
+    href: '/servicii#carte-verde',
+  },
+  {
+    icon: Clock,
+    title: 'Asistență Rutieră',
+    description: 'Suport 24/7 în caz de pană sau accident, oriunde în România.',
+    href: '/servicii#asistenta',
+  },
+];
+
+const stats = [
+  { value: '500+', label: 'Clienți Mulțumiți' },
+  { value: '4+', label: 'Ani de Experiență' },
+  { value: '1000+', label: 'Polițe Emise' },
+  { value: '24/7', label: 'Suport Clienți' },
+];
+
+const testimonials = [
+  {
+    name: 'Maria Ionescu',
+    role: 'Client RCA',
+    content: 'Servicii excelente și prețuri competitive. Am primit polița RCA în aceeași zi. Recomand cu încredere!',
+    rating: 5,
+  },
+  {
+    name: 'Andrei Popescu',
+    role: 'Client CASCO',
+    content: 'Profesionalism și promptitudine. Echipa Alpha Insurance m-a ajutat să aleg cea mai bună asigurare CASCO pentru mașina mea.',
+    rating: 5,
+  },
+  {
+    name: 'Elena Dumitrescu',
+    role: 'Client Carte Verde',
+    content: 'Am călătorit în toată Europa fără griji datorită Carté Verde de la Alpha Insurance. Mulțumesc pentru ajutor!',
+    rating: 5,
+  },
+];
+
+export default function Home() {
+  return (
+    <Layout>
+      {/* Hero Section */}
+      <section className="relative min-h-[90vh] flex items-center overflow-hidden">
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url(${heroImage})` }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-primary/95 via-primary/80 to-primary/40" />
+        </div>
+        
+        <div className="container-wide relative z-10 py-20">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/20 text-accent-foreground mb-6 animate-fade-in">
+              <Shield className="h-4 w-4" />
+              <span className="text-sm font-medium">Partenerul tău de încredere pentru asigurări auto</span>
+            </div>
+            
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-primary-foreground mb-6 animate-fade-in" style={{ animationDelay: '0.1s' }}>
+              Protejăm ceea ce contează pentru tine
+            </h1>
+            
+            <p className="text-xl text-primary-foreground/80 mb-8 animate-fade-in" style={{ animationDelay: '0.2s' }}>
+              Oferim soluții complete de asigurare auto: RCA, CASCO, Carte Verde și Asistență Rutieră. 
+              Prețuri competitive și servicii rapide de la experți în domeniu.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 animate-fade-in" style={{ animationDelay: '0.3s' }}>
+              <Button 
+                asChild 
+                size="lg" 
+                className="gradient-gold text-primary font-semibold px-8 shadow-elevated hover:shadow-xl transition-all"
+              >
+                <Link to="/contact">
+                  Solicită Ofertă Gratuită
+                  <ChevronRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+              <Button 
+                asChild 
+                variant="outline" 
+                size="lg" 
+                className="bg-primary-foreground/10 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/20"
+              >
+                <a href="tel:+40700000000">
+                  <Phone className="mr-2 h-5 w-5" />
+                  Sună Acum
+                </a>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Section */}
+      <section className="py-12 bg-card border-y border-border">
+        <div className="container-wide">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((stat, index) => (
+              <div 
+                key={stat.label} 
+                className="text-center animate-fade-in"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <div className="text-3xl md:text-4xl font-heading font-bold text-accent mb-2">
+                  {stat.value}
+                </div>
+                <div className="text-sm text-muted-foreground">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="section-padding bg-background">
+        <div className="container-wide">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
+              Serviciile Noastre
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Oferim o gamă completă de asigurări auto pentru a vă proteja pe drum și în afara lui.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {services.map((service, index) => (
+              <Card 
+                key={service.title}
+                className="group overflow-hidden border-border hover:border-accent/50 hover:shadow-card transition-all duration-300 animate-fade-in"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                {service.image && (
+                  <div className="relative h-48 overflow-hidden">
+                    <img 
+                      src={service.image} 
+                      alt={service.title}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
+                    <div className="absolute bottom-4 left-4">
+                      <div className="w-12 h-12 rounded-xl gradient-accent flex items-center justify-center shadow-lg">
+                        <service.icon className="h-6 w-6 text-accent-foreground" />
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <CardContent className={service.image ? "p-6" : "p-6 pt-8"}>
+                  {!service.image && (
+                    <div className="w-12 h-12 rounded-xl gradient-hero flex items-center justify-center shadow-lg mb-4">
+                      <service.icon className="h-6 w-6 text-primary-foreground" />
+                    </div>
+                  )}
+                  <h3 className="text-lg font-heading font-semibold text-foreground mb-2">
+                    {service.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {service.description}
+                  </p>
+                  <Link 
+                    to={service.href}
+                    className="inline-flex items-center text-sm font-medium text-accent hover:text-accent/80 transition-colors"
+                  >
+                    Află mai multe
+                    <ChevronRight className="ml-1 h-4 w-4" />
+                  </Link>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Preview */}
+      <section className="section-padding bg-secondary/30">
+        <div className="container-wide">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="relative">
+              <img 
+                src={teamImage} 
+                alt="Echipa Alpha Insurance" 
+                className="rounded-2xl shadow-elevated w-full"
+              />
+              <div className="absolute -bottom-6 -right-6 bg-card rounded-xl p-6 shadow-card hidden md:block">
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-full gradient-accent flex items-center justify-center">
+                    <Award className="h-7 w-7 text-accent-foreground" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-heading font-bold text-foreground">4+ Ani</div>
+                    <div className="text-sm text-muted-foreground">de Experiență</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
+                De ce să alegi Alpha Insurance?
+              </h2>
+              <p className="text-lg text-muted-foreground mb-6">
+                Suntem o echipă de profesioniști dedicați care oferă servicii de asigurare de înaltă calitate. 
+                Din 2021, am ajutat sute de clienți să găsească protecția potrivită pentru vehiculele lor.
+              </p>
+              
+              <ul className="space-y-4 mb-8">
+                {[
+                  'Consultanță personalizată gratuită',
+                  'Prețuri competitive de la mai mulți asigurători',
+                  'Procesare rapidă a polițelor',
+                  'Suport în caz de daune',
+                ].map((item, index) => (
+                  <li key={index} className="flex items-center gap-3">
+                    <div className="w-6 h-6 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0">
+                      <svg className="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                    <span className="text-foreground">{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Button asChild className="gradient-hero shadow-lg">
+                <Link to="/despre">
+                  Află Mai Multe Despre Noi
+                  <ChevronRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="section-padding bg-background">
+        <div className="container-wide">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
+              Ce Spun Clienții Noștri
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Satisfacția clienților este prioritatea noastră numărul unu.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {testimonials.map((testimonial, index) => (
+              <Card 
+                key={testimonial.name}
+                className="border-border hover:shadow-card transition-shadow animate-fade-in"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <CardContent className="p-6">
+                  <div className="flex gap-1 mb-4">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="h-5 w-5 fill-warning text-warning" />
+                    ))}
+                  </div>
+                  <p className="text-muted-foreground mb-6">"{testimonial.content}"</p>
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full gradient-hero flex items-center justify-center">
+                      <Users className="h-5 w-5 text-primary-foreground" />
+                    </div>
+                    <div>
+                      <div className="font-medium text-foreground">{testimonial.name}</div>
+                      <div className="text-sm text-muted-foreground">{testimonial.role}</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="section-padding gradient-hero">
+        <div className="container-wide text-center">
+          <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
+            Pregătit să îți Protejezi Vehiculul?
+          </h2>
+          <p className="text-xl text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
+            Contactează-ne astăzi pentru o ofertă personalizată. Consultanță gratuită și fără obligații.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button 
+              asChild 
+              size="lg" 
+              className="gradient-gold text-primary font-semibold px-8 shadow-elevated hover:shadow-xl transition-all"
+            >
+              <Link to="/contact">
+                Programează o Consultație
+                <ChevronRight className="ml-2 h-5 w-5" />
+              </Link>
+            </Button>
+            <Button 
+              asChild 
+              variant="outline" 
+              size="lg" 
+              className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+            >
+              <Link to="/servicii">
+                Vezi Toate Serviciile
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
