@@ -42,7 +42,8 @@ export default function Contact() {
     service: '',
     preferredDate: '',
     preferredTime: '',
-    message: ''
+    message: '',
+    website: '' // Honeypot field - should remain empty
   });
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const {
@@ -87,7 +88,7 @@ export default function Contact() {
         throw new Error('Nu s-a putut salva programarea');
       }
 
-      // Send email notification
+      // Send email notification (includes honeypot for bot detection)
       const {
         error: emailError
       } = await supabase.functions.invoke('send-appointment-notification', {
@@ -98,7 +99,8 @@ export default function Contact() {
           service: formData.service,
           preferredDate: formData.preferredDate,
           preferredTime: formData.preferredTime,
-          message: formData.message
+          message: formData.message,
+          website: formData.website // Honeypot field
         }
       });
       if (emailError) {
@@ -113,7 +115,8 @@ export default function Contact() {
         service: '',
         preferredDate: '',
         preferredTime: '',
-        message: ''
+        message: '',
+        website: ''
       });
       toast({
         title: 'Cerere trimisă cu succes!',
@@ -252,7 +255,21 @@ export default function Contact() {
 
                       <div className="space-y-2">
                         <Label htmlFor="message">Mesaj (opțional)</Label>
-                        <Textarea id="message" name="message" placeholder="Detalii suplimentare despre cererea ta..." value={formData.message} onChange={handleChange} rows={4} />
+                        <Textarea id="message" name="message" placeholder="Detalii suplimentare despre cererea ta..." value={formData.message} onChange={handleChange} rows={4} maxLength={1000} />
+                      </div>
+
+                      {/* Honeypot field - hidden from real users, filled by bots */}
+                      <div className="absolute -left-[9999px] opacity-0 h-0 overflow-hidden" aria-hidden="true">
+                        <Label htmlFor="website">Website</Label>
+                        <Input 
+                          id="website" 
+                          name="website" 
+                          type="text" 
+                          value={formData.website} 
+                          onChange={handleChange} 
+                          tabIndex={-1} 
+                          autoComplete="off"
+                        />
                       </div>
 
                       <Button type="submit" className="w-full gradient-accent shadow-lg" disabled={isSubmitting}>
