@@ -175,7 +175,7 @@ export default function Home() {
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative">
-              <img alt="Echipa Alpha Insurance" className="rounded-2xl shadow-elevated w-full" src="/lovable-uploads/451a0140-7958-4c37-a1a9-46e4ed8310c2.png" />
+              <img alt="Echipa Alpha Insurance" className="rounded-2xl shadow-elevated w-full" src="/lovable-uploads/f0438e29-5703-48e1-8728-6fa1c24ce889.jpg" />
               <div className="absolute -bottom-6 -right-6 bg-card rounded-xl p-6 shadow-card hidden md:block">
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-full gradient-accent flex items-center justify-center">
