@@ -1,0 +1,356 @@
+import { useState } from 'react';
+import { Phone, Mail, MapPin, Clock, Send, Calendar, CheckCircle } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
+import Layout from '@/components/layout/Layout';
+
+const contactInfo = [
+  {
+    icon: Phone,
+    title: 'Telefon',
+    details: ['+40 700 000 000'],
+    action: 'tel:+40700000000',
+  },
+  {
+    icon: Mail,
+    title: 'Email',
+    details: ['contact@alpha-insurance.ro', 'appointments@alpha-insurance.ro'],
+    action: 'mailto:contact@alpha-insurance.ro',
+  },
+  {
+    icon: MapPin,
+    title: 'Adresă',
+    details: ['Nr. 76, Sat Casin', 'Județul Bacău, 607090', 'România'],
+  },
+  {
+    icon: Clock,
+    title: 'Program',
+    details: ['Luni - Vineri: 09:00 - 18:00', 'Sâmbătă: 10:00 - 14:00', 'Duminică: Închis'],
+  },
+];
+
+const serviceOptions = [
+  'Asigurare RCA',
+  'Asigurare CASCO',
+  'Carte Verde',
+  'Asistență Rutieră',
+  'Consultanță Generală',
+  'Altele',
+];
+
+export default function Contact() {
+  const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    service: '',
+    preferredDate: '',
+    preferredTime: '',
+    message: '',
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleServiceChange = (value: string) => {
+    setFormData((prev) => ({ ...prev, service: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    // Simulate form submission
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+
+    // In a real app, this would send to a backend/email service
+    console.log('Form submitted:', formData);
+    
+    setFormSubmitted(true);
+    setIsSubmitting(false);
+    
+    toast({
+      title: 'Cerere trimisă cu succes!',
+      description: 'Vă vom contacta în cel mai scurt timp pentru a confirma programarea.',
+    });
+  };
+
+  return (
+    <Layout>
+      {/* Hero Section */}
+      <section className="gradient-hero section-padding">
+        <div className="container-wide">
+          <div className="max-w-3xl mx-auto text-center">
+            <h1 className="text-4xl md:text-5xl font-heading font-bold text-primary-foreground mb-6">
+              Contactează-ne
+            </h1>
+            <p className="text-xl text-primary-foreground/80">
+              Suntem aici să te ajutăm. Programează o consultație sau trimite-ne un mesaj.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Info Cards */}
+      <section className="py-12 bg-card border-b border-border">
+        <div className="container-wide">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {contactInfo.map((info, index) => (
+              <Card 
+                key={info.title}
+                className="border-border hover:shadow-card transition-shadow animate-fade-in"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <CardContent className="p-6 text-center">
+                  <div className="w-12 h-12 rounded-xl gradient-accent flex items-center justify-center mx-auto mb-4">
+                    <info.icon className="h-6 w-6 text-accent-foreground" />
+                  </div>
+                  <h3 className="font-heading font-semibold text-foreground mb-2">{info.title}</h3>
+                  {info.details.map((detail, i) => (
+                    <p key={i} className="text-sm text-muted-foreground">
+                      {info.action && i === 0 ? (
+                        <a href={info.action} className="hover:text-accent transition-colors">
+                          {detail}
+                        </a>
+                      ) : (
+                        detail
+                      )}
+                    </p>
+                  ))}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Form & Map */}
+      <section className="section-padding bg-background">
+        <div className="container-wide">
+          <div className="grid lg:grid-cols-2 gap-12">
+            {/* Appointment Form */}
+            <div>
+              <Card className="border-border shadow-card">
+                <CardHeader>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-10 h-10 rounded-lg gradient-hero flex items-center justify-center">
+                      <Calendar className="h-5 w-5 text-primary-foreground" />
+                    </div>
+                    <CardTitle className="text-2xl font-heading">Programează o Consultație</CardTitle>
+                  </div>
+                  <CardDescription>
+                    Completează formularul de mai jos și te vom contacta pentru a confirma programarea.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {formSubmitted ? (
+                    <div className="text-center py-8 animate-fade-in">
+                      <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
+                        <CheckCircle className="h-8 w-8 text-success" />
+                      </div>
+                      <h3 className="text-xl font-heading font-semibold text-foreground mb-2">
+                        Mulțumim pentru mesaj!
+                      </h3>
+                      <p className="text-muted-foreground mb-6">
+                        Am primit cererea ta și te vom contacta în curând pentru confirmare.
+                      </p>
+                      <Button onClick={() => setFormSubmitted(false)} variant="outline">
+                        Trimite alt mesaj
+                      </Button>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="name">Nume complet *</Label>
+                          <Input
+                            id="name"
+                            name="name"
+                            placeholder="Ion Popescu"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="phone">Telefon *</Label>
+                          <Input
+                            id="phone"
+                            name="phone"
+                            type="tel"
+                            placeholder="+40 7XX XXX XXX"
+                            value={formData.phone}
+                            onChange={handleChange}
+                            required
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="email">Email *</Label>
+                        <Input
+                          id="email"
+                          name="email"
+                          type="email"
+                          placeholder="email@exemplu.ro"
+                          value={formData.email}
+                          onChange={handleChange}
+                          required
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="service">Serviciu dorit *</Label>
+                        <Select onValueChange={handleServiceChange} required>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Selectează serviciul" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {serviceOptions.map((option) => (
+                              <SelectItem key={option} value={option}>
+                                {option}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="preferredDate">Data preferată</Label>
+                          <Input
+                            id="preferredDate"
+                            name="preferredDate"
+                            type="date"
+                            value={formData.preferredDate}
+                            onChange={handleChange}
+                            min={new Date().toISOString().split('T')[0]}
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="preferredTime">Ora preferată</Label>
+                          <Select>
+                            <SelectTrigger>
+                              <SelectValue placeholder="Selectează ora" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'].map((time) => (
+                                <SelectItem key={time} value={time}>
+                                  {time}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="message">Mesaj (opțional)</Label>
+                        <Textarea
+                          id="message"
+                          name="message"
+                          placeholder="Detalii suplimentare despre cererea ta..."
+                          value={formData.message}
+                          onChange={handleChange}
+                          rows={4}
+                        />
+                      </div>
+
+                      <Button 
+                        type="submit" 
+                        className="w-full gradient-accent shadow-lg" 
+                        disabled={isSubmitting}
+                      >
+                        {isSubmitting ? (
+                          'Se trimite...'
+                        ) : (
+                          <>
+                            <Send className="mr-2 h-5 w-5" />
+                            Trimite Cererea
+                          </>
+                        )}
+                      </Button>
+
+                      <p className="text-xs text-muted-foreground text-center">
+                        Prin trimiterea acestui formular, sunteți de acord cu{' '}
+                        <a href="/confidentialitate" className="text-accent hover:underline">
+                          Politica de Confidențialitate
+                        </a>
+                        .
+                      </p>
+                    </form>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Google Maps */}
+            <div>
+              <Card className="border-border shadow-card h-full">
+                <CardHeader>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="w-10 h-10 rounded-lg gradient-hero flex items-center justify-center">
+                      <MapPin className="h-5 w-5 text-primary-foreground" />
+                    </div>
+                    <CardTitle className="text-2xl font-heading">Locația Noastră</CardTitle>
+                  </div>
+                  <CardDescription>
+                    Ne găsiți în Sat Casin, Județul Bacău. Vizitați-ne pentru consultanță personalizată.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="p-0">
+                  <div className="aspect-square lg:aspect-auto lg:h-[500px] w-full rounded-b-lg overflow-hidden">
+                    <iframe
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2747.0!2d26.4!3d46.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDbCsDE4JzAwLjAiTiAyNsKwMjQnMDAuMCJF!5e0!3m2!1sen!2sro!4v1234567890"
+                      width="100%"
+                      height="100%"
+                      style={{ border: 0 }}
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      title="Alpha Insurance Location"
+                    />
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Contact CTA */}
+      <section className="section-padding gradient-hero">
+        <div className="container-wide">
+          <div className="max-w-3xl mx-auto text-center">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
+              Preferi să Vorbești Direct?
+            </h2>
+            <p className="text-xl text-primary-foreground/80 mb-8">
+              Suntem disponibili telefonic în timpul programului de lucru pentru orice întrebări.
+            </p>
+            <Button 
+              asChild 
+              size="lg" 
+              className="gradient-gold text-primary font-semibold px-8 shadow-elevated"
+            >
+              <a href="tel:+40700000000">
+                <Phone className="mr-2 h-5 w-5" />
+                Sună: +40 700 000 000
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </Layout>
+  );
+}
