@@ -17,8 +17,8 @@ const contactInfo = [{
 }, {
   icon: Mail,
   title: 'Email',
-  details: ['office@alpha-insurance.ro', 'programari@alpha-insurance.ro'],
-  action: 'mailto:office@alpha-insurance.ro'
+  details: ['officeautototalplus@gmail.com', 'programari@alpha-insurance.ro'],
+  action: 'mailto:officeautototalplus@gmail.com'
 }, {
   icon: MapPin,
   title: 'Adresă',
@@ -158,7 +158,7 @@ export default function Contact() {
                   </div>
                   <h3 className="font-heading font-semibold text-foreground mb-2">{info.title}</h3>
                   {info.details.map((detail, i) => <p key={i} className="text-sm text-muted-foreground">
-                      {info.action && i === 0 ? <a href={info.action} className="hover:text-accent transition-colors">officeautototalplus@gmail.com{detail}
+                      {info.action && i === 0 ? <a href={info.action} className="hover:text-accent transition-colors">{detail}
                         </a> : detail}
                     </p>)}
                 </CardContent>
