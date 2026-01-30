@@ -28,6 +28,18 @@ const faqCategories = [
         question: 'Pot plăti polița RCA în rate?',
         answer: 'Da, oferim posibilitatea de plată în rate pentru polițele RCA. Contactați-ne pentru detalii despre opțiunile disponibile și condițiile aplicabile.',
       },
+      {
+        question: 'Ce se întâmplă dacă îmi expiră polița RCA?',
+        answer: 'Circulația fără RCA valabilă este ilegală și se pedepsește cu amendă între 1.000 și 2.000 lei, plus reținerea certificatului de înmatriculare. În caz de accident, veți fi responsabil personal pentru toate daunele cauzate.',
+      },
+      {
+        question: 'Pot transfera polița RCA la un alt vehicul?',
+        answer: 'Nu, polița RCA este legată de vehiculul specific pentru care a fost emisă. Dacă vindeți mașina, puteți solicita rezilierea poliței și rambursarea pro-rata a primei neconsumate.',
+      },
+      {
+        question: 'Ce înseamnă clasa Bonus-Malus?',
+        answer: 'Sistemul Bonus-Malus recompensează sau penalizează șoferii în funcție de istoricul de daune. Clasa B0 este punctul de plecare, cu reduceri până la B14 pentru șoferi fără daune și majorări până la M8 pentru cei cu daune frecvente.',
+      },
     ],
   },
   {
@@ -49,6 +61,22 @@ const faqCategories = [
         question: 'Ce este franșiza la CASCO?',
         answer: 'Franșiza este suma pe care o suportați dumneavoastră în caz de daună. De exemplu, cu o franșiză de 500 lei și o daună de 2000 lei, asigurătorul va plăti 1500 lei. O franșiză mai mare înseamnă o primă mai mică.',
       },
+      {
+        question: 'Pot alege service-ul pentru reparații?',
+        answer: 'Depinde de tipul poliței. La variantele premium, puteți alege orice service autorizat. La variantele standard, asigurătorul poate indica service-uri partenere pentru a beneficia de prețuri negociate.',
+      },
+      {
+        question: 'CASCO acoperă și accesoriile montate ulterior?',
+        answer: 'Da, dar trebuie declarate și evaluate separat la încheierea poliței. Accesoriile nedeclarate (sistem audio premium, jante speciale, etc.) nu vor fi acoperite în caz de daună sau furt.',
+      },
+      {
+        question: 'Ce excluderi are polița CASCO?',
+        answer: 'Excluderile comune includ: daune cauzate în stare de ebrietate, cursele ilegale, utilizarea comercială nedeclarată, uzura normală, defecțiuni mecanice, și daune intenționate.',
+      },
+      {
+        question: 'Cum se calculează suma asigurată CASCO?',
+        answer: 'Suma asigurată se bazează pe valoarea de piață a vehiculului la momentul încheierii poliței. Poate fi o valoare fixă sau o valoare reală (care scade în timp). Vă recomandăm să alegeți varianta potrivită nevoilor dvs.',
+      },
     ],
   },
   {
@@ -66,6 +94,18 @@ const faqCategories = [
         question: 'Cât costă Cartea Verde?',
         answer: 'Costul Carții Verzi depinde de durata călătoriei și de țara de destinație. Prețurile încep de la aproximativ 50 lei pentru o perioadă scurtă. Contactați-ne pentru o ofertă personalizată.',
       },
+      {
+        question: 'Pentru ce țări am nevoie de Carte Verde?',
+        answer: 'Cartea Verde este necesară pentru: Albania, Azerbaijan, Belarus, Bosnia-Herzegovina, Iran, Israel, Macedonia de Nord, Maroc, Moldova, Muntenegru, Rusia, Serbia, Tunisia, Turcia, Ucraina și altele.',
+      },
+      {
+        question: 'Cât timp este valabilă Cartea Verde?',
+        answer: 'Cartea Verde poate fi emisă pentru perioade de la 15 zile până la 12 luni, în funcție de nevoile dvs. Vă recomandăm să alegeți o perioadă care să acopere întreaga durată a călătoriei.',
+      },
+      {
+        question: 'Ce fac dacă am un accident în străinătate?',
+        answer: 'Contactați imediat autoritățile locale și completați constatarea amiabilă. Păstrați toate documentele și contactați-ne pentru asistență. Cartea Verde conține numerele de telefon ale birourilor naționale din fiecare țară.',
+      },
     ],
   },
   {
@@ -82,6 +122,64 @@ const faqCategories = [
       {
         question: 'Ce este decontarea directă?',
         answer: 'Decontarea directă vă permite să cereți despăgubirea direct de la propriul asigurător RCA, chiar dacă nu sunteți vinovat. Asigurătorul dumneavoastră va recupera apoi suma de la asigurătorul vinovatului.',
+      },
+      {
+        question: 'Ce documente sunt necesare pentru dosar de daună?',
+        answer: 'Aveți nevoie de: constatarea amiabilă sau procesul-verbal de la poliție, copii ale documentelor vehiculului și ale permisului, fotografii ale daunelor, facturi pentru reparații (dacă este cazul), și declarația de daună completată.',
+      },
+      {
+        question: 'Pot alege între reparație și despăgubire în bani?',
+        answer: 'În general, asigurătorul decide metoda de despăgubire. Pentru CASCO, unele polițe permit alegerea. Pentru RCA, dacă reparația nu este economică (daună totală), veți primi contravaloarea vehiculului.',
+      },
+      {
+        question: 'Ce este dauna totală?',
+        answer: 'Dauna totală se declară când costul reparațiilor depășește un anumit procent din valoarea vehiculului (de obicei 70-75%). În acest caz, veți primi o despăgubire egală cu valoarea vehiculului înainte de accident, minus franșiza.',
+      },
+      {
+        question: 'Cum contest o decizie de despăgubire?',
+        answer: 'Dacă nu sunteți de acord cu evaluarea, puteți solicita o reevaluare, puteți face o plângere la ASF (Autoritatea de Supraveghere Financiară), sau puteți apela la instanță. Vă recomandăm să ne contactați mai întâi pentru consiliere.',
+      },
+    ],
+  },
+  {
+    name: 'Asigurări de Călătorie',
+    faqs: [
+      {
+        question: 'Ce acoperă o asigurare de călătorie?',
+        answer: 'Asigurarea de călătorie acoperă: cheltuieli medicale de urgență, repatriere, anularea călătoriei, pierderea bagajelor, întârzieri de zbor, și răspundere civilă în străinătate.',
+      },
+      {
+        question: 'Am nevoie de asigurare de călătorie în UE?',
+        answer: 'Cardul European de Sănătate oferă acoperire de bază în UE, dar nu include repatriere, anulări sau pierdere bagaje. O asigurare de călătorie oferă protecție completă și este recomandată.',
+      },
+      {
+        question: 'Cât costă o asigurare de călătorie?',
+        answer: 'Prețul depinde de destinație, durată, vârstă și nivel de acoperire. Pentru o săptămână în Europa, prețurile încep de la 30-50 lei. Destinațiile cu costuri medicale mari (SUA, Japonia) necesită prime mai mari.',
+      },
+      {
+        question: 'Ce fac dacă am o urgență medicală în străinătate?',
+        answer: 'Contactați imediat linia de asistență 24/7 indicată pe poliță. Aceștia vă vor îndruma către spitale partenere și vor gestiona costurile direct. Păstrați toate documentele medicale pentru dosar.',
+      },
+    ],
+  },
+  {
+    name: 'Plăți și Documente',
+    faqs: [
+      {
+        question: 'Ce metode de plată acceptați?',
+        answer: 'Acceptăm plăți prin: transfer bancar, card bancar (online sau la sediu), numerar la sediu, și plată în rate pentru anumite produse. Contactați-ne pentru detalii despre opțiunile disponibile.',
+      },
+      {
+        question: 'Pot primi polița în format electronic?',
+        answer: 'Da, toate polițele pot fi emise în format electronic (PDF) și trimise pe email. Polițele electronice au aceeași valabilitate legală ca cele pe hârtie.',
+      },
+      {
+        question: 'Cum îmi reînnoiesc polița?',
+        answer: 'Vă vom contacta cu 30 de zile înainte de expirare cu o ofertă de reînnoire. Puteți reînnoi online, telefonic sau la sediul nostru. Reînnoirea anticipată asigură continuitatea acoperirii.',
+      },
+      {
+        question: 'Pot anula o poliță după ce am încheiat-o?',
+        answer: 'Da, conform legii aveți dreptul de retragere în 14 zile de la încheierea contractului. După această perioadă, anularea este posibilă în anumite condiții, cu rambursarea pro-rata a primei.',
       },
     ],
   },
