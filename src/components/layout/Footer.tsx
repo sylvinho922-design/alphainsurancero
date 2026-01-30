@@ -118,11 +118,11 @@ export default function Footer() {
               </li>
               <li>
                 <a 
-                  href="mailto:office@alpha-insurance.ro"
+                  href="mailto:officeautototalplus@gmail.com"
                   className="flex items-start gap-3 text-primary-foreground/70 hover:text-primary-foreground transition-colors text-sm"
                 >
                   <Mail className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                  <span>office@alpha-insurance.ro</span>
+                  <span>officeautototalplus@gmail.com</span>
                 </a>
               </li>
               <li className="flex items-start gap-3 text-primary-foreground/70 text-sm">
