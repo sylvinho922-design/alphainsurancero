@@ -1,12 +1,25 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
+
+// Allowed services whitelist
+const ALLOWED_SERVICES = [
+  'Asigurare RCA',
+  'Asigurare CASCO', 
+  'Carte Verde',
+  'Asistență Rutieră',
+  'Consultanță Generală',
+  'Altele'
+];
 
 interface AppointmentRequest {
   name: string;
@@ -16,6 +29,64 @@ interface AppointmentRequest {
   preferredDate?: string;
   preferredTime?: string;
   message?: string;
+  website?: string; // Honeypot field - should be empty
+}
+
+// Input validation functions
+function validateEmail(email: string): boolean {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailRegex.test(email) && email.length <= 255;
+}
+
+function validatePhone(phone: string): boolean {
+  // Accept Romanian phone formats: +40XXXXXXXXX, 07XXXXXXXX, or international formats
+  const phoneRegex = /^(\+40|0040|0)?[0-9]{9,10}$/;
+  return phoneRegex.test(phone.replace(/[\s\-]/g, ''));
+}
+
+function validateName(name: string): boolean {
+  return name.length >= 2 && name.length <= 100;
+}
+
+function validateService(service: string): boolean {
+  return ALLOWED_SERVICES.includes(service);
+}
+
+function validateMessage(message: string | undefined): boolean {
+  return !message || message.length <= 1000;
+}
+
+function escapeHtml(text: string): string {
+  const htmlEntities: Record<string, string> = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  };
+  return text.replace(/[&<>"']/g, (char) => htmlEntities[char] || char);
+}
+
+// Simple in-memory rate limiting (resets on function cold start)
+const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
+const RATE_LIMIT = 3; // Max 3 requests per window
+const RATE_WINDOW = 3600000; // 1 hour in milliseconds
+
+function checkRateLimit(identifier: string): boolean {
+  const now = Date.now();
+  const record = rateLimitMap.get(identifier);
+  
+  if (!record || now > record.resetTime) {
+    rateLimitMap.set(identifier, { count: 1, resetTime: now + RATE_WINDOW });
+    return true;
+  }
+  
+  if (record.count >= RATE_LIMIT) {
+    return false;
+  }
+  
+  record.count++;
+  return true;
 }
 
 async function sendEmail(to: string[], subject: string, html: string): Promise<{ id?: string; error?: string }> {
@@ -36,7 +107,7 @@ async function sendEmail(to: string[], subject: string, html: string): Promise<{
   const data = await response.json();
   if (!response.ok) {
     console.error("Resend API error:", data);
-    return { error: data.message || "Failed to send email" };
+    return { error: "Failed to send email" };
   }
   return { id: data.id };
 }
@@ -48,18 +119,103 @@ const handler = async (req: Request): Promise<Response> => {
 
   try {
     if (!RESEND_API_KEY) {
-      throw new Error("RESEND_API_KEY is not configured");
+      console.error("RESEND_API_KEY is not configured");
+      throw new Error("Serviciul de email nu este disponibil momentan.");
+    }
+
+    // Get client IP for rate limiting
+    const clientIp = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || 
+                     req.headers.get("cf-connecting-ip") || 
+                     "unknown";
+    
+    // Check rate limit
+    if (!checkRateLimit(clientIp)) {
+      console.warn(`Rate limit exceeded for IP: ${clientIp}`);
+      return new Response(
+        JSON.stringify({ 
+          success: false, 
+          error: "Prea multe cereri. Vă rugăm să încercați din nou mai târziu." 
+        }),
+        {
+          status: 429,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
     }
 
     const appointment: AppointmentRequest = await req.json();
-    console.log("Received appointment request:", appointment);
+    console.log("Received appointment request from IP:", clientIp);
 
-    if (!appointment.name || !appointment.email || !appointment.phone || !appointment.service) {
-      throw new Error("Lipsesc câmpuri obligatorii");
+    // Check honeypot field - bots will fill this
+    if (appointment.website) {
+      console.warn("Honeypot triggered - likely bot submission");
+      // Return success to not alert the bot, but don't process
+      return new Response(
+        JSON.stringify({ success: true, message: "Programarea a fost înregistrată." }),
+        {
+          status: 200,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
     }
 
-    const formattedDate = appointment.preferredDate 
-      ? new Date(appointment.preferredDate).toLocaleDateString('ro-RO', {
+    // Validate required fields presence
+    if (!appointment.name || !appointment.email || !appointment.phone || !appointment.service) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Lipsesc câmpuri obligatorii." }),
+        {
+          status: 400,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
+    }
+
+    // Validate input formats
+    const validationErrors: string[] = [];
+    
+    if (!validateName(appointment.name)) {
+      validationErrors.push("Numele trebuie să aibă între 2 și 100 de caractere.");
+    }
+    
+    if (!validateEmail(appointment.email)) {
+      validationErrors.push("Adresa de email nu este validă.");
+    }
+    
+    if (!validatePhone(appointment.phone)) {
+      validationErrors.push("Numărul de telefon nu este valid.");
+    }
+    
+    if (!validateService(appointment.service)) {
+      validationErrors.push("Serviciul selectat nu este valid.");
+    }
+    
+    if (!validateMessage(appointment.message)) {
+      validationErrors.push("Mesajul nu poate depăși 1000 de caractere.");
+    }
+
+    if (validationErrors.length > 0) {
+      return new Response(
+        JSON.stringify({ success: false, error: validationErrors.join(" ") }),
+        {
+          status: 400,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
+    }
+
+    // Sanitize inputs for HTML output
+    const sanitizedAppointment = {
+      name: escapeHtml(appointment.name.trim()),
+      email: escapeHtml(appointment.email.trim().toLowerCase()),
+      phone: escapeHtml(appointment.phone.trim()),
+      service: escapeHtml(appointment.service),
+      preferredDate: appointment.preferredDate,
+      preferredTime: appointment.preferredTime ? escapeHtml(appointment.preferredTime) : undefined,
+      message: appointment.message ? escapeHtml(appointment.message.trim()) : undefined
+    };
+
+    const formattedDate = sanitizedAppointment.preferredDate 
+      ? new Date(sanitizedAppointment.preferredDate).toLocaleDateString('ro-RO', {
           weekday: 'long',
           year: 'numeric',
           month: 'long',
@@ -94,24 +250,24 @@ const handler = async (req: Request): Promise<Response> => {
           <div class="content">
             <div class="highlight">
               <div class="label">Serviciu Solicitat</div>
-              <div class="value" style="font-size: 18px; font-weight: 600;">${appointment.service}</div>
+              <div class="value" style="font-size: 18px; font-weight: 600;">${sanitizedAppointment.service}</div>
             </div>
             
             <h3 style="margin-top: 25px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">Informații Client</h3>
             
             <div class="field">
               <div class="label">Nume Complet</div>
-              <div class="value">${appointment.name}</div>
+              <div class="value">${sanitizedAppointment.name}</div>
             </div>
             
             <div class="field">
               <div class="label">Email</div>
-              <div class="value"><a href="mailto:${appointment.email}">${appointment.email}</a></div>
+              <div class="value"><a href="mailto:${sanitizedAppointment.email}">${sanitizedAppointment.email}</a></div>
             </div>
             
             <div class="field">
               <div class="label">Telefon</div>
-              <div class="value"><a href="tel:${appointment.phone}">${appointment.phone}</a></div>
+              <div class="value"><a href="tel:${sanitizedAppointment.phone}">${sanitizedAppointment.phone}</a></div>
             </div>
             
             <h3 style="margin-top: 25px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px;">Detalii Programare</h3>
@@ -123,13 +279,13 @@ const handler = async (req: Request): Promise<Response> => {
             
             <div class="field">
               <div class="label">Ora Preferată</div>
-              <div class="value">${appointment.preferredTime || 'Nespecificată'}</div>
+              <div class="value">${sanitizedAppointment.preferredTime || 'Nespecificată'}</div>
             </div>
             
-            ${appointment.message ? `
+            ${sanitizedAppointment.message ? `
             <div class="field">
               <div class="label">Mesaj Adițional</div>
-              <div class="value" style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">${appointment.message}</div>
+              <div class="value" style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0;">${sanitizedAppointment.message}</div>
             </div>
             ` : ''}
           </div>
@@ -143,7 +299,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const emailResult = await sendEmail(
       ["programari@alpha-insurance.ro"],
-      `Programare Nouă: ${appointment.service} - ${appointment.name}`,
+      `Programare Nouă: ${sanitizedAppointment.service} - ${sanitizedAppointment.name}`,
       companyEmailHtml
     );
 
@@ -174,23 +330,23 @@ const handler = async (req: Request): Promise<Response> => {
             <h1 style="margin: 0;">✅ Mulțumim pentru cerere!</h1>
           </div>
           <div class="content">
-            <p>Dragă ${appointment.name},</p>
+            <p>Dragă ${sanitizedAppointment.name},</p>
             
-            <p>Vă mulțumim că ați ales Alpha Insurance. Am primit cererea dumneavoastră de programare pentru <strong>${appointment.service}</strong>.</p>
+            <p>Vă mulțumim că ați ales Alpha Insurance. Am primit cererea dumneavoastră de programare pentru <strong>${sanitizedAppointment.service}</strong>.</p>
             
             <p>Un reprezentant al echipei noastre vă va contacta în cel mai scurt timp pentru a confirma detaliile programării.</p>
             
             <p><strong>Detalii cerere:</strong></p>
             <ul>
-              <li>Serviciu: ${appointment.service}</li>
+              <li>Serviciu: ${sanitizedAppointment.service}</li>
               <li>Data preferată: ${formattedDate}</li>
-              <li>Ora preferată: ${appointment.preferredTime || 'Nespecificată'}</li>
+              <li>Ora preferată: ${sanitizedAppointment.preferredTime || 'Nespecificată'}</li>
             </ul>
             
             <p>Dacă aveți întrebări, nu ezitați să ne contactați:</p>
             <ul>
               <li>📞 Telefon: +40 748 123 456</li>
-              <li>📧 Email: office@alpha-insurance.ro</li>
+              <li>📧 Email: officeautototalplus@gmail.com</li>
             </ul>
             
             <p style="text-align: center;">
@@ -207,7 +363,7 @@ const handler = async (req: Request): Promise<Response> => {
     `;
 
     const confirmationResult = await sendEmail(
-      [appointment.email],
+      [sanitizedAppointment.email],
       "Confirmare Programare - Alpha Insurance",
       clientEmailHtml
     );
