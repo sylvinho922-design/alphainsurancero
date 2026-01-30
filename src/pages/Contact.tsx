@@ -84,7 +84,7 @@ export default function Contact() {
         message: formData.message || null
       });
       if (dbError) {
-        console.error('Database error:', dbError);
+        if (import.meta.env.DEV) console.error('Database error:', dbError);
         throw new Error('Nu s-a putut salva programarea');
       }
 
@@ -104,7 +104,7 @@ export default function Contact() {
         }
       });
       if (emailError) {
-        console.error('Email notification error:', emailError);
+        if (import.meta.env.DEV) console.error('Email notification error:', emailError);
         // Don't throw - appointment is saved, email failed
       }
       setFormSubmitted(true);
@@ -123,7 +123,7 @@ export default function Contact() {
         description: 'Vă vom contacta în cel mai scurt timp pentru a confirma programarea.'
       });
     } catch (error) {
-      console.error('Form submission error:', error);
+      if (import.meta.env.DEV) console.error('Form submission error:', error);
       toast({
         title: 'Eroare',
         description: 'A apărut o eroare la trimiterea cererii. Vă rugăm să încercați din nou.',
