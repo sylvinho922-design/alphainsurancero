@@ -37,7 +37,7 @@ export default function Header() {
               </a>
               <a href="mailto:contact@alpha-insurance.ro" className="flex items-center gap-2 hover:text-primary-foreground transition-colors">
                 <Mail className="h-4 w-4" />
-                <span>contact@alpha-insurance.ro</span>
+                <span>officeautototalplus@gmail.com</span>
               </a>
             </div>
             <div className="flex items-center gap-2 text-sm">
