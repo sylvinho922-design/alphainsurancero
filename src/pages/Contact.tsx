@@ -9,43 +9,30 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import Layout from '@/components/layout/Layout';
-
-const contactInfo = [
-  {
-    icon: Phone,
-    title: 'Telefon',
-    details: ['+40 748 123 456'],
-    action: 'tel:+40748123456',
-  },
-  {
-    icon: Mail,
-    title: 'Email',
-    details: ['office@alpha-insurance.ro', 'programari@alpha-insurance.ro'],
-    action: 'mailto:office@alpha-insurance.ro',
-  },
-  {
-    icon: MapPin,
-    title: 'Adresă',
-    details: ['Nr. 76, Sat Casin', 'Județul Bacău, 607090', 'România'],
-  },
-  {
-    icon: Clock,
-    title: 'Program',
-    details: ['Luni - Vineri: 09:00 - 18:00', 'Sâmbătă: 10:00 - 14:00', 'Duminică: Închis'],
-  },
-];
-
-const serviceOptions = [
-  'Asigurare RCA',
-  'Asigurare CASCO',
-  'Carte Verde',
-  'Asistență Rutieră',
-  'Consultanță Generală',
-  'Altele',
-];
-
+const contactInfo = [{
+  icon: Phone,
+  title: 'Telefon',
+  details: ['+40 748 123 456'],
+  action: 'tel:+40748123456'
+}, {
+  icon: Mail,
+  title: 'Email',
+  details: ['office@alpha-insurance.ro', 'programari@alpha-insurance.ro'],
+  action: 'mailto:office@alpha-insurance.ro'
+}, {
+  icon: MapPin,
+  title: 'Adresă',
+  details: ['Nr. 76, Sat Casin', 'Județul Bacău, 607090', 'România']
+}, {
+  icon: Clock,
+  title: 'Program',
+  details: ['Luni - Vineri: 09:00 - 18:00', 'Sâmbătă: 10:00 - 14:00', 'Duminică: Închis']
+}];
+const serviceOptions = ['Asigurare RCA', 'Asigurare CASCO', 'Carte Verde', 'Asistență Rutieră', 'Consultanță Generală', 'Altele'];
 export default function Contact() {
-  const { toast } = useToast();
+  const {
+    toast
+  } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({
@@ -55,47 +42,55 @@ export default function Contact() {
     service: '',
     preferredDate: '',
     preferredTime: '',
-    message: '',
+    message: ''
   });
-
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const {
+      name,
+      value
+    } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
   };
-
   const handleServiceChange = (value: string) => {
-    setFormData((prev) => ({ ...prev, service: value }));
+    setFormData(prev => ({
+      ...prev,
+      service: value
+    }));
   };
-
   const handleTimeChange = (value: string) => {
-    setFormData((prev) => ({ ...prev, preferredTime: value }));
+    setFormData(prev => ({
+      ...prev,
+      preferredTime: value
+    }));
   };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
     try {
       // Save appointment to database
-      const { error: dbError } = await supabase
-        .from('appointments')
-        .insert({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          service: formData.service,
-          preferred_date: formData.preferredDate || null,
-          preferred_time: formData.preferredTime || null,
-          message: formData.message || null,
-        });
-
+      const {
+        error: dbError
+      } = await supabase.from('appointments').insert({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        service: formData.service,
+        preferred_date: formData.preferredDate || null,
+        preferred_time: formData.preferredTime || null,
+        message: formData.message || null
+      });
       if (dbError) {
         console.error('Database error:', dbError);
         throw new Error('Nu s-a putut salva programarea');
       }
 
       // Send email notification
-      const { error: emailError } = await supabase.functions.invoke('send-appointment-notification', {
+      const {
+        error: emailError
+      } = await supabase.functions.invoke('send-appointment-notification', {
         body: {
           name: formData.name,
           email: formData.email,
@@ -103,15 +98,13 @@ export default function Contact() {
           service: formData.service,
           preferredDate: formData.preferredDate,
           preferredTime: formData.preferredTime,
-          message: formData.message,
-        },
+          message: formData.message
+        }
       });
-
       if (emailError) {
         console.error('Email notification error:', emailError);
         // Don't throw - appointment is saved, email failed
       }
-
       setFormSubmitted(true);
       setFormData({
         name: '',
@@ -120,27 +113,24 @@ export default function Contact() {
         service: '',
         preferredDate: '',
         preferredTime: '',
-        message: '',
+        message: ''
       });
-
       toast({
         title: 'Cerere trimisă cu succes!',
-        description: 'Vă vom contacta în cel mai scurt timp pentru a confirma programarea.',
+        description: 'Vă vom contacta în cel mai scurt timp pentru a confirma programarea.'
       });
     } catch (error) {
       console.error('Form submission error:', error);
       toast({
         title: 'Eroare',
         description: 'A apărut o eroare la trimiterea cererii. Vă rugăm să încercați din nou.',
-        variant: 'destructive',
+        variant: 'destructive'
       });
     } finally {
       setIsSubmitting(false);
     }
   };
-
-  return (
-    <Layout>
+  return <Layout>
       {/* Hero Section */}
       <section className="gradient-hero section-padding">
         <div className="container-wide">
@@ -159,31 +149,20 @@ export default function Contact() {
       <section className="py-12 bg-card border-b border-border">
         <div className="container-wide">
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {contactInfo.map((info, index) => (
-              <Card 
-                key={info.title}
-                className="border-border hover:shadow-card transition-shadow animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
+            {contactInfo.map((info, index) => <Card key={info.title} className="border-border hover:shadow-card transition-shadow animate-fade-in" style={{
+            animationDelay: `${index * 0.1}s`
+          }}>
                 <CardContent className="p-6 text-center">
                   <div className="w-12 h-12 rounded-xl gradient-accent flex items-center justify-center mx-auto mb-4">
                     <info.icon className="h-6 w-6 text-accent-foreground" />
                   </div>
                   <h3 className="font-heading font-semibold text-foreground mb-2">{info.title}</h3>
-                  {info.details.map((detail, i) => (
-                    <p key={i} className="text-sm text-muted-foreground">
-                      {info.action && i === 0 ? (
-                        <a href={info.action} className="hover:text-accent transition-colors">
-                          {detail}
-                        </a>
-                      ) : (
-                        detail
-                      )}
-                    </p>
-                  ))}
+                  {info.details.map((detail, i) => <p key={i} className="text-sm text-muted-foreground">
+                      {info.action && i === 0 ? <a href={info.action} className="hover:text-accent transition-colors">officeautototalplus@gmail.com{detail}
+                        </a> : detail}
+                    </p>)}
                 </CardContent>
-              </Card>
-            ))}
+              </Card>)}
           </div>
         </div>
       </section>
@@ -207,8 +186,7 @@ export default function Contact() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  {formSubmitted ? (
-                    <div className="text-center py-8 animate-fade-in">
+                  {formSubmitted ? <div className="text-center py-8 animate-fade-in">
                       <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
                         <CheckCircle className="h-8 w-8 text-success" />
                       </div>
@@ -221,46 +199,21 @@ export default function Contact() {
                       <Button onClick={() => setFormSubmitted(false)} variant="outline">
                         Trimite alt mesaj
                       </Button>
-                    </div>
-                  ) : (
-                    <form onSubmit={handleSubmit} className="space-y-6">
+                    </div> : <form onSubmit={handleSubmit} className="space-y-6">
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <Label htmlFor="name">Nume complet *</Label>
-                          <Input
-                            id="name"
-                            name="name"
-                            placeholder="Ion Popescu"
-                            value={formData.name}
-                            onChange={handleChange}
-                            required
-                          />
+                          <Input id="name" name="name" placeholder="Ion Popescu" value={formData.name} onChange={handleChange} required />
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="phone">Telefon *</Label>
-                          <Input
-                            id="phone"
-                            name="phone"
-                            type="tel"
-                            placeholder="+40 7XX XXX XXX"
-                            value={formData.phone}
-                            onChange={handleChange}
-                            required
-                          />
+                          <Input id="phone" name="phone" type="tel" placeholder="+40 7XX XXX XXX" value={formData.phone} onChange={handleChange} required />
                         </div>
                       </div>
 
                       <div className="space-y-2">
                         <Label htmlFor="email">Email *</Label>
-                        <Input
-                          id="email"
-                          name="email"
-                          type="email"
-                          placeholder="email@exemplu.ro"
-                          value={formData.email}
-                          onChange={handleChange}
-                          required
-                        />
+                        <Input id="email" name="email" type="email" placeholder="email@exemplu.ro" value={formData.email} onChange={handleChange} required />
                       </div>
 
                       <div className="space-y-2">
@@ -270,11 +223,9 @@ export default function Contact() {
                             <SelectValue placeholder="Selectează serviciul" />
                           </SelectTrigger>
                           <SelectContent>
-                            {serviceOptions.map((option) => (
-                              <SelectItem key={option} value={option}>
+                            {serviceOptions.map(option => <SelectItem key={option} value={option}>
                                 {option}
-                              </SelectItem>
-                            ))}
+                              </SelectItem>)}
                           </SelectContent>
                         </Select>
                       </div>
@@ -282,14 +233,7 @@ export default function Contact() {
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <Label htmlFor="preferredDate">Data preferată</Label>
-                          <Input
-                            id="preferredDate"
-                            name="preferredDate"
-                            type="date"
-                            value={formData.preferredDate}
-                            onChange={handleChange}
-                            min={new Date().toISOString().split('T')[0]}
-                          />
+                          <Input id="preferredDate" name="preferredDate" type="date" value={formData.preferredDate} onChange={handleChange} min={new Date().toISOString().split('T')[0]} />
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="preferredTime">Ora preferată</Label>
@@ -298,11 +242,9 @@ export default function Contact() {
                               <SelectValue placeholder="Selectează ora" />
                             </SelectTrigger>
                             <SelectContent>
-                              {['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'].map((time) => (
-                                <SelectItem key={time} value={time}>
+                              {['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00'].map(time => <SelectItem key={time} value={time}>
                                   {time}
-                                </SelectItem>
-                              ))}
+                                </SelectItem>)}
                             </SelectContent>
                           </Select>
                         </div>
@@ -310,32 +252,17 @@ export default function Contact() {
 
                       <div className="space-y-2">
                         <Label htmlFor="message">Mesaj (opțional)</Label>
-                        <Textarea
-                          id="message"
-                          name="message"
-                          placeholder="Detalii suplimentare despre cererea ta..."
-                          value={formData.message}
-                          onChange={handleChange}
-                          rows={4}
-                        />
+                        <Textarea id="message" name="message" placeholder="Detalii suplimentare despre cererea ta..." value={formData.message} onChange={handleChange} rows={4} />
                       </div>
 
-                      <Button 
-                        type="submit" 
-                        className="w-full gradient-accent shadow-lg" 
-                        disabled={isSubmitting}
-                      >
-                        {isSubmitting ? (
-                          <>
+                      <Button type="submit" className="w-full gradient-accent shadow-lg" disabled={isSubmitting}>
+                        {isSubmitting ? <>
                             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                             Se trimite...
-                          </>
-                        ) : (
-                          <>
+                          </> : <>
                             <Send className="mr-2 h-5 w-5" />
                             Trimite Cererea
-                          </>
-                        )}
+                          </>}
                       </Button>
 
                       <p className="text-xs text-muted-foreground text-center">
@@ -345,8 +272,7 @@ export default function Contact() {
                         </a>
                         .
                       </p>
-                    </form>
-                  )}
+                    </form>}
                 </CardContent>
               </Card>
             </div>
@@ -367,16 +293,9 @@ export default function Contact() {
                 </CardHeader>
                 <CardContent className="p-0">
                   <div className="aspect-square lg:aspect-auto lg:h-[500px] w-full rounded-b-lg overflow-hidden">
-                    <iframe
-                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2747.0!2d26.4!3d46.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDbCsDE4JzAwLjAiTiAyNsKwMjQnMDAuMCJF!5e0!3m2!1sen!2sro!4v1234567890"
-                      width="100%"
-                      height="100%"
-                      style={{ border: 0 }}
-                      allowFullScreen
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      title="Alpha Insurance Location"
-                    />
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2747.0!2d26.4!3d46.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDbCsDE4JzAwLjAiTiAyNsKwMjQnMDAuMCJF!5e0!3m2!1sen!2sro!4v1234567890" width="100%" height="100%" style={{
+                    border: 0
+                  }} allowFullScreen loading="lazy" referrerPolicy="no-referrer-when-downgrade" title="Alpha Insurance Location" />
                   </div>
                 </CardContent>
               </Card>
@@ -395,11 +314,7 @@ export default function Contact() {
             <p className="text-xl text-primary-foreground/80 mb-8">
               Suntem disponibili telefonic în timpul programului de lucru pentru orice întrebări.
             </p>
-            <Button 
-              asChild 
-              size="lg" 
-              className="gradient-gold text-primary font-semibold px-8 shadow-elevated"
-            >
+            <Button asChild size="lg" className="gradient-gold text-primary font-semibold px-8 shadow-elevated">
               <a href="tel:+40748123456">
                 <Phone className="mr-2 h-5 w-5" />
                 Sună: +40 748 123 456
@@ -408,6 +323,5 @@ export default function Contact() {
           </div>
         </div>
       </section>
-    </Layout>
-  );
+    </Layout>;
 }
