@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Phone, Mail, MapPin, Clock, Send, Calendar, CheckCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Send, Calendar, CheckCircle, Loader2 } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -66,23 +67,76 @@ export default function Contact() {
     setFormData((prev) => ({ ...prev, service: value }));
   };
 
+  const handleTimeChange = (value: string) => {
+    setFormData((prev) => ({ ...prev, preferredTime: value }));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      // Save appointment to database
+      const { error: dbError } = await supabase
+        .from('appointments')
+        .insert({
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          service: formData.service,
+          preferred_date: formData.preferredDate || null,
+          preferred_time: formData.preferredTime || null,
+          message: formData.message || null,
+        });
 
-    // In a real app, this would send to a backend/email service
-    console.log('Form submitted:', formData);
-    
-    setFormSubmitted(true);
-    setIsSubmitting(false);
-    
-    toast({
-      title: 'Cerere trimisă cu succes!',
-      description: 'Vă vom contacta în cel mai scurt timp pentru a confirma programarea.',
-    });
+      if (dbError) {
+        console.error('Database error:', dbError);
+        throw new Error('Nu s-a putut salva programarea');
+      }
+
+      // Send email notification
+      const { error: emailError } = await supabase.functions.invoke('send-appointment-notification', {
+        body: {
+          name: formData.name,
+          email: formData.email,
+          phone: formData.phone,
+          service: formData.service,
+          preferredDate: formData.preferredDate,
+          preferredTime: formData.preferredTime,
+          message: formData.message,
+        },
+      });
+
+      if (emailError) {
+        console.error('Email notification error:', emailError);
+        // Don't throw - appointment is saved, email failed
+      }
+
+      setFormSubmitted(true);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        service: '',
+        preferredDate: '',
+        preferredTime: '',
+        message: '',
+      });
+
+      toast({
+        title: 'Cerere trimisă cu succes!',
+        description: 'Vă vom contacta în cel mai scurt timp pentru a confirma programarea.',
+      });
+    } catch (error) {
+      console.error('Form submission error:', error);
+      toast({
+        title: 'Eroare',
+        description: 'A apărut o eroare la trimiterea cererii. Vă rugăm să încercați din nou.',
+        variant: 'destructive',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -239,7 +293,7 @@ export default function Contact() {
                         </div>
                         <div className="space-y-2">
                           <Label htmlFor="preferredTime">Ora preferată</Label>
-                          <Select>
+                          <Select onValueChange={handleTimeChange} value={formData.preferredTime}>
                             <SelectTrigger>
                               <SelectValue placeholder="Selectează ora" />
                             </SelectTrigger>
@@ -272,7 +326,10 @@ export default function Contact() {
                         disabled={isSubmitting}
                       >
                         {isSubmitting ? (
-                          'Se trimite...'
+                          <>
+                            <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                            Se trimite...
+                          </>
                         ) : (
                           <>
                             <Send className="mr-2 h-5 w-5" />
