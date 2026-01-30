@@ -17,7 +17,7 @@ const contactInfo = [{
 }, {
   icon: Mail,
   title: 'Email',
-  details: ['officeautototalplus@gmail.com', 'programari@alpha-insurance.ro'],
+  details: ['officeautototalplus@gmail.com', 'officeautototalplus@gmail.com'],
   action: 'mailto:officeautototalplus@gmail.com'
 }, {
   icon: MapPin,
