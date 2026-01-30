@@ -171,7 +171,7 @@ export default function Contact() {
       </section>
 
       {/* Contact Form & Map */}
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-background my-0 py-0 mx-[100px]">
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Appointment Form */}
@@ -261,15 +261,7 @@ export default function Contact() {
                       {/* Honeypot field - hidden from real users, filled by bots */}
                       <div className="absolute -left-[9999px] opacity-0 h-0 overflow-hidden" aria-hidden="true">
                         <Label htmlFor="website">Website</Label>
-                        <Input 
-                          id="website" 
-                          name="website" 
-                          type="text" 
-                          value={formData.website} 
-                          onChange={handleChange} 
-                          tabIndex={-1} 
-                          autoComplete="off"
-                        />
+                        <Input id="website" name="website" type="text" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
                       </div>
 
                       <Button type="submit" className="w-full gradient-accent shadow-lg" disabled={isSubmitting}>
