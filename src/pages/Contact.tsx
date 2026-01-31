@@ -178,7 +178,7 @@ export default function Contact() {
             <div>
               <Card className="border-border shadow-card">
                 <CardHeader>
-                  <div className="flex items-center gap-3 mb-2">
+                  <div className="flex items-center gap-3 mb-2 my-[100px]">
                     <div className="w-10 h-10 rounded-lg gradient-hero flex items-center justify-center">
                       <Calendar className="h-5 w-5 text-primary-foreground" />
                     </div>
