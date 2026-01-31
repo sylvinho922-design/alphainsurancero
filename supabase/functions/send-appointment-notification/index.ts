@@ -4,6 +4,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const TURNSTILE_SECRET_KEY = Deno.env.get("TURNSTILE_SECRET_KEY");
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -30,6 +31,36 @@ interface AppointmentRequest {
   preferredTime?: string;
   message?: string;
   website?: string; // Honeypot field - should be empty
+  turnstileToken?: string; // Cloudflare Turnstile token
+}
+
+// Verify Cloudflare Turnstile token
+async function verifyTurnstileToken(token: string, clientIp: string): Promise<boolean> {
+  if (!TURNSTILE_SECRET_KEY) {
+    console.warn("TURNSTILE_SECRET_KEY not configured, skipping verification");
+    return true; // Allow if not configured (for backward compatibility)
+  }
+
+  try {
+    const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: new URLSearchParams({
+        secret: TURNSTILE_SECRET_KEY,
+        response: token,
+        remoteip: clientIp,
+      }),
+    });
+
+    const result = await response.json();
+    console.log("Turnstile verification result:", result.success ? "success" : "failed");
+    return result.success === true;
+  } catch (error) {
+    console.error("Turnstile verification error:", error);
+    return false;
+  }
 }
 
 // Input validation functions
@@ -145,6 +176,36 @@ const handler = async (req: Request): Promise<Response> => {
 
     const appointment: AppointmentRequest = await req.json();
     console.log("Received appointment request from IP:", clientIp);
+
+    // Verify Turnstile token FIRST (before any other processing)
+    if (!appointment.turnstileToken) {
+      console.warn("Missing Turnstile token");
+      return new Response(
+        JSON.stringify({ 
+          success: false, 
+          error: "Verificarea de securitate a eșuat. Vă rugăm să reîncărcați pagina și să încercați din nou." 
+        }),
+        {
+          status: 400,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
+    }
+
+    const isTurnstileValid = await verifyTurnstileToken(appointment.turnstileToken, clientIp);
+    if (!isTurnstileValid) {
+      console.warn("Turnstile verification failed for IP:", clientIp);
+      return new Response(
+        JSON.stringify({ 
+          success: false, 
+          error: "Verificarea de securitate a eșuat. Vă rugăm să încercați din nou." 
+        }),
+        {
+          status: 403,
+          headers: { "Content-Type": "application/json", ...corsHeaders },
+        }
+      );
+    }
 
     // Check honeypot field - bots will fill this
     if (appointment.website) {

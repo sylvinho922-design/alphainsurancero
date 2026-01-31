@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, Calendar, CheckCircle, Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -9,6 +9,11 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
 import Layout from '@/components/layout/Layout';
+import Turnstile from '@/components/Turnstile';
+
+// Turnstile site key is a publishable key and safe for client-side use
+// This will be set via environment variable
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | undefined;
 const contactInfo = [{
   icon: Phone,
   title: 'Telefon',
@@ -35,6 +40,7 @@ export default function Contact() {
   } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -45,6 +51,23 @@ export default function Contact() {
     message: '',
     website: '' // Honeypot field - should remain empty
   });
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
+
+  const handleTurnstileError = useCallback(() => {
+    setTurnstileToken(null);
+    toast({
+      title: 'Eroare de verificare',
+      description: 'Verificarea de securitate a eșuat. Vă rugăm să reîncărcați pagina.',
+      variant: 'destructive',
+    });
+  }, [toast]);
+
+  const handleTurnstileExpire = useCallback(() => {
+    setTurnstileToken(null);
+  }, []);
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const {
       name,
@@ -69,6 +92,16 @@ export default function Contact() {
   };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    if (!turnstileToken) {
+      toast({
+        title: 'Verificare necesară',
+        description: 'Vă rugăm să completați verificarea de securitate.',
+        variant: 'destructive',
+      });
+      return;
+    }
+    
     setIsSubmitting(true);
     try {
       // Save appointment to database
@@ -88,7 +121,7 @@ export default function Contact() {
         throw new Error('Nu s-a putut salva programarea');
       }
 
-      // Send email notification (includes honeypot for bot detection)
+      // Send email notification (includes honeypot and Turnstile token for bot detection)
       const {
         error: emailError
       } = await supabase.functions.invoke('send-appointment-notification', {
@@ -100,7 +133,8 @@ export default function Contact() {
           preferredDate: formData.preferredDate,
           preferredTime: formData.preferredTime,
           message: formData.message,
-          website: formData.website // Honeypot field
+          website: formData.website, // Honeypot field
+          turnstileToken: turnstileToken // Cloudflare Turnstile token
         }
       });
       if (emailError) {
@@ -108,6 +142,7 @@ export default function Contact() {
         // Don't throw - appointment is saved, email failed
       }
       setFormSubmitted(true);
+      setTurnstileToken(null);
       setFormData({
         name: '',
         email: '',
@@ -264,7 +299,20 @@ export default function Contact() {
                         <Input id="website" name="website" type="text" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
                       </div>
 
-                      <Button type="submit" className="w-full gradient-accent shadow-lg" disabled={isSubmitting}>
+                      {/* Cloudflare Turnstile */}
+                      {TURNSTILE_SITE_KEY && (
+                        <div className="flex justify-center">
+                          <Turnstile
+                            siteKey={TURNSTILE_SITE_KEY}
+                            onVerify={handleTurnstileVerify}
+                            onError={handleTurnstileError}
+                            onExpire={handleTurnstileExpire}
+                            theme="auto"
+                          />
+                        </div>
+                      )}
+
+                      <Button type="submit" className="w-full gradient-accent shadow-lg" disabled={isSubmitting || (TURNSTILE_SITE_KEY && !turnstileToken)}>
                         {isSubmitting ? <>
                             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                             Se trimite...
