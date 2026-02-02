@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, Mail, Shield, User, LogOut } from 'lucide-react';
+import { Menu, X, Phone, Mail, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { useAuth } from '@/hooks/useAuth';
 
 const navigation = [{
   name: 'Acasă',
@@ -24,15 +23,10 @@ const navigation = [{
   name: 'Contact',
   href: '/contact'
 }];
+
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const { user, signOut } = useAuth();
-
-  const handleSignOut = async () => {
-    await signOut();
-    setMobileMenuOpen(false);
-  };
 
   return <header className="sticky top-0 z-50 bg-card/95 backdrop-blur-md border-b border-border">
       {/* Top bar */}
@@ -77,34 +71,11 @@ export default function Header() {
               </Link>)}
           </div>
 
-          {/* CTA Button & Auth */}
+          {/* CTA Button */}
           <div className="hidden lg:flex items-center gap-4">
-            {user ? (
-              <>
-                <Button asChild variant="outline" size="sm">
-                  <Link to="/programarile-mele">
-                    <User className="mr-2 h-4 w-4" />
-                    Programările mele
-                  </Link>
-                </Button>
-                <Button variant="ghost" size="sm" onClick={handleSignOut}>
-                  <LogOut className="mr-2 h-4 w-4" />
-                  Ieșire
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button asChild variant="outline" size="sm">
-                  <Link to="/auth">
-                    <User className="mr-2 h-4 w-4" />
-                    Contul meu
-                  </Link>
-                </Button>
-                <Button asChild className="gradient-accent shadow-lg hover:shadow-xl transition-shadow">
-                  <Link to="/contact">Solicită Ofertă</Link>
-                </Button>
-              </>
-            )}
+            <Button asChild className="gradient-accent shadow-lg hover:shadow-xl transition-shadow">
+              <Link to="/contact">Solicită Ofertă</Link>
+            </Button>
           </div>
 
           {/* Mobile menu button */}
@@ -120,34 +91,11 @@ export default function Header() {
               {navigation.map(item => <Link key={item.name} to={item.href} className={cn("px-4 py-3 text-sm font-medium rounded-lg transition-colors", location.pathname === item.href ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-secondary")} onClick={() => setMobileMenuOpen(false)}>
                   {item.name}
                 </Link>)}
-              {user ? (
-                <>
-                  <Button asChild variant="outline" className="mt-2">
-                    <Link to="/programarile-mele" onClick={() => setMobileMenuOpen(false)}>
-                      <User className="mr-2 h-4 w-4" />
-                      Programările mele
-                    </Link>
-                  </Button>
-                  <Button variant="ghost" className="mt-2" onClick={handleSignOut}>
-                    <LogOut className="mr-2 h-4 w-4" />
-                    Ieșire
-                  </Button>
-                </>
-              ) : (
-                <>
-                  <Button asChild variant="outline" className="mt-2">
-                    <Link to="/auth" onClick={() => setMobileMenuOpen(false)}>
-                      <User className="mr-2 h-4 w-4" />
-                      Contul meu
-                    </Link>
-                  </Button>
-                  <Button asChild className="mt-2 gradient-accent">
-                    <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>
-                      Solicită Ofertă
-                    </Link>
-                  </Button>
-                </>
-              )}
+              <Button asChild className="mt-2 gradient-accent">
+                <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>
+                  Solicită Ofertă
+                </Link>
+              </Button>
             </div>
           </div>}
       </nav>
