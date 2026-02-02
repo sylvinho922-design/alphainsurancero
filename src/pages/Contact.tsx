@@ -51,20 +51,17 @@ export default function Contact() {
     message: '',
     website: '' // Honeypot field - should remain empty
   });
-
   const handleTurnstileVerify = useCallback((token: string) => {
     setTurnstileToken(token);
   }, []);
-
   const handleTurnstileError = useCallback(() => {
     setTurnstileToken(null);
     toast({
       title: 'Eroare de verificare',
       description: 'Verificarea de securitate a eșuat. Vă rugăm să reîncărcați pagina.',
-      variant: 'destructive',
+      variant: 'destructive'
     });
   }, [toast]);
-
   const handleTurnstileExpire = useCallback(() => {
     setTurnstileToken(null);
   }, []);
@@ -92,16 +89,14 @@ export default function Contact() {
   };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
     if (!turnstileToken) {
       toast({
         title: 'Verificare necesară',
         description: 'Vă rugăm să completați verificarea de securitate.',
-        variant: 'destructive',
+        variant: 'destructive'
       });
       return;
     }
-    
     setIsSubmitting(true);
     try {
       // Save appointment to database
@@ -133,7 +128,8 @@ export default function Contact() {
           preferredDate: formData.preferredDate,
           preferredTime: formData.preferredTime,
           message: formData.message,
-          website: formData.website, // Honeypot field
+          website: formData.website,
+          // Honeypot field
           turnstileToken: turnstileToken // Cloudflare Turnstile token
         }
       });
@@ -300,19 +296,11 @@ export default function Contact() {
                       </div>
 
                       {/* Cloudflare Turnstile */}
-                      {TURNSTILE_SITE_KEY && (
-                        <div className="flex justify-center">
-                          <Turnstile
-                            siteKey={TURNSTILE_SITE_KEY}
-                            onVerify={handleTurnstileVerify}
-                            onError={handleTurnstileError}
-                            onExpire={handleTurnstileExpire}
-                            theme="auto"
-                          />
-                        </div>
-                      )}
+                      {TURNSTILE_SITE_KEY && <div className="flex justify-center">
+                          <Turnstile siteKey={TURNSTILE_SITE_KEY} onVerify={handleTurnstileVerify} onError={handleTurnstileError} onExpire={handleTurnstileExpire} theme="auto" />
+                        </div>}
 
-                      <Button type="submit" className="w-full gradient-accent shadow-lg" disabled={isSubmitting || (TURNSTILE_SITE_KEY && !turnstileToken)}>
+                      <Button type="submit" className="w-full gradient-accent shadow-lg" disabled={isSubmitting || TURNSTILE_SITE_KEY && !turnstileToken}>
                         {isSubmitting ? <>
                             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                             Se trimite...
@@ -372,8 +360,7 @@ export default function Contact() {
               Suntem disponibili telefonic în timpul programului de lucru pentru orice întrebări.
             </p>
             <Button asChild size="lg" className="gradient-gold text-primary font-semibold px-8 shadow-elevated">
-              <a href="tel:+40748123456">
-                <Phone className="mr-2 h-5 w-5" />
+              <a href="tel:+40748123456">Sună: +40 755365650<Phone className="mr-2 h-5 w-5" />
                 Sună: +40 748 123 456
               </a>
             </Button>
