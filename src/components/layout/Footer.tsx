@@ -108,12 +108,12 @@ export default function Footer() {
             <h3 className="font-heading font-semibold text-lg mb-4">Contact</h3>
             <ul className="space-y-4">
               <li>
-                <a 
-                  href="tel:+40748123456"
+              <a 
+                  href="tel:+40755365650"
                   className="flex items-start gap-3 text-primary-foreground/70 hover:text-primary-foreground transition-colors text-sm"
                 >
                   <Phone className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                  <span>+40 748 123 456</span>
+                  <span>+40 755 365 650</span>
                 </a>
               </li>
               <li>
