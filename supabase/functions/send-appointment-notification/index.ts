@@ -22,6 +22,10 @@ const ALLOWED_SERVICES = [
   'Altele'
 ];
 
+// Rate limit configuration
+const RATE_LIMIT = 3; // Max 3 requests per window
+const RATE_WINDOW_SECONDS = 3600; // 1 hour
+
 interface AppointmentRequest {
   name: string;
   email: string;
@@ -72,7 +76,7 @@ function validateEmail(email: string): boolean {
 function validatePhone(phone: string): boolean {
   // Accept Romanian phone formats: +40XXXXXXXXX, 07XXXXXXXX, or international formats
   const phoneRegex = /^(\+40|0040|0)?[0-9]{9,10}$/;
-  return phoneRegex.test(phone.replace(/[\s\-]/g, ''));
+  return phoneRegex.test(phone.replace(/[\s-]/g, ''));
 }
 
 function validateName(name: string): boolean {
@@ -98,26 +102,44 @@ function escapeHtml(text: string): string {
   return text.replace(/[&<>"']/g, (char) => htmlEntities[char] || char);
 }
 
-// Simple in-memory rate limiting (resets on function cold start)
-const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
-const RATE_LIMIT = 3; // Max 3 requests per window
-const RATE_WINDOW = 3600000; // 1 hour in milliseconds
+interface RateLimitResult {
+  allowed: boolean;
+  current_count: number;
+  reset_at: string;
+}
 
-function checkRateLimit(identifier: string): boolean {
-  const now = Date.now();
-  const record = rateLimitMap.get(identifier);
-  
-  if (!record || now > record.resetTime) {
-    rateLimitMap.set(identifier, { count: 1, resetTime: now + RATE_WINDOW });
-    return true;
+// Database-backed rate limiting (persistent across cold starts)
+async function checkRateLimitDb(
+  identifier: string,
+  endpoint: string
+): Promise<{ allowed: boolean; currentCount: number; resetAt: Date | null }> {
+  try {
+    const supabaseAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    
+    const { data, error } = await supabaseAdmin.rpc('check_rate_limit', {
+      p_identifier: identifier,
+      p_endpoint: endpoint,
+      p_max_requests: RATE_LIMIT,
+      p_window_seconds: RATE_WINDOW_SECONDS
+    });
+
+    if (error) {
+      console.error("Rate limit check error:", error);
+      // On error, allow the request but log it
+      return { allowed: true, currentCount: 0, resetAt: null };
+    }
+
+    const results = data as RateLimitResult[] | null;
+    const result = results?.[0];
+    return {
+      allowed: result?.allowed ?? true,
+      currentCount: result?.current_count ?? 0,
+      resetAt: result?.reset_at ? new Date(result.reset_at) : null
+    };
+  } catch (error) {
+    console.error("Rate limit check exception:", error);
+    return { allowed: true, currentCount: 0, resetAt: null };
   }
-  
-  if (record.count >= RATE_LIMIT) {
-    return false;
-  }
-  
-  record.count++;
-  return true;
 }
 
 async function sendEmail(to: string[], subject: string, html: string): Promise<{ id?: string; error?: string }> {
@@ -159,9 +181,11 @@ const handler = async (req: Request): Promise<Response> => {
                      req.headers.get("cf-connecting-ip") || 
                      "unknown";
     
-    // Check rate limit
-    if (!checkRateLimit(clientIp)) {
-      console.warn(`Rate limit exceeded for IP: ${clientIp}`);
+    // Check database-backed rate limit (persistent across cold starts)
+    const rateLimitResult = await checkRateLimitDb(clientIp, 'send-appointment-notification');
+    
+    if (!rateLimitResult.allowed) {
+      console.warn(`Rate limit exceeded for IP: ${clientIp} (${rateLimitResult.currentCount} requests)`);
       return new Response(
         JSON.stringify({ 
           success: false, 
@@ -169,13 +193,19 @@ const handler = async (req: Request): Promise<Response> => {
         }),
         {
           status: 429,
-          headers: { "Content-Type": "application/json", ...corsHeaders },
+          headers: { 
+            "Content-Type": "application/json",
+            "Retry-After": rateLimitResult.resetAt 
+              ? Math.ceil((rateLimitResult.resetAt.getTime() - Date.now()) / 1000).toString()
+              : "3600",
+            ...corsHeaders 
+          },
         }
       );
     }
 
     const appointment: AppointmentRequest = await req.json();
-    console.log("Received appointment request from IP:", clientIp);
+    console.log("Received appointment request from IP:", clientIp, `(request ${rateLimitResult.currentCount}/${RATE_LIMIT})`);
 
     // Verify Turnstile token FIRST (before any other processing)
     if (!appointment.turnstileToken) {
