@@ -17,8 +17,8 @@ const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY as string | u
 const contactInfo = [{
   icon: Phone,
   title: 'Telefon',
-  details: ['+40 748 123 456'],
-  action: 'tel:+40748123456'
+  details: ['+40 755 365 650'],
+  action: 'tel:+40755365650'
 }, {
   icon: Mail,
   title: 'Email',
