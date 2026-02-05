@@ -193,6 +193,19 @@
   .animate-pulse-slow {
     animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   }
+
+  .animate-pulse-glow-whatsapp {
+    animation: pulse-glow-whatsapp 2s ease-in-out infinite;
+  }
+}
+
+@keyframes pulse-glow-whatsapp {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsla(142, 70%, 49%, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 20px 10px hsla(142, 70%, 49%, 0.3);
+  }
 }
 
 @keyframes float {

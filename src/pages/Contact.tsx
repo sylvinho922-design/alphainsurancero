@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useToast } from '@/hooks/use-toast';
 import Layout from '@/components/layout/Layout';
 import Turnstile from '@/components/Turnstile';
+import WhatsAppCTA from '@/components/WhatsAppCTA';
 
 // Turnstile site key is a publishable key and safe for client-side use
 // This will be set via environment variable
@@ -354,16 +355,20 @@ export default function Contact() {
         <div className="container-wide">
           <div className="max-w-3xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary-foreground mb-4">
-              Preferi să Vorbești Direct?
+              Cel Mai Rapid Mod de a Obține o Ofertă
             </h2>
             <p className="text-xl text-primary-foreground/80 mb-8">
-              Suntem disponibili telefonic în timpul programului de lucru pentru orice întrebări.
+              Trimite-ne un mesaj pe WhatsApp și primești oferta în 15 minute. Fără formulare, fără așteptare!
             </p>
-            <Button asChild size="lg" className="gradient-gold text-primary font-semibold px-8 shadow-elevated">
-              <a href="tel:+40748123456">Sună: +40 755365650<Phone className="mr-2 h-5 w-5" />
-                Sună: +40 748 123 456
-              </a>
-            </Button>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <WhatsAppCTA variant="contact" size="lg" className="px-8" />
+              <Button asChild size="lg" variant="outline" className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+                <a href="tel:+40755365650">
+                  <Phone className="mr-2 h-5 w-5" />
+                  Sună: 0755 365 650
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
