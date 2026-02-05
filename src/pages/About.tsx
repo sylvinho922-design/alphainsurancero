@@ -3,7 +3,7 @@ import { Shield, Target, Users, Award, CheckCircle, ChevronRight } from 'lucide-
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import Layout from '@/components/layout/Layout';
-import teamImage from '@/assets/team-photo.jpg';
+import officeImage from '@/assets/office-atmosphere.jpg';
 
 const values = [
   {
@@ -93,8 +93,8 @@ export default function About() {
 
             <div className="relative">
               <img 
-                src={teamImage} 
-                alt="Echipa Alpha Insurance" 
+                src={officeImage} 
+                alt="Birou modern de asigurări Alpha Insurance" 
                 className="rounded-2xl shadow-elevated w-full"
               />
             </div>

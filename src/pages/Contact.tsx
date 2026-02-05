@@ -203,20 +203,20 @@ export default function Contact() {
       </section>
 
       {/* Contact Form & Map */}
-      <section className="section-padding bg-background my-0 py-0 mx-[100px]">
-        <div className="container-wide">
+      <section className="section-padding bg-background">
+        <div className="container-wide px-5 md:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Appointment Form */}
             <div>
               <Card className="border-border shadow-card">
-                <CardHeader>
-                  <div className="flex items-center gap-3 mb-2 my-[100px]">
-                    <div className="w-10 h-10 rounded-lg gradient-hero flex items-center justify-center">
+                <CardHeader className="text-left">
+                  <div className="flex items-start gap-3 mb-2">
+                    <div className="w-10 h-10 rounded-lg gradient-hero flex items-center justify-center flex-shrink-0">
                       <Calendar className="h-5 w-5 text-primary-foreground" />
                     </div>
-                    <CardTitle className="text-2xl font-heading">Programează o Consultație</CardTitle>
+                    <CardTitle className="text-2xl font-heading text-left">Programează o Consultație</CardTitle>
                   </div>
-                  <CardDescription>
+                  <CardDescription className="text-left">
                     Completează formularul de mai jos și te vom contacta pentru a confirma programarea.
                   </CardDescription>
                 </CardHeader>

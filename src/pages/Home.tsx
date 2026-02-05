@@ -7,7 +7,7 @@ import WhatsAppCTA, { MobileStickyWhatsApp } from '@/components/WhatsAppCTA';
 import heroImage from '@/assets/hero-insurance.jpg';
 import rcaImage from '@/assets/rca-insurance.jpg';
 import cascoImage from '@/assets/casco-insurance.jpg';
-import teamImage from '@/assets/team-photo.jpg';
+import officeImage from '@/assets/office-atmosphere.jpg';
 
 const services = [{
   icon: FileCheck,
@@ -213,7 +213,7 @@ export default function Home() {
         <div className="container-wide">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div className="relative">
-              <img alt="Echipa Alpha Insurance" className="rounded-2xl shadow-elevated w-full" src="/lovable-uploads/f0438e29-5703-48e1-8728-6fa1c24ce889.jpg" />
+              <img alt="Birou modern de asigurări Alpha Insurance" className="rounded-2xl shadow-elevated w-full" src={officeImage} />
               <div className="absolute -bottom-6 -right-6 bg-card rounded-xl p-6 shadow-card hidden md:block">
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-full gradient-accent flex items-center justify-center">
