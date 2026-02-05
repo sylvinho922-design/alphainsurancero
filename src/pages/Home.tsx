@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
-import { Shield, Car, FileCheck, Clock, Users, Award, ChevronRight, Phone, Star } from 'lucide-react';
+import { Shield, Car, FileCheck, Clock, Users, Award, ChevronRight, Phone, Star, Zap, Camera, TrendingDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import Layout from '@/components/layout/Layout';
+import WhatsAppCTA, { MobileStickyWhatsApp } from '@/components/WhatsAppCTA';
 import heroImage from '@/assets/hero-insurance.jpg';
 import rcaImage from '@/assets/rca-insurance.jpg';
 import cascoImage from '@/assets/casco-insurance.jpg';
 import teamImage from '@/assets/team-photo.jpg';
+
 const services = [{
   icon: FileCheck,
   title: 'Asigurare RCA',
@@ -30,6 +32,21 @@ const services = [{
   description: 'Suport 24/7 în caz de pană sau accident, oriunde în România.',
   href: '/servicii#asistenta'
 }];
+
+const benefits = [{
+  icon: Zap,
+  title: 'Ofertă în 15 minute',
+  description: 'Primești oferta direct pe WhatsApp, fără așteptare.'
+}, {
+  icon: Camera,
+  title: 'Fără formulare complicate',
+  description: 'Doar trimiți o poză cu talonul și buletinul. Atât!'
+}, {
+  icon: TrendingDown,
+  title: 'Cele mai mici prețuri',
+  description: 'Comparăm toate companiile de top: Allianz, Groupama, Omniasig, Euroins.'
+}];
+
 const stats = [{
   value: '500+',
   label: 'Clienți Mulțumiți'
@@ -43,6 +60,7 @@ const stats = [{
   value: '24/7',
   label: 'Suport Clienți'
 }];
+
 const testimonials = [{
   name: 'Maria Ionescu',
   role: 'Client RCA',
@@ -92,19 +110,39 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in" style={{
             animationDelay: '0.3s'
           }}>
-              <Button asChild size="lg" className="gradient-gold text-primary font-semibold px-8 shadow-elevated hover:shadow-xl transition-all">
-                <Link to="/contact">
-                  Solicită Ofertă Gratuită
-                  <ChevronRight className="ml-2 h-5 w-5" />
-                </Link>
-              </Button>
+              <WhatsAppCTA variant="hero" size="lg" className="px-8" />
               <Button asChild variant="outline" size="lg" className="bg-primary-foreground/10 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/20">
-                <a href="tel:+40700000000">
+                <a href="tel:+40755365650">
                   <Phone className="mr-2 h-5 w-5" />
-                  Sună Acum
+                  Sună: 0755 365 650
                 </a>
               </Button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits Section - WhatsApp CRO */}
+      <section className="py-12 bg-[#25D366]/5 border-y border-[#25D366]/20">
+        <div className="container-wide">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-2">
+              De Ce Să Alegi WhatsApp?
+            </h2>
+            <p className="text-muted-foreground">Cel mai rapid mod de a obține o ofertă de asigurare</p>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {benefits.map((benefit, index) => (
+              <div key={benefit.title} className="flex items-start gap-4 p-6 bg-card rounded-xl border border-border hover:border-[#25D366]/50 hover:shadow-card transition-all animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
+                <div className="w-12 h-12 rounded-xl bg-[#25D366]/10 flex items-center justify-center flex-shrink-0">
+                  <benefit.icon className="h-6 w-6 text-[#25D366]" />
+                </div>
+                <div>
+                  <h3 className="font-heading font-semibold text-foreground mb-1">{benefit.title}</h3>
+                  <p className="text-sm text-muted-foreground">{benefit.description}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -263,15 +301,10 @@ export default function Home() {
             Pregătit să îți Protejezi Vehiculul?
           </h2>
           <p className="text-xl text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
-            Contactează-ne astăzi pentru o ofertă personalizată. Consultanță gratuită și fără obligații.
+            Trimite-ne un mesaj pe WhatsApp și primești oferta în 15 minute. Fără formulare, fără așteptare!
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button asChild size="lg" className="gradient-gold text-primary font-semibold px-8 shadow-elevated hover:shadow-xl transition-all">
-              <Link to="/contact">
-                Programează o Consultație
-                <ChevronRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
+            <WhatsAppCTA variant="section" size="lg" className="px-8" />
             <Button asChild variant="outline" size="lg" className="bg-transparent border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
               <Link to="/servicii">
                 Vezi Toate Serviciile
@@ -280,5 +313,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Mobile Sticky WhatsApp Button */}
+      <MobileStickyWhatsApp />
     </Layout>;
 }

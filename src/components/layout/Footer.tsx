@@ -133,8 +133,46 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* GDPR & Security Notice */}
+        <div className="mt-12 pt-6 border-t border-primary-foreground/10">
+          <div className="flex items-center justify-center gap-2 text-sm text-primary-foreground/70 mb-6">
+            <span>🔒</span>
+            <span>Datele tale sunt procesate în siguranță conform GDPR pentru emiterea ofertei.</span>
+          </div>
+        </div>
+
+        {/* External Compliance Links */}
+        <div className="pt-4 border-t border-primary-foreground/10">
+          <div className="flex flex-wrap justify-center gap-6 mb-6">
+            <a 
+              href="https://asfromania.ro" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors underline-offset-4 hover:underline"
+            >
+              ASF România
+            </a>
+            <a 
+              href="https://anpc.ro" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors underline-offset-4 hover:underline"
+            >
+              ANPC
+            </a>
+            <a 
+              href="https://www.salfin.ro" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="text-sm text-primary-foreground/60 hover:text-primary-foreground transition-colors underline-offset-4 hover:underline"
+            >
+              SAL-FIN
+            </a>
+          </div>
+        </div>
+
         {/* Bottom bar */}
-        <div className="mt-12 pt-8 border-t border-primary-foreground/10">
+        <div className="pt-6 border-t border-primary-foreground/10">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="text-sm text-primary-foreground/60">
               © {new Date().getFullYear()} Alpha Insurance SRL. Toate drepturile rezervate.
