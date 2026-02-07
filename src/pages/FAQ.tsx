@@ -213,7 +213,7 @@ export default function FAQ() {
                 </Link>
               </Button>
               <Button asChild variant="outline">
-                <a href="tel:+40700000000">Sună: +40 755365650</a>
+                <a href="tel:+40755365650">Sună: +40 755 365 650</a>
               </Button>
             </div>
           </div>

@@ -176,7 +176,7 @@ export default function Services() {
                       </Link>
                     </Button>
                     <Button asChild variant="outline">
-                      <a href="tel:+40700000000">
+                      <a href="tel:+40755365650">
                         <Phone className="mr-2 h-5 w-5" />
                         Sună Acum
                       </a>

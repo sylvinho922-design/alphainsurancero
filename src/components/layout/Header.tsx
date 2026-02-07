@@ -34,7 +34,7 @@ export default function Header() {
         <div className="container-wide">
           <div className="flex items-center justify-between py-2 text-sm text-primary-foreground/90">
             <div className="hidden sm:flex items-center gap-6">
-              <a href="tel:+40700000000" className="flex items-center gap-2 hover:text-primary-foreground transition-colors">
+              <a href="tel:+40755365650" className="flex items-center gap-2 hover:text-primary-foreground transition-colors">
                 <Phone className="h-4 w-4" />
                 <span>0755365650</span>
               </a>
