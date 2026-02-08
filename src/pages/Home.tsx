@@ -1,13 +1,15 @@
 import { Link } from 'react-router-dom';
-import { Shield, Car, FileCheck, Clock, Users, Award, ChevronRight, Phone, Star, Zap, Camera, TrendingDown } from 'lucide-react';
+import { Shield, Car, FileCheck, Clock, Users, Award, ChevronRight, Phone, Star, Zap, Camera, TrendingDown, CarFront, FileWarning, Mail, MessageSquare, BadgeCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import Layout from '@/components/layout/Layout';
 import WhatsAppCTA, { MobileStickyWhatsApp } from '@/components/WhatsAppCTA';
 import heroImage from '@/assets/hero-insurance.jpg';
 import rcaImage from '@/assets/rca-insurance.jpg';
 import cascoImage from '@/assets/casco-insurance.jpg';
 import officeImage from '@/assets/office-atmosphere.jpg';
+import rentACarImage from '@/assets/rent-a-car.jpg';
 
 const services = [{
   icon: FileCheck,
@@ -22,10 +24,16 @@ const services = [{
   image: cascoImage,
   href: '/servicii#casco'
 }, {
-  icon: Shield,
-  title: 'Carte Verde',
-  description: 'Asigurare internațională pentru deplasări în străinătate cu autovehiculul.',
-  href: '/servicii#carte-verde'
+  icon: FileWarning,
+  title: 'Dosare de Daună & Mașină la Schimb',
+  description: 'Gestionăm dosarul de daună complet și îți oferim mașină la schimb GRATUIT.',
+  href: '/servicii#dosare-dauna'
+}, {
+  icon: CarFront,
+  title: 'Închirieri Auto',
+  description: 'Pregătim o flotă modernă pentru nevoile tale de mobilitate. Disponibil în curând!',
+  image: rentACarImage,
+  href: '/servicii#inchirieri-auto'
 }, {
   icon: Clock,
   title: 'Asistență Rutieră',
@@ -73,8 +81,8 @@ const testimonials = [{
   rating: 5
 }, {
   name: 'Elena Dumitrescu',
-  role: 'Client Carte Verde',
-  content: 'Am călătorit în toată Europa fără griji datorită Carté Verde de la Alpha Insurance. Mulțumesc pentru ajutor!',
+  role: 'Client Dosare Daună',
+  content: 'Au gestionat dosarul de daună complet și mi-au oferit mașină la schimb gratuit. Mulțumesc pentru profesionalism!',
   rating: 5
 }];
 export default function Home() {
@@ -103,7 +111,7 @@ export default function Home() {
             <p className="text-xl text-primary-foreground/80 mb-8 animate-fade-in" style={{
             animationDelay: '0.2s'
           }}>
-              Oferim soluții complete de asigurare auto: RCA, CASCO, Carte Verde și Asistență Rutieră. 
+              Oferim soluții complete de asigurare auto: RCA, CASCO, Dosare de Daună și Asistență Rutieră. 
               Prețuri competitive și servicii rapide de la experți în domeniu.
             </p>
             
@@ -163,6 +171,30 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Delivery Visibility */}
+      <section className="py-8 bg-accent/5 border-y border-accent/20">
+        <div className="container-wide">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                <Mail className="h-5 w-5 text-accent" />
+              </div>
+              <span className="text-foreground font-medium">Polița ta ajunge instant pe Email</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#25D366]/10 flex items-center justify-center">
+                <MessageSquare className="h-5 w-5 text-[#25D366]" />
+              </div>
+              <span className="text-foreground font-medium">Sau direct pe WhatsApp</span>
+            </div>
+            <Badge variant="secondary" className="text-sm px-4 py-1.5">
+              <Zap className="h-3.5 w-3.5 mr-1.5" />
+              Emitem polița pe loc, oriunde te-ai afla
+            </Badge>
+          </div>
+        </div>
+      </section>
+
       {/* Services Section */}
       <section className="section-padding bg-background">
         <div className="container-wide">
@@ -175,7 +207,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {services.map((service, index) => <Card key={service.title} className="group overflow-hidden border-border hover:border-accent/50 hover:shadow-card transition-all duration-300 animate-fade-in" style={{
             animationDelay: `${index * 0.1}s`
           }}>
@@ -204,6 +236,17 @@ export default function Home() {
                   </Link>
                 </CardContent>
               </Card>)}
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Badge */}
+      <section className="py-6 bg-primary/5 border-y border-primary/10">
+        <div className="container-wide">
+          <div className="flex items-center justify-center gap-3">
+            <BadgeCheck className="h-6 w-6 text-accent" />
+            <span className="text-lg font-heading font-semibold text-foreground">Consultant Daune Dedicat 24/7</span>
+            <BadgeCheck className="h-6 w-6 text-accent" />
           </div>
         </div>
       </section>
@@ -237,7 +280,7 @@ export default function Home() {
               </p>
               
               <ul className="space-y-4 mb-8">
-                {['Consultanță personalizată gratuită', 'Prețuri competitive de la mai mulți asigurători', 'Procesare rapidă a polițelor', 'Suport în caz de daune'].map((item, index) => <li key={index} className="flex items-center gap-3">
+                {['Consultanță personalizată gratuită', 'Prețuri competitive de la mai mulți asigurători', 'Procesare rapidă a polițelor', 'Dosare de daună & mașină la schimb'].map((item, index) => <li key={index} className="flex items-center gap-3">
                     <div className="w-6 h-6 rounded-full bg-success/10 flex items-center justify-center flex-shrink-0">
                       <svg className="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
