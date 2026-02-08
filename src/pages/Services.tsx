@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
-import { FileCheck, Car, Globe, Clock, Shield, CheckCircle, ChevronRight, Phone } from 'lucide-react';
+import { FileCheck, Car, CarFront, Clock, Shield, CheckCircle, ChevronRight, Phone, FileWarning, Mail, MessageSquare, Zap, BadgeCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
 import Layout from '@/components/layout/Layout';
+import WhatsAppCTA from '@/components/WhatsAppCTA';
 import rcaImage from '@/assets/rca-insurance.jpg';
 import cascoImage from '@/assets/casco-insurance.jpg';
+import rentACarImage from '@/assets/rent-a-car.jpg';
 
 const services = [
   {
@@ -12,11 +14,11 @@ const services = [
     icon: FileCheck,
     title: 'Asigurare RCA',
     subtitle: 'Răspundere Civilă Auto',
-    description: 'Asigurarea obligatorie de răspundere civilă auto este esențială pentru circulația pe drumurile publice din România. Polița RCA acoperă daunele cauzate terților în caz de accident.',
+    description: 'Asigurarea obligatorie de răspundere civilă auto este esențială pentru circulația pe drumurile publice din România. Polița RCA acoperă daunele cauzate terților în caz de accident. Include și Carte Verde pentru deplasări internaționale.',
     image: rcaImage,
     features: [
       'Acoperire pentru daune materiale și corporale',
-      'Valabilitate pe tot teritoriul UE',
+      'Valabilitate pe tot teritoriul UE + Carte Verde inclusă',
       'Emisie rapidă a poliței',
       'Prețuri competitive de la mai mulți asigurători',
       'Asistență în caz de accident',
@@ -42,20 +44,37 @@ const services = [
     price: 'de la 500 RON / an',
   },
   {
-    id: 'carte-verde',
-    icon: Globe,
-    title: 'Carte Verde',
-    subtitle: 'Asigurare Internațională',
-    description: 'Cartea Verde este certificatul internațional de asigurare auto care vă permite să circulați legal în afara granițelor României.',
+    id: 'dosare-dauna',
+    icon: FileWarning,
+    title: 'Dosare de Daună & Mașină la Schimb',
+    subtitle: 'Asistență Completă',
+    description: 'În caz de accident, nu ești singur. Îți deschidem dosarul de daună și gestionăm întreaga birocrație pentru soluționare. Beneficiu VIP: Îți oferim Mașină la Schimb GRATUIT pe toată durata reparației/soluționării dosarului.',
     features: [
-      'Valabilitate în peste 40 de țări',
-      'Acoperire conform legislației locale',
-      'Emisie imediată',
-      'Necesar pentru călătorii în afara UE',
-      'Extensie pentru polița RCA',
-      'Asistență internațională 24/7',
+      'Deschidere dosar de daună complet',
+      'Gestionarea întregii birocrații',
+      'Mașină la Schimb GRATUIT',
+      'Consultant Daune Dedicat 24/7',
+      'Urmărirea dosarului până la soluționare',
+      'Asistență la constatarea amiabilă',
     ],
-    price: 'de la 50 RON / lună',
+    price: 'Serviciu inclus',
+    isMagnet: true,
+  },
+  {
+    id: 'inchirieri-auto',
+    icon: CarFront,
+    title: 'Închirieri Auto',
+    subtitle: 'Mobilitate Modernă',
+    description: 'Pregătim o flotă modernă pentru nevoile tale de mobilitate. Serviciul de închirieri auto Alpha va fi disponibil în curând în Onești și împrejurimi.',
+    image: rentACarImage,
+    features: [
+      'Flotă modernă și întreținută',
+      'Prețuri competitive',
+      'Închiriere pe termen scurt sau lung',
+      'Disponibil în Onești și împrejurimi',
+    ],
+    price: 'În curând',
+    isComingSoon: true,
   },
   {
     id: 'asistenta',
@@ -86,9 +105,44 @@ export default function Services() {
               Serviciile Noastre
             </h1>
             <p className="text-xl text-primary-foreground/80">
-              Oferim o gamă completă de asigurări auto pentru a vă proteja pe drum și în afara lui. 
+              Oferim o gamă completă de asigurări auto și servicii conexe pentru a vă proteja pe drum și în afara lui. 
               Alegeți protecția potrivită pentru nevoile dumneavoastră.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Delivery Visibility Banner */}
+      <section className="py-6 bg-accent/5 border-b border-accent/20">
+        <div className="container-wide">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center">
+                <Mail className="h-5 w-5 text-accent" />
+              </div>
+              <span className="text-foreground font-medium">Polița ta ajunge instant pe Email</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-full bg-[#25D366]/10 flex items-center justify-center">
+                <MessageSquare className="h-5 w-5 text-[#25D366]" />
+              </div>
+              <span className="text-foreground font-medium">Sau direct pe WhatsApp</span>
+            </div>
+            <Badge variant="secondary" className="text-sm px-4 py-1.5">
+              <Zap className="h-3.5 w-3.5 mr-1.5" />
+              Emitem polița pe loc, oriunde te-ai afla
+            </Badge>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Badge */}
+      <section className="py-4 bg-primary/5 border-b border-primary/10">
+        <div className="container-wide">
+          <div className="flex items-center justify-center gap-3">
+            <BadgeCheck className="h-6 w-6 text-accent" />
+            <span className="text-lg font-heading font-semibold text-foreground">Consultant Daune Dedicat 24/7</span>
+            <BadgeCheck className="h-6 w-6 text-accent" />
           </div>
         </div>
       </section>
@@ -114,22 +168,32 @@ export default function Services() {
                         className="w-full h-80 object-cover"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent" />
-                      <div className="absolute bottom-6 left-6 right-6">
+                      <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between">
                         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card/90 backdrop-blur">
                           <service.icon className="h-5 w-5 text-accent" />
                           <span className="font-medium text-foreground">{service.subtitle}</span>
                         </div>
+                        {'isComingSoon' in service && service.isComingSoon && (
+                          <Badge className="bg-warning text-warning-foreground">În curând</Badge>
+                        )}
                       </div>
                     </div>
                   ) : (
-                    <div className="relative rounded-2xl overflow-hidden shadow-elevated gradient-hero p-12 flex items-center justify-center min-h-[320px]">
+                    <div className={`relative rounded-2xl overflow-hidden shadow-elevated p-12 flex items-center justify-center min-h-[320px] ${'isMagnet' in service && service.isMagnet ? 'bg-gradient-to-br from-accent/90 to-accent' : 'gradient-hero'}`}>
                       <div className="text-center">
-                        <div className="w-24 h-24 rounded-2xl bg-primary-foreground/10 flex items-center justify-center mx-auto mb-4">
-                          <service.icon className="h-12 w-12 text-primary-foreground" />
+                        <div className={`w-24 h-24 rounded-2xl flex items-center justify-center mx-auto mb-4 ${'isMagnet' in service && service.isMagnet ? 'bg-accent-foreground/10' : 'bg-primary-foreground/10'}`}>
+                          <service.icon className={`h-12 w-12 ${'isMagnet' in service && service.isMagnet ? 'text-accent-foreground' : 'text-primary-foreground'}`} />
                         </div>
-                        <div className="text-xl font-heading font-semibold text-primary-foreground">
+                        <div className={`text-xl font-heading font-semibold ${'isMagnet' in service && service.isMagnet ? 'text-accent-foreground' : 'text-primary-foreground'}`}>
                           {service.subtitle}
                         </div>
+                        {'isMagnet' in service && service.isMagnet && (
+                          <div className="mt-4">
+                            <Badge className="bg-accent-foreground/20 text-accent-foreground text-sm px-3 py-1">
+                              ✨ Mașină la Schimb GRATUIT
+                            </Badge>
+                          </div>
+                        )}
                       </div>
                     </div>
                   )}
@@ -163,18 +227,32 @@ export default function Services() {
                       <div className="text-sm text-muted-foreground">Preț orientativ</div>
                       <div className="text-2xl font-heading font-bold text-accent">{service.price}</div>
                     </div>
-                    <div className="text-xs text-muted-foreground">
-                      * Prețul final depinde de specificațiile vehiculului și istoricul conducătorului
-                    </div>
+                    {'isComingSoon' in service && service.isComingSoon ? (
+                      <div className="text-xs text-muted-foreground">
+                        * Serviciul va fi disponibil în curând în Onești și împrejurimi
+                      </div>
+                    ) : (
+                      <div className="text-xs text-muted-foreground">
+                        * Prețul final depinde de specificațiile vehiculului și istoricul conducătorului
+                      </div>
+                    )}
                   </div>
 
-                  <div className="flex gap-4">
-                    <Button asChild className="gradient-accent shadow-lg">
-                      <Link to="/contact">
-                        Solicită Ofertă
-                        <ChevronRight className="ml-2 h-5 w-5" />
-                      </Link>
-                    </Button>
+                  <div className="flex flex-wrap gap-4">
+                    {'isMagnet' in service && service.isMagnet ? (
+                      <WhatsAppCTA 
+                        variant="section" 
+                        className="gradient-accent shadow-lg"
+                        label="Asistență Daune"
+                      />
+                    ) : (
+                      <Button asChild className="gradient-accent shadow-lg">
+                        <Link to="/contact">
+                          Solicită Ofertă
+                          <ChevronRight className="ml-2 h-5 w-5" />
+                        </Link>
+                      </Button>
+                    )}
                     <Button asChild variant="outline">
                       <a href="tel:+40755365650">
                         <Phone className="mr-2 h-5 w-5" />
@@ -208,18 +286,19 @@ export default function Services() {
                   <th className="px-6 py-4 text-left font-heading font-semibold">Caracteristică</th>
                   <th className="px-6 py-4 text-center font-heading font-semibold">RCA</th>
                   <th className="px-6 py-4 text-center font-heading font-semibold">CASCO</th>
-                  <th className="px-6 py-4 text-center font-heading font-semibold">Carte Verde</th>
+                  <th className="px-6 py-4 text-center font-heading font-semibold">Dosare Daună</th>
                   <th className="px-6 py-4 text-center font-heading font-semibold">Asistență</th>
                 </tr>
               </thead>
               <tbody>
                 {[
-                  ['Obligatorie legal', true, false, 'Afară UE', false],
-                  ['Acoperire daune proprii', false, true, false, false],
-                  ['Acoperire daune terți', true, false, true, false],
+                  ['Obligatorie legal', true, false, false, false],
+                  ['Acoperire daune proprii', false, true, true, false],
+                  ['Acoperire daune terți', true, false, false, false],
                   ['Furt și vandalism', false, true, false, false],
-                  ['Suport 24/7', false, 'Opțional', false, true],
-                  ['Valabilitate internațională', 'UE', 'Opțional', true, 'Opțional'],
+                  ['Mașină la schimb', false, 'Opțional', true, false],
+                  ['Suport 24/7', false, 'Opțional', true, true],
+                  ['Carte Verde inclusă', true, false, false, false],
                 ].map((row, i) => (
                   <tr key={i} className="border-t border-border">
                     <td className="px-6 py-4 font-medium text-foreground">{row[0]}</td>

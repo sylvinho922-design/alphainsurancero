@@ -23,13 +23,13 @@ const contactInfo = [{
 }, {
   icon: MapPin,
   title: 'Adresă',
-  details: ['Nr. 76, Sat Casin', 'Județul Bacău, 607090', 'România']
+  details: ['Strada Radu Rosetti, Nr. 4', 'Onești, Jud. Bacău', 'România']
 }, {
   icon: Clock,
   title: 'Program',
   details: ['Luni - Vineri: 09:00 - 18:00', 'Sâmbătă: 10:00 - 14:00', 'Duminică: Închis']
 }];
-const serviceOptions = ['Asigurare RCA', 'Asigurare CASCO', 'Carte Verde', 'Asistență Rutieră', 'Consultanță Generală', 'Altele'];
+const serviceOptions = ['Asigurare RCA', 'Asigurare CASCO', 'Dosare de Daună', 'Închirieri Auto', 'Asistență Rutieră', 'Consultanță Generală', 'Altele'];
 export default function Contact() {
   const {
     toast
@@ -300,21 +300,21 @@ export default function Contact() {
                     </div>
                     <CardTitle className="text-2xl font-heading">Locația Noastră</CardTitle>
                   </div>
-                  <CardDescription>
-                    Ne găsiți în Sat Casin, Județul Bacău. Vizitați-ne pentru consultanță personalizată.
-                  </CardDescription>
+                   <CardDescription>
+                    Ne găsiți pe Strada Radu Rosetti, Nr. 4, Onești. Vizitați-ne pentru consultanță personalizată.
+                   </CardDescription>
                 </CardHeader>
                 <CardContent className="p-0">
                   <div className="aspect-square lg:aspect-auto lg:h-[500px] w-full rounded-b-lg overflow-hidden">
                     <iframe 
-                      src="https://maps.google.com/maps?q=Sat+Casin,+Bacau,+Romania&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                      src="https://maps.google.com/maps?q=Strada+Radu+Rosetti+4,+Onesti,+Bacau,+Romania&t=&z=15&ie=UTF8&iwloc=&output=embed" 
                       width="100%" 
                       height="100%" 
                       style={{ border: 0 }} 
                       allowFullScreen 
                       loading="lazy" 
                       referrerPolicy="no-referrer-when-downgrade" 
-                      title="Alpha Insurance Location - Sat Casin, Bacău" 
+                      title="Alpha Insurance Location - Onești, Bacău" 
                     />
                   </div>
                 </CardContent>

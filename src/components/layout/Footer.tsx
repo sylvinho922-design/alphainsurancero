@@ -5,7 +5,8 @@ const footerLinks = {
   servicii: [
     { name: 'Asigurare RCA', href: '/servicii#rca' },
     { name: 'Asigurare CASCO', href: '/servicii#casco' },
-    { name: 'Carte Verde', href: '/servicii#carte-verde' },
+    { name: 'Dosare de Daună', href: '/servicii#dosare-dauna' },
+    { name: 'Închirieri Auto', href: '/servicii#inchirieri-auto' },
     { name: 'Asistență Rutieră', href: '/servicii#asistenta' },
   ],
   companie: [
@@ -127,7 +128,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-3 text-primary-foreground/70 text-sm">
                 <MapPin className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                <span>Nr. 76, Sat Casin, Județul Bacău, 607090, România</span>
+                <span>Strada Radu Rosetti, Nr. 4, Onești, Jud. Bacău, România</span>
               </li>
             </ul>
           </div>

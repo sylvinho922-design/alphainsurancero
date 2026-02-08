@@ -29,10 +29,11 @@ const values = [
 ];
 
 const milestones = [
-  { year: '2021', title: 'Înființare', description: 'Alpha Insurance SRL a fost fondată în Bacău.' },
+  { year: '2021', title: 'Înființare', description: 'Alpha Insurance SRL a fost fondată în Onești, Bacău.' },
   { year: '2022', title: 'Creștere', description: 'Am depășit 200 de clienți mulțumiți.' },
   { year: '2023', title: 'Extindere', description: 'Am lansat servicii noi de asistență rutieră.' },
   { year: '2024', title: 'Inovație', description: 'Platforma online pentru oferte rapide.' },
+  { year: '2025', title: 'Dosare de Daună', description: 'Am lansat serviciul de gestionare dosare de daună cu mașină la schimb.' },
 ];
 
 export default function About() {
@@ -46,7 +47,7 @@ export default function About() {
               Despre Alpha Insurance
             </h1>
             <p className="text-xl text-primary-foreground/80">
-              Din 2021, suntem partenerul de încredere pentru asigurări auto al comunității din Bacău și nu numai.
+              Din 2021, suntem partenerul de încredere pentru asigurări auto al comunității din Onești și nu numai.
             </p>
           </div>
         </div>
@@ -62,7 +63,7 @@ export default function About() {
               </h2>
               <div className="space-y-4 text-muted-foreground">
                 <p>
-                  Alpha Insurance SRL a fost înființată în aprilie 2021 în Sat Casin, județul Bacău, 
+                  Alpha Insurance SRL a fost înființată în aprilie 2021 în Onești, județul Bacău, 
                   cu misiunea de a oferi servicii de asigurare auto accesibile și de calitate tuturor șoferilor din România.
                 </p>
                 <p>
