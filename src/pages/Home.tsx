@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Shield, Car, FileCheck, Clock, Users, Award, ChevronRight, Phone, Star, Zap, Camera, TrendingDown, CarFront, FileWarning, Mail, MessageSquare, BadgeCheck } from 'lucide-react';
+import { Shield, Car, FileCheck, Clock, Users, Award, ChevronRight, Phone, Star, Zap, Camera, TrendingDown, CarFront, FileWarning, Mail, MessageSquare, BadgeCheck, ScanLine } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -119,9 +119,17 @@ export default function Home() {
             animationDelay: '0.3s'
           }}>
               <WhatsAppCTA variant="hero" size="lg" className="px-8" />
-              <Button asChild variant="outline" size="lg" className="bg-primary-foreground/10 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/20">
+              <Button asChild size="lg" className="gradient-accent shadow-elevated hover:shadow-xl">
+                <Link to="/ofertare-rapida">
+                  <ScanLine className="mr-2 h-5 w-5" />
+                  Calculează RCA prin Foto
+                </Link>
+              </Button>
+            </div>
+            <div className="mt-4 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+              <Button asChild variant="outline" size="default" className="bg-primary-foreground/10 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/20">
                 <a href="tel:+40755365650">
-                  <Phone className="mr-2 h-5 w-5" />
+                  <Phone className="mr-2 h-4 w-4" />
                   Sună: 0755 365 650
                 </a>
               </Button>

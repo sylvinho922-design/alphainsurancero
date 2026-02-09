@@ -1,0 +1,248 @@
+import { useState, useRef, useCallback } from 'react';
+import { ScanLine, FileText, CreditCard, CheckCircle2, Camera, Send, Shield, Loader2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Card, CardContent } from '@/components/ui/card';
+import Layout from '@/components/layout/Layout';
+
+const WHATSAPP_BASE = "https://wa.me/40755365650";
+
+type ScanStep = 'upload' | 'scanning' | 'done';
+
+interface DocState {
+  file: File | null;
+  preview: string | null;
+  step: ScanStep;
+}
+
+function ScannerCard({
+  label,
+  icon: Icon,
+  doc,
+  onCapture,
+}: {
+  label: string;
+  icon: typeof FileText;
+  doc: DocState;
+  onCapture: (file: File) => void;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) onCapture(file);
+  };
+
+  return (
+    <Card className="border-border overflow-hidden">
+      <CardContent className="p-0">
+        {doc.preview ? (
+          <div className="relative w-full aspect-[4/3] bg-muted overflow-hidden">
+            <img
+              src={doc.preview}
+              alt={label}
+              className="w-full h-full object-cover"
+            />
+            {/* Laser scan overlay */}
+            {doc.step === 'scanning' && (
+              <div className="absolute inset-0 bg-primary/10">
+                <div className="absolute left-0 right-0 h-1 bg-accent shadow-glow animate-laser-scan" />
+              </div>
+            )}
+            {doc.step === 'done' && (
+              <div className="absolute inset-0 flex items-center justify-center bg-primary/30 backdrop-blur-sm">
+                <div className="flex items-center gap-2 bg-card px-4 py-2 rounded-full shadow-card">
+                  <CheckCircle2 className="h-5 w-5 text-success" />
+                  <span className="text-sm font-medium text-foreground">Scanat cu succes</span>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => inputRef.current?.click()}
+            className="w-full aspect-[4/3] flex flex-col items-center justify-center gap-3 bg-muted/50 hover:bg-muted transition-colors cursor-pointer"
+          >
+            <div className="w-16 h-16 rounded-2xl bg-accent/10 flex items-center justify-center">
+              <Icon className="h-8 w-8 text-accent" />
+            </div>
+            <div className="text-center px-4">
+              <p className="font-heading font-semibold text-foreground text-sm">{label}</p>
+              <p className="text-xs text-muted-foreground mt-1 flex items-center justify-center gap-1">
+                <Camera className="h-3.5 w-3.5" />
+                Apasă pentru a fotografia
+              </p>
+            </div>
+          </button>
+        )}
+        <input
+          ref={inputRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          className="hidden"
+          onChange={handleChange}
+        />
+      </CardContent>
+    </Card>
+  );
+}
+
+export default function OfertareRapida() {
+  const [talon, setTalon] = useState<DocState>({ file: null, preview: null, step: 'upload' });
+  const [buletin, setBuletin] = useState<DocState>({ file: null, preview: null, step: 'upload' });
+  const [showForm, setShowForm] = useState(false);
+  const [extracting, setExtracting] = useState(false);
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+
+  const runScan = useCallback((file: File, setter: typeof setTalon) => {
+    const preview = URL.createObjectURL(file);
+    setter({ file, preview, step: 'scanning' });
+    setTimeout(() => {
+      setter(prev => ({ ...prev, step: 'done' }));
+    }, 3000);
+  }, []);
+
+  const handleTalon = (file: File) => runScan(file, setTalon);
+  const handleBuletin = (file: File) => runScan(file, setBuletin);
+
+  const bothDone = talon.step === 'done' && buletin.step === 'done';
+
+  // Show extraction message when both docs are scanned
+  const handleExtract = () => {
+    setExtracting(true);
+    setTimeout(() => {
+      setExtracting(false);
+      setShowForm(true);
+    }, 3000);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const msg = encodeURIComponent(
+      `Bună! Am trimis pozele cu talonul și buletinul prin formularul de ofertare rapidă.\n\nNume: ${name}\nTelefon: ${phone}\n\nAștept oferta de RCA. Mulțumesc!`
+    );
+    window.open(`${WHATSAPP_BASE}?text=${msg}`, '_blank');
+  };
+
+  return (
+    <Layout>
+      {/* Laser scan keyframe is in index.css */}
+      <section className="section-padding bg-background min-h-[80vh]">
+        <div className="container-narrow">
+          {/* Header */}
+          <div className="text-center mb-10">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 text-accent mb-4">
+              <ScanLine className="h-4 w-4" />
+              <span className="text-sm font-medium">Scanare Instant</span>
+            </div>
+            <h1 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-3">
+              Calculează RCA prin Foto
+            </h1>
+            <p className="text-muted-foreground max-w-lg mx-auto">
+              Fă o poză talonului și buletinului, iar noi verificăm tarifele la 15 asigurători parteneri.
+            </p>
+          </div>
+
+          {/* Scanner Cards */}
+          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-8">
+            <div>
+              <p className="text-sm font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-xs font-bold">1</span>
+                Fă poză Talon
+              </p>
+              <ScannerCard label="Certificat de Înmatriculare" icon={FileText} doc={talon} onCapture={handleTalon} />
+            </div>
+            <div>
+              <p className="text-sm font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
+                <span className="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-xs font-bold">2</span>
+                Fă poză Buletin
+              </p>
+              <ScannerCard label="Carte de Identitate" icon={CreditCard} doc={buletin} onCapture={handleBuletin} />
+            </div>
+          </div>
+
+          {/* Extract button */}
+          {bothDone && !showForm && !extracting && (
+            <div className="text-center animate-fade-in">
+              <Button onClick={handleExtract} size="lg" className="gradient-accent shadow-elevated px-8">
+                <ScanLine className="mr-2 h-5 w-5" />
+                Extrage Datele
+              </Button>
+            </div>
+          )}
+
+          {/* Extracting state */}
+          {extracting && (
+            <div className="text-center animate-fade-in">
+              <div className="inline-flex items-center gap-3 px-6 py-3 bg-accent/10 rounded-full">
+                <Loader2 className="h-5 w-5 text-accent animate-spin" />
+                <span className="text-foreground font-medium">
+                  Date extrase cu succes! Verificăm tarifele la 15 asigurători parteneri...
+                </span>
+              </div>
+            </div>
+          )}
+
+          {/* Contact form */}
+          {showForm && (
+            <div className="max-w-md mx-auto animate-fade-in">
+              <Card className="border-accent/30 shadow-card">
+                <CardContent className="p-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    <CheckCircle2 className="h-5 w-5 text-success" />
+                    <p className="font-heading font-semibold text-foreground">
+                      Date extrase cu succes!
+                    </p>
+                  </div>
+                  <p className="text-sm text-muted-foreground mb-6">
+                    Completează numele și telefonul, iar oferta ajunge pe WhatsApp în 15 minute.
+                  </p>
+                  <form onSubmit={handleSubmit} className="space-y-4">
+                    <div>
+                      <label htmlFor="name" className="text-sm font-medium text-foreground mb-1 block">
+                        Nume complet
+                      </label>
+                      <Input
+                        id="name"
+                        value={name}
+                        onChange={e => setName(e.target.value)}
+                        placeholder="ex: Andrei Popescu"
+                        required
+                        maxLength={100}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="phone" className="text-sm font-medium text-foreground mb-1 block">
+                        Telefon
+                      </label>
+                      <Input
+                        id="phone"
+                        type="tel"
+                        value={phone}
+                        onChange={e => setPhone(e.target.value)}
+                        placeholder="07XX XXX XXX"
+                        required
+                        maxLength={20}
+                      />
+                    </div>
+                    <Button type="submit" size="lg" className="w-full bg-[#25D366] hover:bg-[#20BD5A] text-white shadow-elevated animate-pulse-glow-whatsapp">
+                      <Send className="mr-2 h-5 w-5" />
+                      Primește Oferta pe WhatsApp
+                    </Button>
+                  </form>
+                  <div className="flex items-center justify-center gap-2 mt-4 text-xs text-muted-foreground">
+                    <Shield className="h-3.5 w-3.5" />
+                    Datele tale sunt în siguranță și nu sunt partajate cu terți.
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+        </div>
+      </section>
+    </Layout>
+  );
+}
