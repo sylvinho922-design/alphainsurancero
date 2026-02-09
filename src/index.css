@@ -199,6 +199,27 @@
   }
 }
 
+@keyframes laser-scan {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+.animate-laser-scan {
+  animation: laser-scan 2s ease-in-out infinite;
+}
+
 @keyframes pulse-glow-whatsapp {
   0%, 100% {
     box-shadow: 0 0 0 0 hsla(142, 70%, 49%, 0.7);
