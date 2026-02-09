@@ -36,8 +36,8 @@ const services = [{
   href: '/servicii#inchirieri-auto'
 }, {
   icon: Clock,
-  title: 'Asistență Rutieră',
-  description: 'Suport 24/7 în caz de pană sau accident, oriunde în România.',
+  title: 'Asistență Rutieră & Tractări Auto',
+  description: 'Suport 24/7 și tractări auto la cele mai avantajoase prețuri. Intervenție rapidă în zona Onești/Bacău.',
   href: '/servicii#asistenta'
 }];
 
@@ -52,8 +52,13 @@ const benefits = [{
 }, {
   icon: TrendingDown,
   title: 'Cele mai mici prețuri',
-  description: 'Comparăm toate companiile de top: Allianz, Groupama, Omniasig, Euroins.'
+  description: 'Comparăm toate companiile de top: Allianz, Groupama, Omniasig, Asirom, Generali și altele.'
 }];
+
+const partners = [
+  'Allianz', 'Groupama', 'Omniasig', 'Asirom', 'Generali', 
+  'Grawe', 'Axeria', 'Hellas Direct', 'Eazy Insurance'
+];
 
 const stats = [{
   value: '500+',
@@ -238,6 +243,13 @@ export default function Home() {
                   <p className="text-sm text-muted-foreground mb-4">
                     {service.description}
                   </p>
+                  {service.title === 'Dosare de Daună & Mașină la Schimb' && (
+                    <div className="mb-4 p-3 rounded-lg bg-accent/10 border border-accent/30">
+                      <p className="text-sm font-bold text-accent">
+                        🎁 BENEFICIU EXCLUSIV: La deschiderea dosarului de daună prin Alpha, primești MAȘINĂ LA SCHIMB GRATIS pe toată perioada reparației/soluționării.
+                      </p>
+                    </div>
+                  )}
                   <Link to={service.href} className="inline-flex items-center text-sm font-medium text-accent hover:text-accent/80 transition-colors">
                     Află mai multe
                     <ChevronRight className="ml-1 h-4 w-4" />
@@ -341,6 +353,25 @@ export default function Home() {
                   </div>
                 </CardContent>
               </Card>)}
+          </div>
+        </div>
+      </section>
+
+      {/* Partners Section */}
+      <section className="py-12 bg-secondary/30 border-y border-border">
+        <div className="container-wide">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-2">
+              Asigurătorii Noștri Parteneri
+            </h2>
+            <p className="text-muted-foreground">Comparăm ofertele pentru a-ți oferi cel mai bun preț</p>
+          </div>
+          <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10">
+            {partners.map((partner) => (
+              <div key={partner} className="px-6 py-3 bg-card rounded-xl border border-border shadow-soft hover:shadow-card transition-shadow">
+                <span className="text-sm md:text-base font-heading font-semibold text-foreground">{partner}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
