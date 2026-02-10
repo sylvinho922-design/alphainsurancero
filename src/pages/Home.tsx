@@ -107,7 +107,7 @@ export default function Home() {
             
             <p className="text-xl text-primary-foreground/80 mb-8 animate-fade-in" style={{
             animationDelay: '0.2s'
-          }}>Oferim soluții complete de asigurare auto: RCA, CASCO, Dosare de Daună(deschizi dosar de dauna ai masina GRATIS la schimb Asistență Rutieră si Tractari Auto . Prețuri competitive și servicii rapide de la experți în domeniu.</p>
+          }}>Oferim soluții complete de asigurare auto: RCA, CASCO, Dosare de Daună(deschizi dosar de dauna ai masina GRATIS la schimb) Asistență Rutieră si Tractari Auto . Prețuri competitive și servicii rapide de la experți în domeniu.</p>
             
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in" style={{
             animationDelay: '0.3s'
