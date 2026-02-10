@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import Layout from '@/components/layout/Layout';
+import { supabase } from '@/integrations/supabase/client';
+import { generateRefCode } from '@/lib/refCode';
 
 const WHATSAPP_BASE = "https://wa.me/40755365650";
 
@@ -13,6 +15,19 @@ interface DocState {
   file: File | null;
   preview: string | null;
   step: ScanStep;
+}
+
+function fileToBase64(file: File): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = reader.result as string;
+      // Strip data URL prefix to get raw base64
+      resolve(result.split(',')[1]);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
 }
 
 function ScannerCard({
@@ -38,12 +53,7 @@ function ScannerCard({
       <CardContent className="p-0">
         {doc.preview ? (
           <div className="relative w-full aspect-[4/3] bg-muted overflow-hidden">
-            <img
-              src={doc.preview}
-              alt={label}
-              className="w-full h-full object-cover"
-            />
-            {/* Laser scan overlay */}
+            <img src={doc.preview} alt={label} className="w-full h-full object-cover" />
             {doc.step === 'scanning' && (
               <div className="absolute inset-0 bg-primary/10">
                 <div className="absolute left-0 right-0 h-1 bg-accent shadow-glow animate-laser-scan" />
@@ -94,8 +104,11 @@ export default function OfertareRapida() {
   const [buletin, setBuletin] = useState<DocState>({ file: null, preview: null, step: 'upload' });
   const [showForm, setShowForm] = useState(false);
   const [extracting, setExtracting] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [refCode] = useState(() => generateRefCode());
 
   const runScan = useCallback((file: File, setter: typeof setTalon) => {
     const preview = URL.createObjectURL(file);
@@ -110,7 +123,6 @@ export default function OfertareRapida() {
 
   const bothDone = talon.step === 'done' && buletin.step === 'done';
 
-  // Show extraction message when both docs are scanned
   const handleExtract = () => {
     setExtracting(true);
     setTimeout(() => {
@@ -119,17 +131,51 @@ export default function OfertareRapida() {
     }, 3000);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = encodeURIComponent(
-      `Bună! Am trimis pozele cu talonul și buletinul prin formularul de ofertare rapidă.\n\nNume: ${name}\nTelefon: ${phone}\n\nAștept oferta de RCA. Mulțumesc!`
-    );
-    window.open(`${WHATSAPP_BASE}?text=${msg}`, '_blank');
+    if (!talon.file || !buletin.file) return;
+
+    setSubmitting(true);
+    try {
+      // Convert images to base64 for email attachments
+      const [talonB64, buletinB64] = await Promise.all([
+        fileToBase64(talon.file),
+        fileToBase64(buletin.file),
+      ]);
+
+      // Send via edge function (email with attachments)
+      const { error } = await supabase.functions.invoke('send-lead', {
+        body: {
+          type: 'rca-foto',
+          refCode,
+          name,
+          phone,
+          attachments: [
+            { filename: `talon-${refCode}.jpg`, content: talonB64 },
+            { filename: `buletin-${refCode}.jpg`, content: buletinB64 },
+          ],
+        },
+      });
+
+      if (error) throw error;
+
+      setSubmitted(true);
+
+      // Open WhatsApp with matching reference code
+      const msg = encodeURIComponent(
+        `Bună! Am trimis pozele cu talonul și buletinul prin formularul de ofertare rapidă.\n\nCod referință: ${refCode}\nNume: ${name}\nTelefon: ${phone}\n\nAștept oferta de RCA. Mulțumesc!`
+      );
+      window.open(`${WHATSAPP_BASE}?text=${msg}`, '_blank');
+    } catch (err) {
+      if (import.meta.env.DEV) console.error('Submit error:', err);
+      alert('A apărut o eroare. Vă rugăm încercați din nou.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <Layout>
-      {/* Laser scan keyframe is in index.css */}
       <section className="section-padding bg-background min-h-[80vh]">
         <div className="container-narrow">
           {/* Header */}
@@ -187,7 +233,7 @@ export default function OfertareRapida() {
           )}
 
           {/* Contact form */}
-          {showForm && (
+          {showForm && !submitted && (
             <div className="max-w-md mx-auto animate-fade-in">
               <Card className="border-accent/30 shadow-card">
                 <CardContent className="p-6">
@@ -197,8 +243,11 @@ export default function OfertareRapida() {
                       Date extrase cu succes!
                     </p>
                   </div>
-                  <p className="text-sm text-muted-foreground mb-6">
+                  <p className="text-sm text-muted-foreground mb-2">
                     Completează numele și telefonul, iar oferta ajunge pe WhatsApp în 15 minute.
+                  </p>
+                  <p className="text-xs text-muted-foreground mb-6">
+                    Cod referință: <span className="font-bold text-accent">{refCode}</span>
                   </p>
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
@@ -228,15 +277,49 @@ export default function OfertareRapida() {
                         maxLength={20}
                       />
                     </div>
-                    <Button type="submit" size="lg" className="w-full bg-[#25D366] hover:bg-[#20BD5A] text-white shadow-elevated animate-pulse-glow-whatsapp">
-                      <Send className="mr-2 h-5 w-5" />
-                      Primește Oferta pe WhatsApp
+                    <Button
+                      type="submit"
+                      size="lg"
+                      disabled={submitting}
+                      className="w-full bg-[#25D366] hover:bg-[#20BD5A] text-white shadow-elevated animate-pulse-glow-whatsapp"
+                    >
+                      {submitting ? (
+                        <>
+                          <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                          Se trimite...
+                        </>
+                      ) : (
+                        <>
+                          <Send className="mr-2 h-5 w-5" />
+                          Primește Oferta pe WhatsApp
+                        </>
+                      )}
                     </Button>
                   </form>
                   <div className="flex items-center justify-center gap-2 mt-4 text-xs text-muted-foreground">
                     <Shield className="h-3.5 w-3.5" />
                     Datele tale sunt în siguranță și nu sunt partajate cu terți.
                   </div>
+                </CardContent>
+              </Card>
+            </div>
+          )}
+
+          {/* Success state */}
+          {submitted && (
+            <div className="max-w-md mx-auto text-center animate-fade-in">
+              <Card className="border-success/30 shadow-card">
+                <CardContent className="p-8">
+                  <CheckCircle2 className="h-12 w-12 text-success mx-auto mb-4" />
+                  <h3 className="text-xl font-heading font-bold text-foreground mb-2">
+                    Cererea a fost trimisă cu succes!
+                  </h3>
+                  <p className="text-muted-foreground mb-2">
+                    Codul tău de referință: <span className="font-bold text-accent">{refCode}</span>
+                  </p>
+                  <p className="text-sm text-muted-foreground">
+                    Te contactăm pe WhatsApp cu oferta în maxim 15 minute.
+                  </p>
                 </CardContent>
               </Card>
             </div>
