@@ -130,7 +130,7 @@ const faqCategories = [{
     answer: 'Vă vom contacta cu 30 de zile înainte de expirare cu o ofertă de reînnoire. Puteți reînnoi online, telefonic sau la sediul nostru. Reînnoirea anticipată asigură continuitatea acoperirii.'
   }, {
     question: 'Pot anula o poliță după ce am încheiat-o?',
-    answer: 'Da, conform legii aveți dreptul de retragere în 14 zile de la încheierea contractului. După această perioadă, anularea este posibilă în anumite condiții, cu rambursarea pro-rata a primei.'
+    answer: 'Anularea sau rezilierea unei polițe RCA emise se poate face doar în situații specifice prevăzute de lege (vânzarea autovehiculului, radierea din circulație, asigurare multiplă) prin depunerea unei cereri scrise la asigurător, însoțită de documente justificative (contract vânzare-cumpărare, certificat de radiere). Se poate recupera prima de asigurare proporțional cu perioada neexpirată, dacă nu s-au produs daune.'
   }]
 }];
 export default function FAQ() {
