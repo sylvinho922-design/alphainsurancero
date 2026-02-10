@@ -57,7 +57,7 @@ const stats = [{
   value: '55000+',
   label: 'Clienți Mulțumiți'
 }, {
-  value: '4+',
+  value: '17+',
   label: 'Ani de Experiență'
 }, {
   value: '1000+',
