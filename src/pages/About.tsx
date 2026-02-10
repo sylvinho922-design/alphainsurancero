@@ -65,10 +65,7 @@ export default function About() {
                 Povestea Noastră
               </h2>
               <div className="space-y-4 text-muted-foreground">
-                <p>
-                  Alpha Insurance SRL a fost înființată în aprilie 2021 în Onești, județul Bacău, 
-                  cu misiunea de a oferi servicii de asigurare auto accesibile și de calitate tuturor șoferilor din România.
-                </p>
+                <p>Alpha Insurance SRL a fost înființată în aprilie 2021 însa experienta noastra in domeniul asigurarilor se intinde pe o perioada de peste 17 ani, incepand din 2009. Aceasta experienta profunda constituie temelia expertizei si a profesionalismului cu care servim clientii nostri din  Onești, județul Bacău, cu misiunea de a oferi servicii de asigurare auto accesibile și de calitate tuturor șoferilor din România.</p>
                 <p>
                   De-a lungul anilor, am construit o reputație solidă bazată pe profesionalism, 
                   transparență și dedicare față de clienții noștri. Colaborăm cu cei mai importanți 
