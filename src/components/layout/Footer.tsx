@@ -126,9 +126,16 @@ export default function Footer() {
                   <span>officeautototalplus@gmail.com</span>
                 </a>
               </li>
-              <li className="flex items-start gap-3 text-primary-foreground/70 text-sm">
-                <MapPin className="h-5 w-5 mt-0.5 flex-shrink-0" />
-                <span>Strada Radu Rosetti, Nr. 4, Onești, Jud. Bacău, România</span>
+              <li>
+                <a 
+                  href="https://www.google.com/maps/dir/?api=1&destination=Strada+Radu+Rosetti+4+Onesti+Romania"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-3 text-primary-foreground/70 hover:text-primary-foreground transition-colors text-sm"
+                >
+                  <MapPin className="h-5 w-5 mt-0.5 flex-shrink-0" />
+                  <span>Strada Radu Rosetti, Nr. 4, Onești, Jud. Bacău, România</span>
+                </a>
               </li>
             </ul>
           </div>

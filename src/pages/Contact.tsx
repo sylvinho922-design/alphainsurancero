@@ -24,7 +24,8 @@ const contactInfo = [{
 }, {
   icon: MapPin,
   title: 'Adresă',
-  details: ['Strada Radu Rosetti, Nr. 4', 'Onești, Jud. Bacău', 'România']
+  details: ['Strada Radu Rosetti, Nr. 4', 'Onești, Jud. Bacău', 'România'],
+  action: 'https://www.google.com/maps/dir/?api=1&destination=Strada+Radu+Rosetti+4+Onesti+Romania'
 }, {
   icon: Clock,
   title: 'Program',
@@ -150,7 +151,7 @@ export default function Contact() {
                   </div>
                   <h3 className="font-heading font-semibold text-foreground mb-2">{info.title}</h3>
                   {info.details.map((detail, i) => <p key={i} className="text-sm text-muted-foreground">
-                      {info.action && i === 0 ? <a href={info.action} className="hover:text-accent transition-colors">{detail}
+                      {info.action && i === 0 ? <a href={info.action} className="hover:text-accent transition-colors" {...(info.action.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{detail}
                         </a> : detail}
                     </p>)}
                 </CardContent>
