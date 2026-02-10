@@ -143,7 +143,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Build Resend payload
     const emailPayload: Record<string, unknown> = {
-      from: "Alpha Insurance <onboarding@resend.dev>",
+      from: "Alpha Insurance <office@asiguratot.ro>",
       to: ["officeautototalplus@gmail.com"],
       subject,
       html,
