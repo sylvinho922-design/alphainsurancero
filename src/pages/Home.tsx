@@ -10,6 +10,8 @@ import rcaImage from '@/assets/rca-insurance.jpg';
 import cascoImage from '@/assets/casco-insurance.jpg';
 import officeImage from '@/assets/office-atmosphere.jpg';
 import rentACarImage from '@/assets/rent-a-car.jpg';
+import dosareDaunaBg from '@/assets/dosare-dauna-bg.jpg';
+import tractariBg from '@/assets/tractari-bg.jpg';
 const services = [{
   icon: FileCheck,
   title: 'Asigurare RCA',
@@ -26,6 +28,7 @@ const services = [{
   icon: FileWarning,
   title: 'Dosare de Daună & Mașină la Schimb',
   description: 'Gestionăm dosarul de daună complet și îți oferim mașină la schimb GRATUIT.',
+  image: dosareDaunaBg,
   href: '/servicii#dosare-dauna'
 }, {
   icon: CarFront,
@@ -37,6 +40,7 @@ const services = [{
   icon: Clock,
   title: 'Asistență Rutieră & Tractări Auto',
   description: 'Suport 24/7 și tractări auto la cele mai avantajoase prețuri. Intervenție rapidă în zona Onești/Bacău.',
+  image: tractariBg,
   href: '/servicii#asistenta'
 }];
 const benefits = [{
@@ -67,19 +71,19 @@ const stats = [{
   label: 'Suport Clienți'
 }];
 const testimonials = [{
-  name: 'Maria Ionescu',
-  role: 'Client RCA',
-  content: 'Servicii excelente și prețuri competitive. Am primit polița RCA în aceeași zi. Recomand cu încredere!',
-  rating: 5
-}, {
-  name: 'Andrei Popescu',
-  role: 'Client CASCO',
-  content: 'Profesionalism și promptitudine. Echipa Alpha Insurance m-a ajutat să aleg cea mai bună asigurare CASCO pentru mașina mea.',
-  rating: 5
-}, {
-  name: 'Elena Dumitrescu',
+  name: 'Cristian M.',
   role: 'Client Dosare Daună',
-  content: 'Au gestionat dosarul de daună complet și mi-au oferit mașină la schimb gratuit. Mulțumesc pentru profesionalism!',
+  content: 'Am avut accident și în 2 ore aveam mașina la schimb gratis. S-au ocupat de tot dosarul de daună. Nota 10!',
+  rating: 5
+}, {
+  name: 'Elena P.',
+  role: 'Client Tractări Auto',
+  content: 'Cea mai ieftină tractare din zonă. Au ajuns în 20 de minute în Onești. Recomand cu încredere!',
+  rating: 5
+}, {
+  name: 'Andrei V.',
+  role: 'Client RCA',
+  content: 'Scanarea talonului e genială, am primit oferta RCA pe WhatsApp imediat. Super simplu.',
   rating: 5
 }];
 export default function Home() {
@@ -112,8 +116,8 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in" style={{
             animationDelay: '0.3s'
           }}>
-              <WhatsAppCTA variant="hero" size="lg" className="px-8" />
-              <Button asChild size="lg" className="gradient-accent shadow-elevated hover:shadow-xl">
+              <WhatsAppCTA variant="hero" size="lg" className="px-8 animate-bounce-soft" />
+              <Button asChild size="lg" className="gradient-accent shadow-elevated hover:shadow-xl animate-bounce-soft" style={{ animationDelay: '0.3s' }}>
                 <Link to="/ofertare-rapida">
                   <ScanLine className="mr-2 h-5 w-5" />
                   Calculează RCA prin Foto
@@ -123,7 +127,7 @@ export default function Home() {
             <div className="mt-4 animate-fade-in" style={{
             animationDelay: '0.4s'
           }}>
-              <Button asChild variant="outline" size="default" className="bg-primary-foreground/10 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/20">
+              <Button asChild variant="outline" size="default" className="bg-primary-foreground/10 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/20 animate-bounce-soft" style={{ animationDelay: '0.6s' }}>
                 <a href="tel:+40755365650">
                   <Phone className="mr-2 h-4 w-4" />
                   Sună: 0755 365 650
@@ -383,7 +387,26 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Mobile Sticky WhatsApp Button */}
-      <MobileStickyWhatsApp />
+      {/* Mobile Sticky CTA Bar */}
+      <div className="fixed bottom-0 left-0 right-0 z-50 p-2 bg-gradient-to-t from-background via-background to-transparent md:hidden">
+        <div className="flex gap-2">
+          <a
+            href="https://wa.me/40755365650?text=Bună!%20Vreau%20o%20ofertă%20de%20asigurare."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 flex items-center justify-center gap-2 py-3 bg-[#25D366] hover:bg-[#20BD5A] text-white font-bold text-sm rounded-xl shadow-elevated animate-pulse-glow-whatsapp transition-all"
+          >
+            <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Ofertă WhatsApp
+          </a>
+          <Link
+            to="/ofertare-rapida"
+            className="flex-1 flex items-center justify-center gap-2 py-3 gradient-accent text-accent-foreground font-bold text-sm rounded-xl shadow-elevated transition-all"
+          >
+            <ScanLine className="h-5 w-5" />
+            RCA prin Foto
+          </Link>
+        </div>
+      </div>
     </Layout>;
 }
