@@ -60,7 +60,7 @@ const stats = [{
   value: '17+',
   label: 'Ani de Experiență'
 }, {
-  value: '1000+',
+  value: '100000+',
   label: 'Polițe Emise'
 }, {
   value: '24/7',
