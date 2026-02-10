@@ -22,25 +22,25 @@ const values = [{
   description: 'Ne străduim să oferim cele mai bune servicii din industrie.'
 }];
 const milestones = [{
+  year: '2009',
+  title: 'Începutul',
+  description: 'Debutul în lumea asigurărilor. Primii pași în înțelegerea nevoilor clienților și gestionarea primelor polițe RCA și CASCO.'
+}, {
+  year: '2013',
+  title: 'Expertiza în Daune',
+  description: 'Aprofundarea proceselor de despăgubire. Am învățat că un broker bun se cunoaște în momentul accidentului, nu doar la semnarea poliței.'
+}, {
+  year: '2017',
+  title: 'Consolidarea',
+  description: 'Peste un deceniu de activitate. Construirea unei rețele solide de parteneri și soluționarea a sute de cazuri complexe de asistență rutieră.'
+}, {
   year: '2021',
-  title: 'Înființare',
-  description: 'Alpha Insurance SRL a fost fondată în Onești, Bacău.'
-}, {
-  year: '2022',
-  title: 'Creștere',
-  description: 'Am depășit 200 de clienți mulțumiți.'
-}, {
-  year: '2023',
-  title: 'Extindere',
-  description: 'Am lansat servicii noi de asistență rutieră.'
-}, {
-  year: '2024',
-  title: 'Inovație',
-  description: 'Platforma online pentru oferte rapide.'
+  title: 'Nașterea Alpha Insurance',
+  description: 'Lansarea brokerajului Alpha Insurance în Onești. Am combinat toată experiența acumulată din 2009 cu tehnologia de ultimă generație pentru a oferi servicii rapide și transparente.'
 }, {
   year: '2025',
-  title: 'Dosare de Daună',
-  description: 'Am lansat serviciul de gestionare dosare de daună cu mașină la schimb.'
+  title: 'Inovație & Digitalizare',
+  description: 'Digitalizarea proceselor prin scanare foto și servicii integrate de mașină la schimb gratis.'
 }];
 export default function About() {
   return <Layout>
@@ -51,7 +51,7 @@ export default function About() {
             <h1 className="text-4xl md:text-5xl font-heading font-bold text-primary-foreground mb-6">
               Despre Alpha Insurance
             </h1>
-            <p className="text-xl text-primary-foreground/80">Din 2009, suntem partenerul de încredere pentru asigurări auto al comunității din Onești și nu numai.</p>
+            <p className="text-xl text-primary-foreground/80">Peste 15 ani de experiență în asigurări, culminând cu lansarea unui brokeraj modern în 2021.</p>
           </div>
         </div>
       </section>
@@ -65,16 +65,16 @@ export default function About() {
                 Povestea Noastră
               </h2>
               <div className="space-y-4 text-muted-foreground">
-                <p>Alpha Insurance SRL a fost înființată în aprilie 2021 însa experienta noastra in domeniul asigurarilor se intinde pe o perioada de peste 17 ani, incepand din 2009. Aceasta experienta profunda constituie temelia expertizei si a profesionalismului cu care servim clientii nostri din  Onești, județul Bacău, cu misiunea de a oferi servicii de asigurare auto accesibile și de calitate tuturor șoferilor din România.</p>
+                <p>Alpha Insurance SRL a fost lansat în 2021, dar experiența noastră în domeniul asigurărilor începe din 2009 — peste 15 ani de activitate continuă. Această fundație solidă de expertiză constituie temelia brokerajului modern pe care l-am construit în Onești, județul Bacău.</p>
                 <p>
-                  De-a lungul anilor, am construit o reputație solidă bazată pe profesionalism, 
-                  transparență și dedicare față de clienții noștri. Colaborăm cu cei mai importanți 
-                  asigurători din România pentru a oferi cele mai bune prețuri și acoperiri.
+                  Am trecut prin toate etapele industriei: de la gestionarea primelor polițe RCA și CASCO, 
+                  la soluționarea a sute de dosare de daună complexe și construirea unei rețele de 
+                  parteneri de încredere printre cei mai importanți asigurători din România.
                 </p>
                 <p>
-                  Echipa noastră de consultanți experimentați este pregătită să vă ajute să alegeți 
-                  polița de asigurare potrivită nevoilor dumneavoastră, oferind consultanță personalizată 
-                  și suport continuu.
+                  În 2021, am decis să combinăm toată această experiență cu tehnologia de ultimă 
+                  generație — scanare foto pentru oferte instant, servicii digitale rapide și transparente, 
+                  și asistență completă de la poliță până la despăgubire.
                 </p>
               </div>
               
@@ -139,7 +139,7 @@ export default function About() {
               Evoluția Noastră
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Momentele cheie din istoria Alpha Insurance.
+              De la primii pași în 2009 până la brokerajul modern de astăzi.
             </p>
           </div>
 
