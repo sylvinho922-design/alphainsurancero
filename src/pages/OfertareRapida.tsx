@@ -163,7 +163,7 @@ export default function OfertareRapida() {
 
       // Open WhatsApp with matching reference code
       const msg = encodeURIComponent(
-        `Bună! Am trimis pozele cu talonul și buletinul prin formularul de ofertare rapidă.\n\nCod referință: ${refCode}\nNume: ${name}\nTelefon: ${phone}\n\nAștept oferta de RCA. Mulțumesc!`
+        `Salut! Tocmai am trimis documentele scanate pentru oferta RCA.\n\nCod referință: ${refCode}\nNume: ${name}\nTelefon: ${phone}`
       );
       window.open(`${WHATSAPP_BASE}?text=${msg}`, '_blank');
     } catch (err) {
