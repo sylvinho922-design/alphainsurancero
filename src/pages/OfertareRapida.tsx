@@ -17,16 +17,22 @@ interface DocState {
   step: ScanStep;
 }
 
-function fileToBase64(file: File): Promise<string> {
+function compressImage(file: File, maxWidth = 1200, quality = 0.7): Promise<string> {
   return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const result = reader.result as string;
-      // Strip data URL prefix to get raw base64
-      resolve(result.split(',')[1]);
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      const ratio = Math.min(maxWidth / img.width, 1);
+      canvas.width = img.width * ratio;
+      canvas.height = img.height * ratio;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return reject(new Error('Canvas not supported'));
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL('image/jpeg', quality);
+      resolve(dataUrl.split(',')[1]);
     };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
   });
 }
 
@@ -139,8 +145,8 @@ export default function OfertareRapida() {
     try {
       // Convert images to base64 for email attachments
       const [talonB64, buletinB64] = await Promise.all([
-        fileToBase64(talon.file),
-        fileToBase64(buletin.file),
+        compressImage(talon.file),
+        compressImage(buletin.file),
       ]);
 
       // Send via edge function (email with attachments)
