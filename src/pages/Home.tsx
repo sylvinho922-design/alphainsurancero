@@ -10,7 +10,6 @@ import rcaImage from '@/assets/rca-insurance.jpg';
 import cascoImage from '@/assets/casco-insurance.jpg';
 import officeImage from '@/assets/office-atmosphere.jpg';
 import rentACarImage from '@/assets/rent-a-car.jpg';
-
 const services = [{
   icon: FileCheck,
   title: 'Asigurare RCA',
@@ -40,7 +39,6 @@ const services = [{
   description: 'Suport 24/7 și tractări auto la cele mai avantajoase prețuri. Intervenție rapidă în zona Onești/Bacău.',
   href: '/servicii#asistenta'
 }];
-
 const benefits = [{
   icon: Zap,
   title: 'Ofertă în 15 minute',
@@ -54,12 +52,7 @@ const benefits = [{
   title: 'Cele mai mici prețuri',
   description: 'Comparăm toate companiile de top: Allianz, Groupama, Omniasig, Asirom, Generali și altele.'
 }];
-
-const partners = [
-  'Allianz', 'Groupama', 'Omniasig', 'Asirom', 'Generali', 
-  'Grawe', 'Axeria', 'Hellas Direct', 'Eazy Insurance'
-];
-
+const partners = ['Allianz', 'Groupama', 'Omniasig', 'Asirom', 'Generali', 'Grawe', 'Axeria', 'Hellas Direct', 'Eazy Insurance'];
 const stats = [{
   value: '500+',
   label: 'Clienți Mulțumiți'
@@ -73,7 +66,6 @@ const stats = [{
   value: '24/7',
   label: 'Suport Clienți'
 }];
-
 const testimonials = [{
   name: 'Maria Ionescu',
   role: 'Client RCA',
@@ -115,10 +107,7 @@ export default function Home() {
             
             <p className="text-xl text-primary-foreground/80 mb-8 animate-fade-in" style={{
             animationDelay: '0.2s'
-          }}>
-              Oferim soluții complete de asigurare auto: RCA, CASCO, Dosare de Daună și Asistență Rutieră. 
-              Prețuri competitive și servicii rapide de la experți în domeniu.
-            </p>
+          }}>Oferim soluții complete de asigurare auto: RCA, CASCO, Dosare de Daună(deschizi dosar de dauna ai masina GRATIS la schimb Asistență Rutieră si Tractari Auto . Prețuri competitive și servicii rapide de la experți în domeniu.</p>
             
             <div className="flex flex-col sm:flex-row gap-4 animate-fade-in" style={{
             animationDelay: '0.3s'
@@ -131,7 +120,9 @@ export default function Home() {
                 </Link>
               </Button>
             </div>
-            <div className="mt-4 animate-fade-in" style={{ animationDelay: '0.4s' }}>
+            <div className="mt-4 animate-fade-in" style={{
+            animationDelay: '0.4s'
+          }}>
               <Button asChild variant="outline" size="default" className="bg-primary-foreground/10 border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/20">
                 <a href="tel:+40755365650">
                   <Phone className="mr-2 h-4 w-4" />
@@ -153,8 +144,9 @@ export default function Home() {
             <p className="text-muted-foreground">Cel mai rapid mod de a obține o ofertă de asigurare</p>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
-            {benefits.map((benefit, index) => (
-              <div key={benefit.title} className="flex items-start gap-4 p-6 bg-card rounded-xl border border-border hover:border-[#25D366]/50 hover:shadow-card transition-all animate-fade-in" style={{ animationDelay: `${index * 0.1}s` }}>
+            {benefits.map((benefit, index) => <div key={benefit.title} className="flex items-start gap-4 p-6 bg-card rounded-xl border border-border hover:border-[#25D366]/50 hover:shadow-card transition-all animate-fade-in" style={{
+            animationDelay: `${index * 0.1}s`
+          }}>
                 <div className="w-12 h-12 rounded-xl bg-[#25D366]/10 flex items-center justify-center flex-shrink-0">
                   <benefit.icon className="h-6 w-6 text-[#25D366]" />
                 </div>
@@ -162,8 +154,7 @@ export default function Home() {
                   <h3 className="font-heading font-semibold text-foreground mb-1">{benefit.title}</h3>
                   <p className="text-sm text-muted-foreground">{benefit.description}</p>
                 </div>
-              </div>
-            ))}
+              </div>)}
           </div>
         </div>
       </section>
@@ -243,13 +234,11 @@ export default function Home() {
                   <p className="text-sm text-muted-foreground mb-4">
                     {service.description}
                   </p>
-                  {service.title === 'Dosare de Daună & Mașină la Schimb' && (
-                    <div className="mb-4 p-3 rounded-lg bg-accent/10 border border-accent/30">
+                  {service.title === 'Dosare de Daună & Mașină la Schimb' && <div className="mb-4 p-3 rounded-lg bg-accent/10 border border-accent/30">
                       <p className="text-sm font-bold text-accent">
                         🎁 BENEFICIU EXCLUSIV: La deschiderea dosarului de daună prin Alpha, primești MAȘINĂ LA SCHIMB GRATIS pe toată perioada reparației/soluționării.
                       </p>
-                    </div>
-                  )}
+                    </div>}
                   <Link to={service.href} className="inline-flex items-center text-sm font-medium text-accent hover:text-accent/80 transition-colors">
                     Află mai multe
                     <ChevronRight className="ml-1 h-4 w-4" />
@@ -367,11 +356,9 @@ export default function Home() {
             <p className="text-muted-foreground">Comparăm ofertele pentru a-ți oferi cel mai bun preț</p>
           </div>
           <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10">
-            {partners.map((partner) => (
-              <div key={partner} className="px-6 py-3 bg-card rounded-xl border border-border shadow-soft hover:shadow-card transition-shadow">
+            {partners.map(partner => <div key={partner} className="px-6 py-3 bg-card rounded-xl border border-border shadow-soft hover:shadow-card transition-shadow">
                 <span className="text-sm md:text-base font-heading font-semibold text-foreground">{partner}</span>
-              </div>
-            ))}
+              </div>)}
           </div>
         </div>
       </section>
