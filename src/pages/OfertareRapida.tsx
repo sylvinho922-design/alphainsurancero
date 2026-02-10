@@ -1,9 +1,11 @@
 import { useState, useRef, useCallback } from 'react';
 import { ScanLine, FileText, CreditCard, CheckCircle2, Camera, Send, Shield, Loader2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import Layout from '@/components/layout/Layout';
+import { Checkbox } from '@/components/ui/checkbox';
 import { supabase } from '@/integrations/supabase/client';
 import { generateRefCode } from '@/lib/refCode';
 
@@ -114,6 +116,7 @@ export default function OfertareRapida() {
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [gdprAccepted, setGdprAccepted] = useState(false);
   const [refCode] = useState(() => generateRefCode());
 
   const runScan = useCallback((file: File, setter: typeof setTalon) => {
@@ -283,10 +286,24 @@ export default function OfertareRapida() {
                         maxLength={20}
                       />
                     </div>
+                    <div className="flex items-start gap-3">
+                      <Checkbox
+                        id="gdpr-consent-rca"
+                        checked={gdprAccepted}
+                        onCheckedChange={(checked) => setGdprAccepted(checked === true)}
+                        className="mt-0.5"
+                      />
+                      <label htmlFor="gdpr-consent-rca" className="text-xs text-muted-foreground leading-relaxed cursor-pointer">
+                        Sunt de acord cu prelucrarea datelor mele personale conform{' '}
+                        <Link to="/confidentialitate" className="text-accent hover:underline font-medium">
+                          Politicii de Confidențialitate
+                        </Link>.
+                      </label>
+                    </div>
                     <Button
                       type="submit"
                       size="lg"
-                      disabled={submitting}
+                      disabled={submitting || !gdprAccepted}
                       className="w-full bg-[#25D366] hover:bg-[#20BD5A] text-white shadow-elevated animate-pulse-glow-whatsapp"
                     >
                       {submitting ? (

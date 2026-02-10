@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, Calendar, CheckCircle, Loader2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { generateRefCode } from '@/lib/refCode';
 import { Button } from '@/components/ui/button';
@@ -9,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
+import { Checkbox } from '@/components/ui/checkbox';
 import Layout from '@/components/layout/Layout';
 import WhatsAppCTA from '@/components/WhatsAppCTA';
 const contactInfo = [{
@@ -38,7 +40,7 @@ export default function Contact() {
   } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
-  
+  const [gdprAccepted, setGdprAccepted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -248,13 +250,27 @@ export default function Contact() {
                         <Textarea id="message" name="message" placeholder="Detalii suplimentare despre cererea ta..." value={formData.message} onChange={handleChange} rows={4} maxLength={1000} />
                       </div>
 
-                      {/* Honeypot field - hidden from real users, filled by bots */}
                       <div className="absolute -left-[9999px] opacity-0 h-0 overflow-hidden" aria-hidden="true">
                         <Label htmlFor="website">Website</Label>
                         <Input id="website" name="website" type="text" value={formData.website} onChange={handleChange} tabIndex={-1} autoComplete="off" />
                       </div>
 
-                      <Button type="submit" className="w-full gradient-accent shadow-lg" disabled={isSubmitting}>
+                      <div className="flex items-start gap-3">
+                        <Checkbox
+                          id="gdpr-consent"
+                          checked={gdprAccepted}
+                          onCheckedChange={(checked) => setGdprAccepted(checked === true)}
+                          className="mt-0.5"
+                        />
+                        <label htmlFor="gdpr-consent" className="text-xs text-muted-foreground leading-relaxed cursor-pointer">
+                          Sunt de acord cu prelucrarea datelor mele personale conform{' '}
+                          <Link to="/confidentialitate" className="text-accent hover:underline font-medium">
+                            Politicii de Confidențialitate
+                          </Link>.
+                        </label>
+                      </div>
+
+                      <Button type="submit" className="w-full gradient-accent shadow-lg" disabled={isSubmitting || !gdprAccepted}>
                         {isSubmitting ? <>
                             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                             Se trimite...
@@ -266,9 +282,9 @@ export default function Contact() {
 
                       <p className="text-xs text-muted-foreground text-center">
                         Prin trimiterea acestui formular, sunteți de acord cu{' '}
-                        <a href="/confidentialitate" className="text-accent hover:underline">
+                        <Link to="/confidentialitate" className="text-accent hover:underline">
                           Politica de Confidențialitate
-                        </a>
+                        </Link>
                         .
                       </p>
                     </form>}
