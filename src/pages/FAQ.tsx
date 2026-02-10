@@ -124,7 +124,7 @@ const faqCategories = [{
     answer: 'Acceptăm plăți prin: transfer bancar, card bancar (online sau la sediu), numerar la sediu, și plată în rate pentru anumite produse. Contactați-ne pentru detalii despre opțiunile disponibile.'
   }, {
     question: 'Pot primi polița în format electronic?',
-    answer: 'Da, toate polițele pot fi emise în format electronic (PDF) și trimise pe email. Polițele electronice au aceeași valabilitate legală ca cele pe hârtie.'
+    answer: 'Da, toate polițele pot fi emise în format electronic (PDF) și trimise pe email sau WhatsApp. Polițele electronice au aceeași valabilitate legală ca cele pe hârtie.'
   }, {
     question: 'Cum îmi reînnoiesc polița?',
     answer: 'Vă vom contacta cu 30 de zile înainte de expirare cu o ofertă de reînnoire. Puteți reînnoi online, telefonic sau la sediul nostru. Reînnoirea anticipată asigură continuitatea acoperirii.'
