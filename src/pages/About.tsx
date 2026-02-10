@@ -85,7 +85,7 @@ export default function About() {
                     <div className="text-sm text-muted-foreground">Clienți Activi</div>
                   </div>
                   <div>
-                    <div className="text-3xl font-heading font-bold text-accent">1000+</div>
+                    <div className="text-3xl font-heading font-bold text-accent">100000+</div>
                     <div className="text-sm text-muted-foreground">Polițe Emise</div>
                   </div>
                 </div>
