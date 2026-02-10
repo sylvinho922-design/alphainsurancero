@@ -159,7 +159,7 @@ export default function Services() {
               <div 
                 key={service.id}
                 id={service.id}
-                className={`grid lg:grid-cols-2 gap-12 items-center scroll-mt-32 ${
+                className={`grid lg:grid-cols-2 gap-12 items-center scroll-mt-24 ${
                   index % 2 === 1 ? 'lg:flex-row-reverse' : ''
                 }`}
               >
