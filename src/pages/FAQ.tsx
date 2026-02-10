@@ -13,7 +13,7 @@ const faqCategories = [{
     answer: 'La Alpha Insurance, polița RCA poate fi emisă în aceeași zi, de obicei în câteva ore de la primirea documentelor complete. În cazuri urgente, putem finaliza procesul și mai rapid.'
   }, {
     question: 'Ce documente am nevoie pentru a încheia o poliță RCA?',
-    answer: 'Aveți nevoie de: cartea de identitate a proprietarului, certificatul de înmatriculare al vehiculului (sau cartea de identitate a vehiculului pentru mașinile noi), și permisul de conducere al conducătorilor auto principali.'
+    answer: 'Aveți nevoie de: certificat si buletin proprietar iar daca asigurarea se face in vederea inmatricularii, trebuie si contractele de vanzare cumparare cu luarea in evidenta la primaria noului proprietar.'
   }, {
     question: 'Ce factori influențează prețul RCA?',
     answer: 'Prețul RCA depinde de: vârsta și experiența conducătorilor, istoricul de daune, tipul și puterea vehiculului, localitatea de înmatriculare, și perioada de asigurare aleasă (6 sau 12 luni).'
