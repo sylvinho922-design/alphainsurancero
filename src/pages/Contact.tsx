@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, Calendar, CheckCircle, Loader2 } from 'lucide-react';
-import emailjs from '@emailjs/browser';
-import { EMAILJS_CONFIG } from '@/config/emailjs';
+import { supabase } from '@/integrations/supabase/client';
+import { generateRefCode } from '@/lib/refCode';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -79,21 +79,22 @@ export default function Contact() {
     if (formData.website) return;
 
     setIsSubmitting(true);
+    const refCode = generateRefCode();
     try {
-      await emailjs.send(
-        EMAILJS_CONFIG.SERVICE_ID,
-        EMAILJS_CONFIG.TEMPLATE_ID,
-        {
-          from_name: formData.name,
-          from_email: formData.email,
+      const { data, error } = await supabase.functions.invoke('send-lead', {
+        body: {
+          type: 'contact',
+          refCode,
+          name: formData.name,
+          email: formData.email,
           phone: formData.phone,
           service: formData.service,
-          preferred_date: formData.preferredDate || 'Nespecificată',
-          preferred_time: formData.preferredTime || 'Nespecificată',
-          message: formData.message || 'Fără mesaj suplimentar',
+          preferredDate: formData.preferredDate,
+          preferredTime: formData.preferredTime,
+          message: formData.message,
         },
-        EMAILJS_CONFIG.PUBLIC_KEY
-      );
+      });
+      if (error) throw error;
 
       setFormSubmitted(true);
       setFormData({
