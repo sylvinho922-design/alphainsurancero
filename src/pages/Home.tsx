@@ -54,7 +54,7 @@ const benefits = [{
 }];
 const partners = ['Allianz', 'Groupama', 'Omniasig', 'Asirom', 'Generali', 'Grawe', 'Axeria', 'Hellas Direct', 'Eazy Insurance'];
 const stats = [{
-  value: '500+',
+  value: '55000+',
   label: 'Clienți Mulțumiți'
 }, {
   value: '4+',
