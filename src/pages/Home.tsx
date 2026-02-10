@@ -292,8 +292,7 @@ export default function Home() {
                 De ce să alegi Alpha Insurance?
               </h2>
               <p className="text-lg text-muted-foreground mb-6">
-                Suntem o echipă de profesioniști dedicați care oferă servicii de asigurare de înaltă calitate. 
-                Din 2021, am ajutat sute de clienți să găsească protecția potrivită pentru vehiculele lor.
+                Suntem o echipă de profesioniști dedicați care oferă servicii de asigurare de înaltă calitate. Din 2009, am ajutat mii de clienți să găsească protecția potrivită pentru vehiculele lor.
               </p>
               
               <ul className="space-y-4 mb-8">
