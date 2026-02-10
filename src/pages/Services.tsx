@@ -7,6 +7,8 @@ import WhatsAppCTA from '@/components/WhatsAppCTA';
 import rcaImage from '@/assets/rca-insurance.jpg';
 import cascoImage from '@/assets/casco-insurance.jpg';
 import rentACarImage from '@/assets/rent-a-car.jpg';
+import dosareDaunaBg from '@/assets/dosare-dauna-bg.jpg';
+import tractariBg from '@/assets/tractari-bg.jpg';
 
 const services = [
   {
@@ -49,6 +51,7 @@ const services = [
     title: 'Dosare de Daună & Mașină la Schimb',
     subtitle: 'Asistență Completă',
     description: 'În caz de accident, nu ești singur. Îți deschidem dosarul de daună și gestionăm întreaga birocrație pentru soluționare. Beneficiu VIP: Îți oferim Mașină la Schimb GRATUIT pe toată durata reparației/soluționării dosarului.',
+    image: dosareDaunaBg,
     features: [
       'Deschidere dosar de daună complet',
       'Gestionarea întregii birocrații',
@@ -82,6 +85,7 @@ const services = [
     title: 'Asistență Rutieră & Tractări Auto',
     subtitle: 'Suport 24/7',
     description: 'Serviciul de asistență rutieră și tractări auto vă oferă sprijin imediat în caz de pană, accident sau orice altă situație neprevăzută pe drum. Cele mai avantajoase prețuri pentru tractări auto în zona Onești/Bacău.',
+    image: tractariBg,
     features: [
       'Disponibilitate 24/7, 365 zile pe an',
       'Tractări auto la cele mai avantajoase prețuri',
