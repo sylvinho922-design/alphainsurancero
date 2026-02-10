@@ -221,7 +221,7 @@ export default function OfertareRapida() {
             <div className="text-center animate-fade-in">
               <Button onClick={handleExtract} size="lg" className="gradient-accent shadow-elevated px-8">
                 <ScanLine className="mr-2 h-5 w-5" />
-                Extrage Datele
+                Trimite documentele
               </Button>
             </div>
           )}
