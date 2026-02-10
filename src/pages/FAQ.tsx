@@ -82,7 +82,7 @@ const faqCategories = [{
   name: 'Daune și Despăgubiri',
   faqs: [{
     question: 'Ce fac în caz de accident?',
-    answer: 'În caz de accident: 1) Asigurați siguranța tuturor participanților, 2) Apelați 112 dacă sunt răniți, 3) Completați constatarea amiabilă cu celălalt șofer, 4) Fotografiați locul accidentului, 5) Notificați asigurătorul în 24-48 ore.'
+    answer: 'În caz de accident: 1) Sunati la biroul nostru de daune si ne ocupam noi de tot, inclusiv MASINA DE SCHIMB GRATIS pentru persoana pagubita 2) Asigurați siguranța tuturor participanților, 3) Apelați 112 dacă sunt răniți, 4) Completați constatarea amiabilă cu celălalt șofer, 5) Fotografiați locul accidentului, 6) Notificați asigurătorul în 24-48 ore.'
   }, {
     question: 'Cât durează procesul de despăgubire?',
     answer: 'Pentru daunele simple, despăgubirea poate fi procesată în 2-4 săptămâni de la deschiderea dosarului complet. Pentru cazuri complexe sau cu răniți, procesul poate dura mai mult.'
