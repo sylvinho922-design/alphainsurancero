@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, Send, Calendar, CheckCircle, Loader2 } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import emailjs from '@emailjs/browser';
+import { EMAILJS_CONFIG } from '@/config/emailjs';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -73,44 +74,27 @@ export default function Contact() {
   };
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Honeypot check
+    if (formData.website) return;
+
     setIsSubmitting(true);
     try {
-      // Save appointment to database
-      const {
-        error: dbError
-      } = await supabase.from('appointments').insert({
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        service: formData.service,
-        preferred_date: formData.preferredDate || null,
-        preferred_time: formData.preferredTime || null,
-        message: formData.message || null
-      });
-      if (dbError) {
-        if (import.meta.env.DEV) console.error('Database error:', dbError);
-        throw new Error('Nu s-a putut salva programarea');
-      }
-
-      // Send email notification (includes honeypot and Turnstile token for bot detection)
-      const {
-        error: emailError
-      } = await supabase.functions.invoke('send-appointment-notification', {
-        body: {
-          name: formData.name,
-          email: formData.email,
+      await emailjs.send(
+        EMAILJS_CONFIG.SERVICE_ID,
+        EMAILJS_CONFIG.TEMPLATE_ID,
+        {
+          from_name: formData.name,
+          from_email: formData.email,
           phone: formData.phone,
           service: formData.service,
-          preferredDate: formData.preferredDate,
-          preferredTime: formData.preferredTime,
-          message: formData.message,
-          website: formData.website // Honeypot field
-        }
-      });
-      if (emailError) {
-        if (import.meta.env.DEV) console.error('Email notification error:', emailError);
-        // Don't throw - appointment is saved, email failed
-      }
+          preferred_date: formData.preferredDate || 'Nespecificată',
+          preferred_time: formData.preferredTime || 'Nespecificată',
+          message: formData.message || 'Fără mesaj suplimentar',
+        },
+        EMAILJS_CONFIG.PUBLIC_KEY
+      );
+
       setFormSubmitted(true);
       setFormData({
         name: '',
