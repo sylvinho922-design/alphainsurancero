@@ -208,7 +208,7 @@ export default function TermsAndConditions() {
                   <ul className="text-muted-foreground space-y-2">
                     <li><strong className="text-foreground">Email:</strong> officeautototalplus@gmail.com</li>
                     <li><strong className="text-foreground">Telefon:</strong> 0755 365 650</li>
-                    <li><strong className="text-foreground">Adresă:</strong> Nr. 76, Sat Casin, Județul Bacău, 607090, România</li>
+                    <li><strong className="text-foreground">Adresă:</strong> Strada Radu Rosetti, Nr. 4, Onești, Jud. Bacău, România</li>
                   </ul>
                 </div>
               </div>

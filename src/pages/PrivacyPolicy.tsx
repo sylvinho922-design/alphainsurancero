@@ -52,7 +52,7 @@ export default function PrivacyPolicy() {
                 <div className="bg-card rounded-xl p-6 border border-border">
                   <p className="mb-2"><strong className="text-foreground">Alpha Insurance SRL</strong></p>
                   <ul className="space-y-1 text-sm">
-                    <li><strong>Sediu:</strong> Nr. 76, Sat Casin, Județul Bacău, 607090, România</li>
+                    <li><strong>Sediu:</strong> Strada Radu Rosetti, Nr. 4, Onești, Jud. Bacău, România</li>
                     <li><strong>CUI:</strong> 44202206</li>
                     <li><strong>Nr. Reg. Com.:</strong> J04/832/2021</li>
                     <li><strong>Email:</strong> officeautototalplus@gmail.com</li>
