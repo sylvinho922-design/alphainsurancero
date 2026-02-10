@@ -81,7 +81,7 @@ export default function About() {
               <div className="mt-8 p-6 bg-secondary/50 rounded-xl">
                 <div className="grid grid-cols-2 gap-6">
                   <div>
-                    <div className="text-3xl font-heading font-bold text-accent">500+</div>
+                    <div className="text-3xl font-heading font-bold text-accent">50000+</div>
                     <div className="text-sm text-muted-foreground">Clienți Activi</div>
                   </div>
                   <div>
