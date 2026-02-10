@@ -153,7 +153,8 @@ const handler = async (req: Request): Promise<Response> => {
     if (data.attachments && data.attachments.length > 0) {
       emailPayload.attachments = data.attachments.map(att => ({
         filename: att.filename,
-        content: att.content, // base64 string
+        content: att.content,
+        content_type: att.filename.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg',
       }));
     }
 
