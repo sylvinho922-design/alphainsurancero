@@ -4,41 +4,46 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import Layout from '@/components/layout/Layout';
 import officeImage from '@/assets/office-atmosphere.jpg';
-
-const values = [
-  {
-    icon: Shield,
-    title: 'Încredere',
-    description: 'Construim relații de lungă durată bazate pe onestitate și transparență.',
-  },
-  {
-    icon: Target,
-    title: 'Profesionalism',
-    description: 'Echipa noastră de experți oferă consultanță de înaltă calitate.',
-  },
-  {
-    icon: Users,
-    title: 'Orientare către Client',
-    description: 'Punem nevoile clienților pe primul loc în tot ceea ce facem.',
-  },
-  {
-    icon: Award,
-    title: 'Excelență',
-    description: 'Ne străduim să oferim cele mai bune servicii din industrie.',
-  },
-];
-
-const milestones = [
-  { year: '2021', title: 'Înființare', description: 'Alpha Insurance SRL a fost fondată în Onești, Bacău.' },
-  { year: '2022', title: 'Creștere', description: 'Am depășit 200 de clienți mulțumiți.' },
-  { year: '2023', title: 'Extindere', description: 'Am lansat servicii noi de asistență rutieră.' },
-  { year: '2024', title: 'Inovație', description: 'Platforma online pentru oferte rapide.' },
-  { year: '2025', title: 'Dosare de Daună', description: 'Am lansat serviciul de gestionare dosare de daună cu mașină la schimb.' },
-];
-
+const values = [{
+  icon: Shield,
+  title: 'Încredere',
+  description: 'Construim relații de lungă durată bazate pe onestitate și transparență.'
+}, {
+  icon: Target,
+  title: 'Profesionalism',
+  description: 'Echipa noastră de experți oferă consultanță de înaltă calitate.'
+}, {
+  icon: Users,
+  title: 'Orientare către Client',
+  description: 'Punem nevoile clienților pe primul loc în tot ceea ce facem.'
+}, {
+  icon: Award,
+  title: 'Excelență',
+  description: 'Ne străduim să oferim cele mai bune servicii din industrie.'
+}];
+const milestones = [{
+  year: '2021',
+  title: 'Înființare',
+  description: 'Alpha Insurance SRL a fost fondată în Onești, Bacău.'
+}, {
+  year: '2022',
+  title: 'Creștere',
+  description: 'Am depășit 200 de clienți mulțumiți.'
+}, {
+  year: '2023',
+  title: 'Extindere',
+  description: 'Am lansat servicii noi de asistență rutieră.'
+}, {
+  year: '2024',
+  title: 'Inovație',
+  description: 'Platforma online pentru oferte rapide.'
+}, {
+  year: '2025',
+  title: 'Dosare de Daună',
+  description: 'Am lansat serviciul de gestionare dosare de daună cu mașină la schimb.'
+}];
 export default function About() {
-  return (
-    <Layout>
+  return <Layout>
       {/* Hero Section */}
       <section className="gradient-hero section-padding">
         <div className="container-wide">
@@ -46,9 +51,7 @@ export default function About() {
             <h1 className="text-4xl md:text-5xl font-heading font-bold text-primary-foreground mb-6">
               Despre Alpha Insurance
             </h1>
-            <p className="text-xl text-primary-foreground/80">
-              Din 2021, suntem partenerul de încredere pentru asigurări auto al comunității din Onești și nu numai.
-            </p>
+            <p className="text-xl text-primary-foreground/80">Din 2009, suntem partenerul de încredere pentru asigurări auto al comunității din Onești și nu numai.</p>
           </div>
         </div>
       </section>
@@ -93,11 +96,7 @@ export default function About() {
             </div>
 
             <div className="relative">
-              <img 
-                src={officeImage} 
-                alt="Birou modern de asigurări Alpha Insurance" 
-                className="rounded-2xl shadow-elevated w-full"
-              />
+              <img src={officeImage} alt="Birou modern de asigurări Alpha Insurance" className="rounded-2xl shadow-elevated w-full" />
             </div>
           </div>
         </div>
@@ -116,12 +115,9 @@ export default function About() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {values.map((value, index) => (
-              <Card 
-                key={value.title}
-                className="border-border hover:shadow-card transition-shadow text-center animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
+            {values.map((value, index) => <Card key={value.title} className="border-border hover:shadow-card transition-shadow text-center animate-fade-in" style={{
+            animationDelay: `${index * 0.1}s`
+          }}>
                 <CardContent className="p-6">
                   <div className="w-14 h-14 rounded-xl gradient-accent flex items-center justify-center mx-auto mb-4">
                     <value.icon className="h-7 w-7 text-accent-foreground" />
@@ -133,8 +129,7 @@ export default function About() {
                     {value.description}
                   </p>
                 </CardContent>
-              </Card>
-            ))}
+              </Card>)}
           </div>
         </div>
       </section>
@@ -155,14 +150,9 @@ export default function About() {
             <div className="relative">
               <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-border" />
               
-              {milestones.map((milestone, index) => (
-                <div 
-                  key={milestone.year}
-                  className={`relative flex items-center gap-6 mb-8 animate-fade-in ${
-                    index % 2 === 0 ? 'md:flex-row-reverse' : ''
-                  }`}
-                  style={{ animationDelay: `${index * 0.15}s` }}
-                >
+              {milestones.map((milestone, index) => <div key={milestone.year} className={`relative flex items-center gap-6 mb-8 animate-fade-in ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`} style={{
+              animationDelay: `${index * 0.15}s`
+            }}>
                   <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full gradient-accent flex items-center justify-center z-10">
                     <CheckCircle className="h-4 w-4 text-accent-foreground" />
                   </div>
@@ -182,8 +172,7 @@ export default function About() {
                       </CardContent>
                     </Card>
                   </div>
-                </div>
-              ))}
+                </div>)}
             </div>
           </div>
         </div>
@@ -198,11 +187,7 @@ export default function About() {
           <p className="text-xl text-primary-foreground/80 mb-8 max-w-2xl mx-auto">
             Contactează-ne astăzi și hai să construim împreună un viitor sigur pentru tine și vehiculul tău.
           </p>
-          <Button 
-            asChild 
-            size="lg" 
-            className="gradient-gold text-primary font-semibold px-8 shadow-elevated"
-          >
+          <Button asChild size="lg" className="gradient-gold text-primary font-semibold px-8 shadow-elevated">
             <Link to="/contact">
               Contactează-ne
               <ChevronRight className="ml-2 h-5 w-5" />
@@ -210,6 +195,5 @@ export default function About() {
           </Button>
         </div>
       </section>
-    </Layout>
-  );
+    </Layout>;
 }
