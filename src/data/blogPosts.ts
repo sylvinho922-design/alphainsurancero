@@ -310,7 +310,7 @@ Contactează Alpha Insurance pentru o Carte Verde la cel mai bun preț!
   {
     id: 6,
     slug: 'cum-reduci-costul-asigurarii',
-    title: 'Cum Poți Reduce Costul Asigurării Auto în 2024',
+    title: 'Cum Poți Reduce Costul Asigurării Auto în 2026',
     excerpt: 'Strategii și sfaturi practice pentru a obține cele mai bune prețuri la asigurarea auto fără a compromite acoperirea.',
     content: `
 ## Strategii dovedite pentru economii la asigurare
