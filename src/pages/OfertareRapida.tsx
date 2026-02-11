@@ -116,6 +116,7 @@ export default function OfertareRapida() {
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [gdprAccepted, setGdprAccepted] = useState(false);
   const [refCode] = useState(() => generateRefCode());
 
@@ -142,18 +143,30 @@ export default function OfertareRapida() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!talon.file || !buletin.file) return;
+
+    // GDPR is validation only; do not let it interfere with file collection.
+    if (!gdprAccepted) {
+      setSubmitError('Te rugăm să bifezi acordul pentru prelucrarea datelor înainte de trimitere.');
+      return;
+    }
+
+    if (!talon.file || !buletin.file) {
+      setSubmitError('Te rugăm să fotografiezi atât talonul, cât și buletinul înainte de trimitere.');
+      return;
+    }
 
     setSubmitting(true);
+    setSubmitError(null);
+
     try {
-      // Convert images to base64 for email attachments
+      // Convert images to base64 for email attachments (Resend expects raw base64, without data URL prefix)
       const [talonB64, buletinB64] = await Promise.all([
         compressImage(talon.file),
         compressImage(buletin.file),
       ]);
 
-      // Send via edge function (email with attachments)
-      const { error } = await supabase.functions.invoke('send-lead', {
+      // Send via backend function (email with attachments)
+      const { data, error } = await supabase.functions.invoke('send-lead', {
         body: {
           type: 'rca-foto',
           refCode,
@@ -168,16 +181,23 @@ export default function OfertareRapida() {
 
       if (error) throw error;
 
+      const ok = typeof data === 'object' && data !== null && 'success' in data ? (data as any).success === true : true;
+      if (!ok) {
+        const msg = typeof data === 'object' && data !== null && 'error' in data ? String((data as any).error) : 'Trimiterea a eșuat.';
+        throw new Error(msg);
+      }
+
       setSubmitted(true);
 
       // Open WhatsApp with matching reference code
       const msg = encodeURIComponent(
-        `Salut! Tocmai am trimis documentele scanate pentru oferta RCA.\n\nCod referință: ${refCode}\nNume: ${name}\nTelefon: ${phone}`
+        `Salut! Tocmai am trimis documentele scanate pentru oferta RCA.\n\nCod referință: ${refCode}\nNume: ${name}\nTelefon: ${phone}`,
       );
       window.open(`${WHATSAPP_BASE}?text=${msg}`, '_blank');
     } catch (err) {
       if (import.meta.env.DEV) console.error('Submit error:', err);
-      alert('A apărut o eroare. Vă rugăm încercați din nou.');
+      const msg = err instanceof Error ? err.message : 'A apărut o eroare necunoscută.';
+      setSubmitError(`Trimiterea nu a reușit: ${msg}`);
     } finally {
       setSubmitting(false);
     }
@@ -300,6 +320,11 @@ export default function OfertareRapida() {
                         </Link>.
                       </label>
                     </div>
+
+                    {submitError && (
+                      <p className="text-sm text-destructive">{submitError}</p>
+                    )}
+
                     <Button
                       type="submit"
                       size="lg"
