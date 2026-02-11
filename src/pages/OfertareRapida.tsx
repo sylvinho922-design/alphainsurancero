@@ -19,22 +19,79 @@ interface DocState {
   step: ScanStep;
 }
 
+function blobToBase64(blob: Blob): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const result = reader.result;
+      if (typeof result !== 'string') {
+        reject(new Error('Nu am putut converti imaginea în Base64.'));
+        return;
+      }
+      const commaIdx = result.indexOf(',');
+      resolve(commaIdx >= 0 ? result.slice(commaIdx + 1) : result);
+    };
+    reader.onerror = () => reject(reader.error ?? new Error('FileReader error'));
+    reader.readAsDataURL(blob);
+  });
+}
+
+function approxBase64Bytes(base64: string): number {
+  // bytes ≈ (len * 3/4) - padding
+  const padding = base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0;
+  return Math.max(0, Math.floor((base64.length * 3) / 4) - padding);
+}
+
 function compressImage(file: File, maxWidth = 1200, quality = 0.7): Promise<string> {
   return new Promise((resolve, reject) => {
     const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const ratio = Math.min(maxWidth / img.width, 1);
-      canvas.width = img.width * ratio;
-      canvas.height = img.height * ratio;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return reject(new Error('Canvas not supported'));
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL('image/jpeg', quality);
-      resolve(dataUrl.split(',')[1]);
+    const objectUrl = URL.createObjectURL(file);
+
+    img.onload = async () => {
+      try {
+        const canvas = document.createElement('canvas');
+        const ratio = Math.min(maxWidth / img.width, 1);
+        canvas.width = Math.max(1, Math.round(img.width * ratio));
+        canvas.height = Math.max(1, Math.round(img.height * ratio));
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Canvas not supported');
+
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        canvas.toBlob(
+          async (blob) => {
+            try {
+              if (!blob) throw new Error('Nu am putut genera fișierul JPEG.');
+              const base64 = await blobToBase64(blob);
+
+              // Guardrail: prevenim atașamente corupte/„goale” (ex. ~1KB)
+              const bytes = approxBase64Bytes(base64);
+              if (bytes < 20 * 1024) {
+                throw new Error('Imaginea procesată este prea mică (probabil coruptă). Te rugăm refă fotografia.');
+              }
+
+              resolve(base64);
+            } catch (e) {
+              reject(e);
+            }
+          },
+          'image/jpeg',
+          quality,
+        );
+      } catch (e) {
+        reject(e);
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
     };
-    img.onerror = reject;
-    img.src = URL.createObjectURL(file);
+
+    img.onerror = (e) => {
+      URL.revokeObjectURL(objectUrl);
+      reject(e);
+    };
+
+    img.src = objectUrl;
   });
 }
 
