@@ -137,11 +137,21 @@ Furnizarea de informații incorecte poate duce la:
 
 ## 3. Ignorarea clasei Bonus-Malus
 
-Clasa Bonus-Malus poate reduce semnificativ prețul RCA. Mulți șoferi:
-- Nu știu în ce clasă se află
-- Nu solicită transferul clasei la schimbarea asigurătorului
+Sistemul Bonus-Malus este metoda prin care asigurătorii din România (și din multe alte țări) ajustează prețul poliței tale RCA în funcție de istoricul tău de condus. Pe scurt: dacă ești un șofer cuminte, primești o reducere (Bonus); dacă provoci accidente, plătești mai mult (Malus).
 
-**Sfat:** Verifică clasa ta Bonus-Malus și asigură-te că este corect aplicată.
+### Cum funcționează clasele?
+
+Sistemul este împărțit în clase, plecând de la o bază neutră numită B0 (clasa de pornire pentru un șofer nou).
+
+**Bonus (B1 - B8):** Există 8 niveluri de bonus. Fiecare an fără accidente provocate de tine îți aduce o reducere. La nivelul maxim (B8), poți obține o reducere de 50% din prețul poliței.
+
+**Malus (M1 - M8):** Există 8 niveluri de penalizare. Dacă provoci un accident, ești „taxat" prin urcarea în clasele de malus. La nivelul maxim (M8), prețul asigurării se poate dubla (100% penalizare).
+
+### Regulile de aur ale sistemului
+
+- **Fără accidente:** Dacă într-un an (perioada de referință) nu ai produs daune, urci o clasă de bonus.
+- **Cu accidente:** Dacă produci un accident, ești penalizat cu două clase (de exemplu, de la B4 cazi la B2). Dacă produci mai multe accidente într-un an, penalizarea se cumulează.
+- **Cui se aplică?** Bonus-malus este legat de CNP-ul proprietarului (sau CUI, în cazul firmelor). Chiar dacă schimbi mașina, istoricul tău de condus se transferă la noua achiziție.
 
 ## 4. Neadăugarea clauzelor suplimentare utile
 
