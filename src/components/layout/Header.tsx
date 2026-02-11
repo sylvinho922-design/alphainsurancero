@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, Mail, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import SearchBar from '@/components/SearchBar';
 
 const navigation = [{
   name: 'Acasă',
@@ -73,6 +74,7 @@ export default function Header() {
 
           {/* CTA Button */}
           <div className="hidden lg:flex items-center gap-4">
+            <SearchBar />
             <Button asChild className="gradient-accent shadow-lg hover:shadow-xl transition-shadow">
               <Link to="/contact">Solicită Ofertă</Link>
             </Button>
@@ -88,6 +90,9 @@ export default function Header() {
         {/* Mobile menu */}
         {mobileMenuOpen && <div className="lg:hidden pb-4 animate-fade-in">
             <div className="flex flex-col gap-1">
+              <div className="mb-2">
+                <SearchBar />
+              </div>
               {navigation.map(item => <Link key={item.name} to={item.href} className={cn("px-4 py-3 text-sm font-medium rounded-lg transition-colors", location.pathname === item.href ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-secondary")} onClick={() => setMobileMenuOpen(false)}>
                   {item.name}
                 </Link>)}
