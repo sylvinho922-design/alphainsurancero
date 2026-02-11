@@ -21,7 +21,7 @@ const contactInfo = [{
 }, {
   icon: Mail,
   title: 'Email',
-  details: ['officeautototalplus@gmail.com', 'officeautototalplus@gmail.com'],
+  details: ['officeautototalplus@gmail.com'],
   action: 'mailto:officeautototalplus@gmail.com'
 }, {
   icon: MapPin,
