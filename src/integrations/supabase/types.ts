@@ -56,6 +56,69 @@ export type Database = {
         }
         Relationships: []
       }
+      leads: {
+        Row: {
+          admin_notes: string | null
+          assigned_to: string | null
+          attachment_count: number
+          created_at: string
+          email: string | null
+          has_attachments: boolean
+          id: string
+          message: string | null
+          name: string
+          phone: string
+          preferred_date: string | null
+          preferred_time: string | null
+          ref_code: string
+          service: string | null
+          source: string
+          status: string
+          type: string
+          updated_at: string
+        }
+        Insert: {
+          admin_notes?: string | null
+          assigned_to?: string | null
+          attachment_count?: number
+          created_at?: string
+          email?: string | null
+          has_attachments?: boolean
+          id?: string
+          message?: string | null
+          name: string
+          phone: string
+          preferred_date?: string | null
+          preferred_time?: string | null
+          ref_code: string
+          service?: string | null
+          source?: string
+          status?: string
+          type: string
+          updated_at?: string
+        }
+        Update: {
+          admin_notes?: string | null
+          assigned_to?: string | null
+          attachment_count?: number
+          created_at?: string
+          email?: string | null
+          has_attachments?: boolean
+          id?: string
+          message?: string | null
+          name?: string
+          phone?: string
+          preferred_date?: string | null
+          preferred_time?: string | null
+          ref_code?: string
+          service?: string | null
+          source?: string
+          status?: string
+          type?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       rate_limits: {
         Row: {
           created_at: string

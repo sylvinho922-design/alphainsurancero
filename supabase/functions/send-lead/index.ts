@@ -1,6 +1,9 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
+const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -23,7 +26,6 @@ interface LeadRequest {
   preferredDate?: string;
   preferredTime?: string;
   message?: string;
-  // Base64 encoded images for RCA foto
   attachments?: { filename: string; content: string }[];
 }
 
@@ -110,12 +112,33 @@ const handler = async (req: Request): Promise<Response> => {
       );
     }
 
-    // Validate name/phone length
     if (data.name.length < 2 || data.name.length > 100) {
       return new Response(
         JSON.stringify({ success: false, error: "Numele trebuie să aibă între 2 și 100 caractere." }),
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
+    }
+
+    // Save lead to database
+    const supabaseAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const { error: dbError } = await supabaseAdmin.from('leads').insert({
+      ref_code: data.refCode,
+      type: data.type,
+      source: 'web',
+      name: data.name,
+      phone: data.phone,
+      email: data.email || null,
+      service: data.service || null,
+      preferred_date: data.preferredDate || null,
+      preferred_time: data.preferredTime || null,
+      message: data.message || null,
+      has_attachments: !!(data.attachments && data.attachments.length > 0),
+      attachment_count: data.attachments?.length || 0,
+    });
+
+    if (dbError) {
+      console.error("DB insert error:", dbError);
+      // Don't fail the whole request if DB insert fails - email is more important
     }
 
     let subject = '';
@@ -132,7 +155,7 @@ const handler = async (req: Request): Promise<Response> => {
         break;
       case 'daune':
         subject = `[${data.refCode}] Dosar Daună — ${escapeHtml(data.name)}`;
-        html = buildContactHtml(data); // reuse contact template
+        html = buildContactHtml(data);
         break;
       default:
         return new Response(
@@ -141,7 +164,6 @@ const handler = async (req: Request): Promise<Response> => {
         );
     }
 
-    // Build Resend payload
     const emailPayload: Record<string, unknown> = {
       from: "Alpha Insurance <office@asiguratot.ro>",
       to: ["officeautototalplus@gmail.com"],
@@ -149,7 +171,6 @@ const handler = async (req: Request): Promise<Response> => {
       html,
     };
 
-    // Add attachments if present (base64 encoded images)
     if (data.attachments && data.attachments.length > 0) {
       emailPayload.attachments = data.attachments.map(att => ({
         filename: att.filename,
