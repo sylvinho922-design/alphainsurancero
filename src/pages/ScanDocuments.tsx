@@ -127,26 +127,26 @@ export default function ScanDocuments() {
   return (
     <Layout>
       <section className="section-padding bg-background">
-        <div className="container-wide max-w-2xl">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-heading font-bold text-foreground mb-2">
+        <div className="container-wide max-w-2xl px-4 sm:px-6">
+          <div className="text-left mb-8">
+            <h1 className="text-2xl sm:text-3xl font-heading font-bold text-foreground mb-2">
               Scanează Documentele
             </h1>
-            <p className="text-muted-foreground">
+            <p className="text-muted-foreground text-sm sm:text-base">
               Fotografiază sau încarcă documentele necesare pentru oferta RCA.
             </p>
           </div>
 
           {/* Contact info */}
           <Card className="border-border mb-6">
-            <CardContent className="p-6 space-y-4">
+            <CardContent className="p-4 sm:p-6 space-y-4">
               <div>
-                <Label htmlFor="name">Nume complet *</Label>
-                <Input id="name" value={name} onChange={e => setName(e.target.value)} placeholder="Ex: Ion Popescu" maxLength={100} />
+                <Label htmlFor="name" className="text-sm font-medium">Nume complet *</Label>
+                <Input id="name" value={name} onChange={e => setName(e.target.value)} placeholder="Ex: Ion Popescu" maxLength={100} className="h-12 text-base" />
               </div>
               <div>
-                <Label htmlFor="phone">Telefon *</Label>
-                <Input id="phone" value={phone} onChange={e => setPhone(e.target.value)} placeholder="07XX XXX XXX" maxLength={20} />
+                <Label htmlFor="phone" className="text-sm font-medium">Telefon *</Label>
+                <Input id="phone" value={phone} onChange={e => setPhone(e.target.value)} placeholder="07XX XXX XXX" maxLength={20} className="h-12 text-base" />
               </div>
             </CardContent>
           </Card>
@@ -155,25 +155,38 @@ export default function ScanDocuments() {
           <div className="space-y-4 mb-6">
             {docs.map((doc, index) => (
               <Card key={doc.key} className="border-border">
-                <CardHeader className="pb-2">
+                <CardHeader className="pb-2 px-4 sm:px-6">
                   <CardTitle className="text-base font-heading flex items-center gap-2">
-                    <FileCheck className="h-5 w-5 text-accent" />
-                    {doc.label}
+                    <FileCheck className="h-5 w-5 text-accent flex-shrink-0" />
+                    <span className="text-left">{doc.label}</span>
                     {doc.required && <span className="text-destructive text-sm">*</span>}
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="pb-4">
+                <CardContent className="pb-4 px-4 sm:px-6">
                   {doc.preview ? (
-                    <div className="relative">
-                      <img src={doc.preview} alt={doc.label} className="w-full max-h-48 object-contain rounded-lg border border-border" />
-                      <Button
-                        variant="destructive"
-                        size="icon"
-                        className="absolute top-2 right-2 h-8 w-8"
-                        onClick={() => removeFile(index)}
-                      >
-                        <X className="h-4 w-4" />
-                      </Button>
+                    <div className="space-y-3">
+                      <img src={doc.preview} alt={doc.label} className="w-full max-h-52 object-contain rounded-lg border border-border bg-muted/30" />
+                      <div className="flex gap-2">
+                        <Button
+                          variant="outline"
+                          className="flex-1 h-12 text-sm"
+                          onClick={() => {
+                            removeFile(index);
+                            setTimeout(() => fileRefs.current[index]?.click(), 100);
+                          }}
+                        >
+                          <Camera className="h-4 w-4 mr-2" />
+                          Înlocuiește
+                        </Button>
+                        <Button
+                          variant="destructive"
+                          className="h-12 px-4"
+                          onClick={() => removeFile(index)}
+                        >
+                          <X className="h-4 w-4 mr-1" />
+                          Șterge
+                        </Button>
+                      </div>
                     </div>
                   ) : (
                     <div className="flex gap-2">
@@ -187,15 +200,15 @@ export default function ScanDocuments() {
                       />
                       <Button
                         variant="outline"
-                        className="flex-1"
+                        className="flex-1 h-14 text-sm sm:text-base"
                         onClick={() => fileRefs.current[index]?.click()}
                       >
-                        <Camera className="h-4 w-4 mr-2" />
+                        <Camera className="h-5 w-5 mr-2" />
                         Fotografiază
                       </Button>
                       <Button
                         variant="outline"
-                        className="flex-1"
+                        className="flex-1 h-14 text-sm sm:text-base"
                         onClick={() => {
                           const input = document.createElement('input');
                           input.type = 'file';
@@ -204,7 +217,7 @@ export default function ScanDocuments() {
                           input.click();
                         }}
                       >
-                        <Upload className="h-4 w-4 mr-2" />
+                        <Upload className="h-5 w-5 mr-2" />
                         Încarcă
                       </Button>
                     </div>
@@ -226,6 +239,7 @@ export default function ScanDocuments() {
                       id="confirm"
                       checked={confirmed}
                       onCheckedChange={(v) => setConfirmed(v === true)}
+                      className="mt-0.5 h-5 w-5"
                     />
                     <Label htmlFor="confirm" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
                       Confirm că datele introduse sunt corecte și sunt proprietarul vehiculului sau am acordul acestuia pentru solicitarea ofertei.
@@ -238,7 +252,7 @@ export default function ScanDocuments() {
 
           {/* Submit */}
           <Button
-            className="w-full gradient-accent shadow-elevated text-lg py-6"
+            className="w-full gradient-accent shadow-elevated text-lg py-7 h-auto"
             disabled={!canSubmit}
             onClick={handleSubmit}
           >
