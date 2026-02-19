@@ -18,6 +18,7 @@ import CookiePolicy from "./pages/CookiePolicy";
 import OfertareRapida from "./pages/OfertareRapida";
 import AdminLogin from "./pages/admin/Login";
 import Dashboard from "./pages/admin/Dashboard";
+import ScanDocuments from "./pages/ScanDocuments";
 
 const queryClient = new QueryClient();
 
@@ -40,6 +41,7 @@ const App = () => (
           <Route path="/termeni" element={<TermsAndConditions />} />
           <Route path="/confidentialitate" element={<PrivacyPolicy />} />
           <Route path="/cookies" element={<CookiePolicy />} />
+          <Route path="/client-area/scan-docs" element={<ScanDocuments />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<Dashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
