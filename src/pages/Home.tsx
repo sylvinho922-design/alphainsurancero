@@ -5,6 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Layout from '@/components/layout/Layout';
 import WhatsAppCTA, { MobileStickyWhatsApp } from '@/components/WhatsAppCTA';
+import QRContactCard from '@/components/QRContactCard';
 import heroImage from '@/assets/hero-insurance.jpg';
 import rcaImage from '@/assets/rca-insurance.jpg';
 import cascoImage from '@/assets/casco-insurance.jpg';
@@ -369,6 +370,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* QR Contact Card */}
+      <QRContactCard />
 
       {/* CTA Section */}
       <section className="section-padding gradient-hero">
