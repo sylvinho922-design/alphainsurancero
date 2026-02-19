@@ -42,6 +42,7 @@ const App = () => (
           <Route path="/confidentialitate" element={<PrivacyPolicy />} />
           <Route path="/cookies" element={<CookiePolicy />} />
           <Route path="/client-area/scan-docs" element={<ScanDocuments />} />
+          <Route path="/scan-acte" element={<ScanDocuments />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<Dashboard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
