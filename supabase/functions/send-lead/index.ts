@@ -88,6 +88,10 @@ function buildRcaFotoHtml(data: LeadRequest): string {
   <div class="content">
     <div class="field"><div class="label">Nume</div><div class="value">${escapeHtml(data.name)}</div></div>
     <div class="field"><div class="label">Telefon</div><div class="value"><a href="tel:${escapeHtml(data.phone)}">${escapeHtml(data.phone)}</a></div></div>
+    ${data.cnp ? `<div class="field"><div class="label">CNP</div><div class="value">${escapeHtml(data.cnp)}</div></div>` : ''}
+    ${data.plateNumber ? `<div class="field"><div class="label">Nr. Înmatriculare</div><div class="value">${escapeHtml(data.plateNumber)}</div></div>` : ''}
+    ${data.vin ? `<div class="field"><div class="label">Serie Șasiu (VIN)</div><div class="value">${escapeHtml(data.vin)}</div></div>` : ''}
+    ${data.fileHash ? `<div class="field"><div class="label">Hash Documente (SHA-256)</div><div class="value" style="font-size:11px;word-break:break-all;">${escapeHtml(data.fileHash)}</div></div>` : ''}
     <div class="highlight">
       <strong>📎 Documente atașate:</strong> Talonul și buletinul sunt incluse ca atașamente la acest email.
     </div>
@@ -162,7 +166,7 @@ const handler = async (req: Request): Promise<Response> => {
         html = buildContactHtml(data);
         break;
       case 'rca-foto':
-        subject = `[${data.refCode}] Ofertare Rapidă RCA — ${escapeHtml(data.name)}`;
+        subject = `[CERERE NOUA RCA] - ${escapeHtml(data.name)} - ${data.plateNumber ? escapeHtml(data.plateNumber) : 'Nr. nedisponibil'} (${data.refCode})`;
         html = buildRcaFotoHtml(data);
         break;
       case 'daune':
@@ -178,7 +182,7 @@ const handler = async (req: Request): Promise<Response> => {
 
     const emailPayload: Record<string, unknown> = {
       from: "Alpha Insurance <office@asiguratot.ro>",
-      to: ["officeautototalplus@gmail.com"],
+      to: ["officeautototalplus@gmail.com", "asigurator.ro@gmail.com"],
       subject,
       html,
     };

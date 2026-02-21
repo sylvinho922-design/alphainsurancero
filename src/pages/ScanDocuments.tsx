@@ -191,9 +191,9 @@ export default function ScanDocuments() {
 
       // WhatsApp notification
       const waMsg = encodeURIComponent(
-        `Bună! Am trimis documentele prin site. Cod referință: ${code}. Nume: ${verifiedName.trim()}`
+        `Bună ziua, am trimis documentele prin site-ul asigurator.ro (Token: ${code}). Aștept oferta pentru mașina ${verifiedPlate.trim() || 'N/A'}.`
       );
-      window.open(`https://wa.me/40755365650?text=${waMsg}`, '_blank');
+      window.open(`https://wa.me/40744900850?text=${waMsg}`, '_blank');
 
       // Auto-redirect to Google Review after 3s
       setTimeout(() => {
