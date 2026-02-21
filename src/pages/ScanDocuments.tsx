@@ -86,6 +86,7 @@ export default function ScanDocuments() {
   const [confirmTerms, setConfirmTerms] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [refCode, setRefCode] = useState('');
+  const [showConsentAlert, setShowConsentAlert] = useState(false);
 
   const isOcrRunning = docs.some(d => d.ocrLoading);
   const uploadedDocs = docs.filter(d => d.file && d.preview);
@@ -346,18 +347,25 @@ export default function ScanDocuments() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Checkbox id="confirmTerms" checked={confirmTerms} onCheckedChange={(v) => setConfirmTerms(v === true)} className="mt-0.5 h-5 w-5" />
+                  <Checkbox id="confirmTerms" checked={confirmTerms} onCheckedChange={(v) => { setConfirmTerms(v === true); setShowConsentAlert(false); }} className="mt-0.5 h-5 w-5" />
                   <Label htmlFor="confirmTerms" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
                     Confirm că am citit și accept <a href="/termeni" target="_blank" className="text-accent underline">Termenii și Condițiile</a>.
                   </Label>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Checkbox id="confirmOwner" checked={confirmOwner} onCheckedChange={(v) => setConfirmOwner(v === true)} className="mt-0.5 h-5 w-5" />
+                  <Checkbox id="confirmOwner" checked={confirmOwner} onCheckedChange={(v) => { setConfirmOwner(v === true); setShowConsentAlert(false); }} className="mt-0.5 h-5 w-5" />
                   <Label htmlFor="confirmOwner" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
-                    Declar pe propria răspundere că sunt proprietarul vehiculului sau am acordul acestuia.
+                    Confirm că sunt proprietarul vehiculului {verifiedPlate.trim() ? <strong className="text-foreground">{verifiedPlate.trim()}</strong> : ''} și datele sunt corecte.
                   </Label>
                 </div>
+
+                {showConsentAlert && (
+                  <div className="bg-destructive/10 border border-destructive/30 rounded-lg p-3 flex items-center gap-2">
+                    <AlertTriangle className="h-4 w-4 text-destructive flex-shrink-0" />
+                    <p className="text-sm text-destructive font-medium">Trebuie să confirmați calitatea de proprietar pentru a continua.</p>
+                  </div>
+                )}
               </CardContent>
             </Card>
 
@@ -367,7 +375,17 @@ export default function ScanDocuments() {
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Înapoi
               </Button>
-              <Button className="flex-1 gradient-accent shadow-elevated text-lg h-14" disabled={!canSubmit} onClick={handleSubmit}>
+              <Button
+                className="flex-1 gradient-accent shadow-elevated text-lg h-14"
+                disabled={submitting}
+                onClick={() => {
+                  if (!canSubmit) {
+                    setShowConsentAlert(true);
+                    return;
+                  }
+                  handleSubmit();
+                }}
+              >
                 {submitting ? (
                   <>
                     <Loader2 className="h-5 w-5 animate-spin mr-2" />
