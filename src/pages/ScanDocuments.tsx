@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
-import { Camera, Upload, FileCheck, AlertTriangle, Loader2, CheckCircle2, X, ScanSearch, ArrowRight, ArrowLeft, Edit3 } from 'lucide-react';
+import { Camera, Upload, FileCheck, AlertTriangle, Loader2, CheckCircle2, X, ScanSearch, ArrowRight, ArrowLeft, Edit3, Plus, ImageIcon } from 'lucide-react';
 import { createWorker } from 'tesseract.js';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -22,6 +22,8 @@ interface DocSlot {
   ocrText: string | null;
   ocrLoading: boolean;
 }
+
+let extraDocCounter = 0;
 
 async function computeSHA256(base64: string): Promise<string> {
   const raw = atob(base64);
@@ -60,18 +62,19 @@ function extractName(text: string): string {
 
 type Step = 'scan' | 'verify' | 'done';
 
+const DEFAULT_DOCS: DocSlot[] = [
+  { key: 'buletin', label: 'Buletin / Carte de Identitate', required: true, file: null, preview: null, ocrText: null, ocrLoading: false },
+  { key: 'talon', label: 'Talon de Înmatriculare', required: true, file: null, preview: null, ocrText: null, ocrLoading: false },
+  { key: 'permis', label: 'Permis de Conducere (opțional)', required: false, file: null, preview: null, ocrText: null, ocrLoading: false },
+  { key: 'contract', label: 'Contract Vânzare-Cumpărare (opțional)', required: false, file: null, preview: null, ocrText: null, ocrLoading: false },
+];
+
 export default function ScanDocuments() {
   const { toast } = useToast();
   const [step, setStep] = useState<Step>('scan');
 
-  // Step 1 – contact + docs
   const [phone, setPhone] = useState('');
-  const [docs, setDocs] = useState<DocSlot[]>([
-    { key: 'buletin', label: 'Buletin / Carte de Identitate', required: true, file: null, preview: null, ocrText: null, ocrLoading: false },
-    { key: 'talon', label: 'Talon de Înmatriculare', required: true, file: null, preview: null, ocrText: null, ocrLoading: false },
-    { key: 'permis', label: 'Permis de Conducere (opțional)', required: false, file: null, preview: null, ocrText: null, ocrLoading: false },
-    { key: 'contract', label: 'Contract Vânzare-Cumpărare (opțional)', required: false, file: null, preview: null, ocrText: null, ocrLoading: false },
-  ]);
+  const [docs, setDocs] = useState<DocSlot[]>(() => DEFAULT_DOCS.map(d => ({ ...d })));
   const fileRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   // Step 2 – editable verified fields
@@ -85,6 +88,7 @@ export default function ScanDocuments() {
   const [refCode, setRefCode] = useState('');
 
   const isOcrRunning = docs.some(d => d.ocrLoading);
+  const uploadedDocs = docs.filter(d => d.file && d.preview);
 
   const runOCR = useCallback(async (imageData: string, docKey: string, index: number) => {
     setDocs(prev => prev.map((d, i) => i === index ? { ...d, ocrLoading: true } : d));
@@ -95,25 +99,23 @@ export default function ScanDocuments() {
 
       setDocs(prev => prev.map((d, i) => i === index ? { ...d, ocrText: text, ocrLoading: false } : d));
 
-      // Pre-fill verified fields from OCR
-      if (docKey === 'buletin') {
-        const cnp = extractCNP(text);
-        const nm = extractName(text);
-        if (cnp) setVerifiedCNP(prev => prev || cnp);
-        if (nm) setVerifiedName(prev => prev || nm);
-      } else if (docKey === 'talon') {
-        const plate = extractPlateNumber(text);
-        const vin = extractVIN(text);
-        if (plate) setVerifiedPlate(prev => prev || plate);
-        if (vin) setVerifiedVIN(prev => prev || vin);
-      }
+      // Append-only: fill empty fields, don't overwrite
+      const cnp = extractCNP(text);
+      const nm = extractName(text);
+      const plate = extractPlateNumber(text);
+      const vin = extractVIN(text);
 
-      toast({ title: 'OCR finalizat', description: `Datele din ${docKey === 'buletin' ? 'buletin' : 'talon'} au fost procesate.` });
+      if (cnp) setVerifiedCNP(prev => prev || cnp);
+      if (nm) setVerifiedName(prev => prev || nm);
+      if (plate) setVerifiedPlate(prev => prev || plate);
+      if (vin) setVerifiedVIN(prev => prev || vin);
+
+      toast({ title: 'OCR finalizat', description: `Datele din „${docs[index]?.label || docKey}" au fost procesate.` });
     } catch {
       setDocs(prev => prev.map((d, i) => i === index ? { ...d, ocrLoading: false } : d));
       toast({ title: 'OCR nereușit', description: 'Nu am putut extrage datele. Le poți completa manual.', variant: 'destructive' });
     }
-  }, [toast]);
+  }, [toast, docs]);
 
   const handleFileChange = (index: number, file: File | null) => {
     if (!file) return;
@@ -123,10 +125,8 @@ export default function ScanDocuments() {
       setDocs(prev => prev.map((d, i) =>
         i === index ? { ...d, file, preview: dataUrl, ocrText: null } : d
       ));
-      const docKey = docs[index].key;
-      if (docKey === 'buletin' || docKey === 'talon') {
-        runOCR(dataUrl, docKey, index);
-      }
+      // Run OCR on all documents (not just buletin/talon) to extract any available data
+      runOCR(dataUrl, docs[index].key, index);
     };
     reader.readAsDataURL(file);
   };
@@ -137,13 +137,26 @@ export default function ScanDocuments() {
     ));
   };
 
+  const addExtraDocSlot = () => {
+    extraDocCounter++;
+    const newSlot: DocSlot = {
+      key: `extra-${extraDocCounter}`,
+      label: `Document suplimentar #${extraDocCounter}`,
+      required: false,
+      file: null,
+      preview: null,
+      ocrText: null,
+      ocrLoading: false,
+    };
+    setDocs(prev => [...prev, newSlot]);
+  };
+
   const allRequiredUploaded = docs.every(d => !d.required || d.file);
   const canProceed = phone.trim().length >= 9 && allRequiredUploaded && !isOcrRunning;
   const canSubmit = verifiedName.trim().length >= 2 && confirmOwner && confirmTerms && !submitting;
 
   const goToVerify = () => {
     if (!canProceed) return;
-    // If name not extracted, leave blank for manual input
     setStep('verify');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -281,48 +294,20 @@ export default function ScanDocuments() {
               <CardContent className="space-y-4">
                 <div>
                   <Label htmlFor="vName" className="text-sm font-medium">Nume complet *</Label>
-                  <Input
-                    id="vName"
-                    value={verifiedName}
-                    onChange={e => setVerifiedName(e.target.value)}
-                    placeholder="Ex: Ion Popescu"
-                    maxLength={100}
-                    className="h-12 text-base"
-                  />
+                  <Input id="vName" value={verifiedName} onChange={e => setVerifiedName(e.target.value)} placeholder="Ex: Ion Popescu" maxLength={100} className="h-12 text-base" />
                   {!verifiedName && <p className="text-xs text-warning mt-1">Completează manual dacă OCR nu a detectat numele.</p>}
                 </div>
                 <div>
                   <Label htmlFor="vCNP" className="text-sm font-medium">CNP (Cod Numeric Personal)</Label>
-                  <Input
-                    id="vCNP"
-                    value={verifiedCNP}
-                    onChange={e => setVerifiedCNP(e.target.value)}
-                    placeholder="1234567890123"
-                    maxLength={13}
-                    className="h-12 text-base font-mono tracking-wider"
-                  />
+                  <Input id="vCNP" value={verifiedCNP} onChange={e => setVerifiedCNP(e.target.value)} placeholder="1234567890123" maxLength={13} className="h-12 text-base font-mono tracking-wider" />
                 </div>
                 <div>
                   <Label htmlFor="vPlate" className="text-sm font-medium">Număr de Înmatriculare</Label>
-                  <Input
-                    id="vPlate"
-                    value={verifiedPlate}
-                    onChange={e => setVerifiedPlate(e.target.value)}
-                    placeholder="B 123 ABC"
-                    maxLength={12}
-                    className="h-12 text-base font-mono tracking-wider uppercase"
-                  />
+                  <Input id="vPlate" value={verifiedPlate} onChange={e => setVerifiedPlate(e.target.value)} placeholder="B 123 ABC" maxLength={12} className="h-12 text-base font-mono tracking-wider uppercase" />
                 </div>
                 <div>
                   <Label htmlFor="vVIN" className="text-sm font-medium">Serie Șasiu (VIN)</Label>
-                  <Input
-                    id="vVIN"
-                    value={verifiedVIN}
-                    onChange={e => setVerifiedVIN(e.target.value)}
-                    placeholder="WVWZZZ3CZWE123456"
-                    maxLength={17}
-                    className="h-12 text-base font-mono tracking-wider uppercase"
-                  />
+                  <Input id="vVIN" value={verifiedVIN} onChange={e => setVerifiedVIN(e.target.value)} placeholder="WVWZZZ3CZWE123456" maxLength={17} className="h-12 text-base font-mono tracking-wider uppercase" />
                 </div>
                 <div>
                   <Label className="text-sm font-medium text-muted-foreground">Telefon</Label>
@@ -331,15 +316,21 @@ export default function ScanDocuments() {
               </CardContent>
             </Card>
 
-            {/* Uploaded docs summary */}
+            {/* Uploaded docs thumbnail gallery */}
             <Card className="border-border mb-6">
               <CardContent className="p-4">
-                <p className="text-sm font-semibold text-foreground mb-2">Documente atașate:</p>
-                <div className="space-y-1">
-                  {docs.filter(d => d.file).map(d => (
-                    <div key={d.key} className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <CheckCircle2 className="h-4 w-4 text-success flex-shrink-0" />
-                      {d.label}
+                <p className="text-sm font-semibold text-foreground mb-3">Documente atașate ({uploadedDocs.length}):</p>
+                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                  {uploadedDocs.map(d => (
+                    <div key={d.key} className="relative group">
+                      <img
+                        src={d.preview!}
+                        alt={d.label}
+                        className="w-full aspect-[3/4] object-cover rounded-lg border border-border"
+                      />
+                      <div className="absolute inset-0 bg-foreground/60 opacity-0 group-hover:opacity-100 transition-opacity rounded-lg flex items-center justify-center">
+                        <p className="text-xs text-white text-center px-1 font-medium">{d.label}</p>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -355,24 +346,14 @@ export default function ScanDocuments() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Checkbox
-                    id="confirmTerms"
-                    checked={confirmTerms}
-                    onCheckedChange={(v) => setConfirmTerms(v === true)}
-                    className="mt-0.5 h-5 w-5"
-                  />
+                  <Checkbox id="confirmTerms" checked={confirmTerms} onCheckedChange={(v) => setConfirmTerms(v === true)} className="mt-0.5 h-5 w-5" />
                   <Label htmlFor="confirmTerms" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
                     Confirm că am citit și accept <a href="/termeni" target="_blank" className="text-accent underline">Termenii și Condițiile</a>.
                   </Label>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Checkbox
-                    id="confirmOwner"
-                    checked={confirmOwner}
-                    onCheckedChange={(v) => setConfirmOwner(v === true)}
-                    className="mt-0.5 h-5 w-5"
-                  />
+                  <Checkbox id="confirmOwner" checked={confirmOwner} onCheckedChange={(v) => setConfirmOwner(v === true)} className="mt-0.5 h-5 w-5" />
                   <Label htmlFor="confirmOwner" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
                     Declar pe propria răspundere că sunt proprietarul vehiculului sau am acordul acestuia.
                   </Label>
@@ -382,19 +363,11 @@ export default function ScanDocuments() {
 
             {/* Action buttons */}
             <div className="flex gap-3">
-              <Button
-                variant="outline"
-                className="h-14 px-6"
-                onClick={() => { setStep('scan'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-              >
+              <Button variant="outline" className="h-14 px-6" onClick={() => { setStep('scan'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
                 <ArrowLeft className="h-4 w-4 mr-2" />
                 Înapoi
               </Button>
-              <Button
-                className="flex-1 gradient-accent shadow-elevated text-lg h-14"
-                disabled={!canSubmit}
-                onClick={handleSubmit}
-              >
+              <Button className="flex-1 gradient-accent shadow-elevated text-lg h-14" disabled={!canSubmit} onClick={handleSubmit}>
                 {submitting ? (
                   <>
                     <Loader2 className="h-5 w-5 animate-spin mr-2" />
@@ -444,7 +417,7 @@ export default function ScanDocuments() {
           </Card>
 
           {/* Document slots */}
-          <div className="space-y-4 mb-6">
+          <div className="space-y-4 mb-4">
             {docs.map((doc, index) => (
               <Card key={doc.key} className="border-border">
                 <CardHeader className="pb-2 px-4 sm:px-6">
@@ -486,11 +459,7 @@ export default function ScanDocuments() {
                           <Camera className="h-4 w-4 mr-2" />
                           Înlocuiește
                         </Button>
-                        <Button
-                          variant="destructive"
-                          className="h-12 px-4"
-                          onClick={() => removeFile(index)}
-                        >
+                        <Button variant="destructive" className="h-12 px-4" onClick={() => removeFile(index)}>
                           <X className="h-4 w-4 mr-1" />
                           Șterge
                         </Button>
@@ -506,11 +475,7 @@ export default function ScanDocuments() {
                         ref={el => { fileRefs.current[index] = el; }}
                         onChange={e => handleFileChange(index, e.target.files?.[0] || null)}
                       />
-                      <Button
-                        variant="outline"
-                        className="flex-1 h-14 text-sm sm:text-base"
-                        onClick={() => fileRefs.current[index]?.click()}
-                      >
+                      <Button variant="outline" className="flex-1 h-14 text-sm sm:text-base" onClick={() => fileRefs.current[index]?.click()}>
                         <Camera className="h-5 w-5 mr-2" />
                         Fotografiază
                       </Button>
@@ -534,6 +499,49 @@ export default function ScanDocuments() {
               </Card>
             ))}
           </div>
+
+          {/* Add extra document button */}
+          <Button
+            variant="outline"
+            className="w-full h-12 mb-6 border-dashed border-2 text-muted-foreground hover:text-foreground"
+            onClick={addExtraDocSlot}
+          >
+            <Plus className="h-5 w-5 mr-2" />
+            Scanează încă un document
+          </Button>
+
+          {/* Thumbnail gallery of uploaded docs */}
+          {uploadedDocs.length > 0 && (
+            <Card className="border-border mb-6">
+              <CardContent className="p-4">
+                <p className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+                  <ImageIcon className="h-4 w-4 text-accent" />
+                  Documente încărcate ({uploadedDocs.length})
+                </p>
+                <div className="flex gap-2 overflow-x-auto pb-2">
+                  {uploadedDocs.map(d => (
+                    <div key={d.key} className="relative flex-shrink-0 w-20 h-24">
+                      <img
+                        src={d.preview!}
+                        alt={d.label}
+                        className="w-full h-full object-cover rounded-lg border border-border"
+                      />
+                      {d.ocrLoading && (
+                        <div className="absolute inset-0 bg-background/70 rounded-lg flex items-center justify-center">
+                          <Loader2 className="h-5 w-5 animate-spin text-accent" />
+                        </div>
+                      )}
+                      {d.ocrText && !d.ocrLoading && (
+                        <div className="absolute top-1 right-1">
+                          <CheckCircle2 className="h-4 w-4 text-success bg-background rounded-full" />
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Proceed to verify */}
           <Button
