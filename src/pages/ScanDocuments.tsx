@@ -211,7 +211,7 @@ export default function ScanDocuments() {
 
       setRefCode(code);
       setStep('done');
-      toast({ title: 'Trimis cu succes!', description: `Codul tău: ${code}` });
+      toast({ title: 'Trimis cu succes!', description: `Date trimise către ambele adrese de email! Cod: ${code}` });
 
       // WhatsApp – direct navigation for primary number
       const waMsg = encodeURIComponent(
@@ -366,7 +366,7 @@ export default function ScanDocuments() {
                 <div className="flex items-start gap-3">
                   <Checkbox id="confirmOwner" checked={confirmOwner} onCheckedChange={(v) => { setConfirmOwner(v === true); setShowConsentAlert(false); }} className="mt-0.5 h-5 w-5" />
                   <Label htmlFor="confirmOwner" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
-                    Confirm că sunt proprietarul vehiculului {verifiedPlate.trim() ? <strong className="text-foreground">{verifiedPlate.trim()}</strong> : ''} și datele sunt corecte.
+                    Confirm sub sancțiunea legii că sunt proprietarul vehiculului {verifiedPlate.trim() ? <strong className="text-foreground">{verifiedPlate.trim()}</strong> : ''} și datele scanate sunt corecte.
                   </Label>
                 </div>
 
@@ -404,7 +404,7 @@ export default function ScanDocuments() {
                 ) : (
                   <>
                     <FileCheck className="h-5 w-5 mr-2" />
-                    Trimite Datele
+                    Trimite Datele (Email + WhatsApp)
                   </>
                 )}
               </Button>
