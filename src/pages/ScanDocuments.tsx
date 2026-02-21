@@ -163,6 +163,16 @@ export default function ScanDocuments() {
   };
 
   const handleSubmit = async () => {
+    // Hard consent gate
+    if (!confirmOwner || !confirmTerms) {
+      setShowConsentAlert(true);
+      toast({
+        title: 'Eroare',
+        description: 'Trebuie să confirmați calitatea de proprietar pentru a trimite documentele.',
+        variant: 'destructive',
+      });
+      return;
+    }
     if (!canSubmit) return;
     setSubmitting(true);
 
@@ -203,16 +213,16 @@ export default function ScanDocuments() {
       setStep('done');
       toast({ title: 'Trimis cu succes!', description: `Codul tău: ${code}` });
 
-      // WhatsApp notification
+      // WhatsApp – direct navigation for primary number
       const waMsg = encodeURIComponent(
         `Bună ziua, am trimis documentele prin site-ul asigurator.ro (Token: ${code}). Aștept oferta pentru mașina ${verifiedPlate.trim() || 'N/A'}.`
       );
-      window.open(`https://wa.me/40744900850?text=${waMsg}`, '_blank');
+      window.location.href = `https://wa.me/40744900850?text=${waMsg}`;
 
-      // Auto-redirect to Google Review after 3s
+      // Auto-redirect to Google Review after 5s
       setTimeout(() => {
         window.open(GOOGLE_REVIEW_URL, '_blank');
-      }, 3000);
+      }, 5000);
     } catch {
       toast({ title: 'Eroare', description: 'Nu am putut trimite documentele. Încercați din nou.', variant: 'destructive' });
     } finally {
