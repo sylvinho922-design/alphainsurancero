@@ -61,13 +61,17 @@ export type Database = {
           admin_notes: string | null
           assigned_to: string | null
           attachment_count: number
+          cnp: string | null
           created_at: string
           email: string | null
+          file_hash: string | null
           has_attachments: boolean
           id: string
+          ip_address: string | null
           message: string | null
           name: string
           phone: string
+          plate_number: string | null
           preferred_date: string | null
           preferred_time: string | null
           ref_code: string
@@ -76,18 +80,24 @@ export type Database = {
           status: string
           type: string
           updated_at: string
+          user_agent: string | null
+          vin: string | null
         }
         Insert: {
           admin_notes?: string | null
           assigned_to?: string | null
           attachment_count?: number
+          cnp?: string | null
           created_at?: string
           email?: string | null
+          file_hash?: string | null
           has_attachments?: boolean
           id?: string
+          ip_address?: string | null
           message?: string | null
           name: string
           phone: string
+          plate_number?: string | null
           preferred_date?: string | null
           preferred_time?: string | null
           ref_code: string
@@ -96,18 +106,24 @@ export type Database = {
           status?: string
           type: string
           updated_at?: string
+          user_agent?: string | null
+          vin?: string | null
         }
         Update: {
           admin_notes?: string | null
           assigned_to?: string | null
           attachment_count?: number
+          cnp?: string | null
           created_at?: string
           email?: string | null
+          file_hash?: string | null
           has_attachments?: boolean
           id?: string
+          ip_address?: string | null
           message?: string | null
           name?: string
           phone?: string
+          plate_number?: string | null
           preferred_date?: string | null
           preferred_time?: string | null
           ref_code?: string
@@ -116,6 +132,8 @@ export type Database = {
           status?: string
           type?: string
           updated_at?: string
+          user_agent?: string | null
+          vin?: string | null
         }
         Relationships: []
       }

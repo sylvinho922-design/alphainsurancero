@@ -27,6 +27,10 @@ interface LeadRequest {
   preferredTime?: string;
   message?: string;
   attachments?: { filename: string; content: string }[];
+  cnp?: string;
+  vin?: string;
+  plateNumber?: string;
+  fileHash?: string;
 }
 
 function buildContactHtml(data: LeadRequest): string {
@@ -121,6 +125,9 @@ const handler = async (req: Request): Promise<Response> => {
 
     // Save lead to database
     const supabaseAdmin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+    const userAgent = req.headers.get('user-agent') || null;
+    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('cf-connecting-ip') || null;
+
     const { error: dbError } = await supabaseAdmin.from('leads').insert({
       ref_code: data.refCode,
       type: data.type,
@@ -134,11 +141,16 @@ const handler = async (req: Request): Promise<Response> => {
       message: data.message || null,
       has_attachments: !!(data.attachments && data.attachments.length > 0),
       attachment_count: data.attachments?.length || 0,
+      cnp: data.cnp || null,
+      vin: data.vin || null,
+      plate_number: data.plateNumber || null,
+      file_hash: data.fileHash || null,
+      user_agent: userAgent,
+      ip_address: ip,
     });
 
     if (dbError) {
       console.error("DB insert error:", dbError);
-      // Don't fail the whole request if DB insert fails - email is more important
     }
 
     let subject = '';
