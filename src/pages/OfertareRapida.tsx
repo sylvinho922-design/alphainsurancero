@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
-import { ScanLine, FileText, CreditCard, CheckCircle2, Camera, Send, Shield, Loader2, FileSignature } from 'lucide-react';
+import { ScanLine, FileText, CreditCard, CheckCircle2, Camera, Send, Shield, Loader2, FileSignature, X, RefreshCw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -100,17 +100,20 @@ function ScannerCard({
   icon: Icon,
   doc,
   onCapture,
+  onRemove,
 }: {
   label: string;
   icon: typeof FileText;
   doc: DocState;
   onCapture: (file: File) => void;
+  onRemove?: () => void;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) onCapture(file);
+    if (e.target) e.target.value = '';
   };
 
   return (
@@ -130,6 +133,30 @@ function ScannerCard({
                   <CheckCircle2 className="h-5 w-5 text-success" />
                   <span className="text-sm font-medium text-foreground">Scanat cu succes</span>
                 </div>
+              </div>
+            )}
+            {/* Action buttons overlay */}
+            {doc.step === 'done' && (
+              <div className="absolute bottom-2 left-2 right-2 flex gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="flex-1 bg-card/90 backdrop-blur-sm hover:bg-card text-xs h-9"
+                  onClick={() => inputRef.current?.click()}
+                >
+                  <RefreshCw className="h-3.5 w-3.5 mr-1" />
+                  Înlocuiește
+                </Button>
+                {onRemove && (
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    className="h-9 px-3"
+                    onClick={onRemove}
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </Button>
+                )}
               </div>
             )}
           </div>
@@ -189,6 +216,10 @@ export default function OfertareRapida() {
   const handleTalon = (file: File) => runScan(file, setTalon);
   const handleBuletin = (file: File) => runScan(file, setBuletin);
   const handleContract = (file: File) => runScan(file, setContract);
+
+  const resetDoc = (setter: typeof setTalon) => {
+    setter({ file: null, preview: null, step: 'upload' });
+  };
 
   const bothDone = talon.step === 'done' && buletin.step === 'done';
 
@@ -298,14 +329,14 @@ export default function OfertareRapida() {
                 <span className="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-xs font-bold">1</span>
                 Fă poză Talon
               </p>
-              <ScannerCard label="Certificat de Înmatriculare" icon={FileText} doc={talon} onCapture={handleTalon} />
+              <ScannerCard label="Certificat de Înmatriculare" icon={FileText} doc={talon} onCapture={handleTalon} onRemove={() => resetDoc(setTalon)} />
             </div>
             <div>
               <p className="text-sm font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-xs font-bold">2</span>
                 Fă poză Buletin
               </p>
-              <ScannerCard label="Carte de Identitate" icon={CreditCard} doc={buletin} onCapture={handleBuletin} />
+              <ScannerCard label="Carte de Identitate" icon={CreditCard} doc={buletin} onCapture={handleBuletin} onRemove={() => resetDoc(setBuletin)} />
             </div>
           </div>
 
@@ -316,7 +347,7 @@ export default function OfertareRapida() {
               Contract Vânzare-Cumpărare
               <span className="text-xs font-normal text-muted-foreground">(opțional)</span>
             </p>
-            <ScannerCard label="Contract Vânzare-Cumpărare" icon={FileSignature} doc={contract} onCapture={handleContract} />
+            <ScannerCard label="Contract Vânzare-Cumpărare" icon={FileSignature} doc={contract} onCapture={handleContract} onRemove={() => resetDoc(setContract)} />
           </div>
 
           {/* Extract button */}
