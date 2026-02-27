@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
-import { ScanLine, FileText, CreditCard, CheckCircle2, Camera, Send, Shield, Loader2 } from 'lucide-react';
+import { ScanLine, FileText, CreditCard, CheckCircle2, Camera, Send, Shield, Loader2, FileSignature } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -167,6 +167,7 @@ function ScannerCard({
 export default function OfertareRapida() {
   const [talon, setTalon] = useState<DocState>({ file: null, preview: null, step: 'upload' });
   const [buletin, setBuletin] = useState<DocState>({ file: null, preview: null, step: 'upload' });
+  const [contract, setContract] = useState<DocState>({ file: null, preview: null, step: 'upload' });
   const [showForm, setShowForm] = useState(false);
   const [extracting, setExtracting] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -187,6 +188,7 @@ export default function OfertareRapida() {
 
   const handleTalon = (file: File) => runScan(file, setTalon);
   const handleBuletin = (file: File) => runScan(file, setBuletin);
+  const handleContract = (file: File) => runScan(file, setContract);
 
   const bothDone = talon.step === 'done' && buletin.step === 'done';
 
@@ -217,10 +219,24 @@ export default function OfertareRapida() {
 
     try {
       // Convert images to base64 for email attachments (Resend expects raw base64, without data URL prefix)
-      const [talonB64, buletinB64] = await Promise.all([
+      const compressionPromises = [
         compressImage(talon.file),
         compressImage(buletin.file),
-      ]);
+      ];
+      if (contract.file) {
+        compressionPromises.push(compressImage(contract.file));
+      }
+      const compressedImages = await Promise.all(compressionPromises);
+      const [talonB64, buletinB64] = compressedImages;
+      const contractB64 = compressedImages[2] || null;
+
+      const attachments = [
+        { filename: `talon-${refCode}.jpg`, content: talonB64 },
+        { filename: `buletin-${refCode}.jpg`, content: buletinB64 },
+      ];
+      if (contractB64) {
+        attachments.push({ filename: `contract-vc-${refCode}.jpg`, content: contractB64 });
+      }
 
       // Send via backend function (email with attachments)
       const { data, error } = await supabase.functions.invoke('send-lead', {
@@ -229,10 +245,7 @@ export default function OfertareRapida() {
           refCode,
           name,
           phone,
-          attachments: [
-            { filename: `talon-${refCode}.jpg`, content: talonB64 },
-            { filename: `buletin-${refCode}.jpg`, content: buletinB64 },
-          ],
+          attachments,
         },
       });
 
@@ -279,7 +292,7 @@ export default function OfertareRapida() {
           </div>
 
           {/* Scanner Cards */}
-          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-8">
+          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-4">
             <div>
               <p className="text-sm font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-xs font-bold">1</span>
@@ -294,6 +307,16 @@ export default function OfertareRapida() {
               </p>
               <ScannerCard label="Carte de Identitate" icon={CreditCard} doc={buletin} onCapture={handleBuletin} />
             </div>
+          </div>
+
+          {/* Optional Contract slot */}
+          <div className="max-w-md mx-auto mb-8">
+            <p className="text-sm font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
+              <span className="w-6 h-6 rounded-full bg-muted text-muted-foreground flex items-center justify-center text-xs font-bold">3</span>
+              Contract Vânzare-Cumpărare
+              <span className="text-xs font-normal text-muted-foreground">(opțional)</span>
+            </p>
+            <ScannerCard label="Contract Vânzare-Cumpărare" icon={FileSignature} doc={contract} onCapture={handleContract} />
           </div>
 
           {/* Extract button */}
