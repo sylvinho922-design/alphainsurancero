@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
-import { Camera, Upload, FileCheck, AlertTriangle, Loader2, CheckCircle2, X, ScanSearch, ArrowRight, ArrowLeft, Edit3, Plus, ImageIcon } from 'lucide-react';
+import { Camera, Upload, FileCheck, AlertTriangle, Loader2, CheckCircle2, X, ScanSearch, ArrowRight, ArrowLeft, Edit3, Plus, ImageIcon, Shield } from 'lucide-react';
 import { createWorker } from 'tesseract.js';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -83,6 +83,7 @@ export default function ScanDocuments() {
   const [verifiedPlate, setVerifiedPlate] = useState('');
   const [verifiedVIN, setVerifiedVIN] = useState('');
   const [confirmOwner, setConfirmOwner] = useState(false);
+  const [ownerConfirmedScan, setOwnerConfirmedScan] = useState(false);
   const [confirmTerms, setConfirmTerms] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [refCode, setRefCode] = useState('');
@@ -444,8 +445,52 @@ export default function ScanDocuments() {
             </CardContent>
           </Card>
 
+          {/* Owner confirmation checkbox - mandatory before scanning */}
+          <Card className="border-warning/50 bg-warning/5 mb-6">
+            <CardContent className="p-4">
+              <div className="flex items-start gap-3">
+                <Checkbox
+                  id="owner-confirm-scan"
+                  checked={ownerConfirmedScan}
+                  onCheckedChange={(checked) => setOwnerConfirmedScan(checked === true)}
+                  className="mt-0.5 h-5 w-5"
+                />
+                <label htmlFor="owner-confirm-scan" className="text-sm text-foreground leading-relaxed cursor-pointer">
+                  <strong>Confirm sub sancțiunea legii că sunt proprietarul autovehiculului</strong> și datele din documentele pe care le voi scana sunt corecte și îmi aparțin.
+                </label>
+              </div>
+              {!ownerConfirmedScan && (
+                <p className="text-xs text-muted-foreground mt-2 ml-8">
+                  ⚠️ Trebuie să bifezi această confirmare pentru a putea scana documentele.
+                </p>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Trust & Security badges */}
+          <div className="mb-6">
+            <div className="flex flex-wrap items-center justify-center gap-3 text-xs text-muted-foreground">
+              <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-muted/50 border border-border">
+                <Shield className="h-4 w-4 text-accent" />
+                <span>Date criptate SSL</span>
+              </div>
+              <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-muted/50 border border-border">
+                <Shield className="h-4 w-4 text-accent" />
+                <span>Autorizat ASF</span>
+              </div>
+              <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-muted/50 border border-border">
+                <Shield className="h-4 w-4 text-accent" />
+                <span>Conform ANPC</span>
+              </div>
+              <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-muted/50 border border-border">
+                <Shield className="h-4 w-4 text-accent" />
+                <span>GDPR Compliant</span>
+              </div>
+            </div>
+          </div>
+
           {/* Document slots */}
-          <div className="space-y-4 mb-4">
+          <div className={`space-y-4 mb-4 transition-opacity ${!ownerConfirmedScan ? 'opacity-40 pointer-events-none' : ''}`}>
             {docs.map((doc, index) => (
               <Card key={doc.key} className="border-border">
                 <CardHeader className="pb-2 px-4 sm:px-6">
@@ -533,6 +578,7 @@ export default function ScanDocuments() {
             variant="outline"
             className="w-full h-12 mb-6 border-dashed border-2 text-muted-foreground hover:text-foreground"
             onClick={addExtraDocSlot}
+            disabled={!ownerConfirmedScan}
           >
             <Plus className="h-5 w-5 mr-2" />
             Scanează încă un document
