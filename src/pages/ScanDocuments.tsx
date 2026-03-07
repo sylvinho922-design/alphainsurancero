@@ -578,6 +578,7 @@ export default function ScanDocuments() {
             variant="outline"
             className="w-full h-12 mb-6 border-dashed border-2 text-muted-foreground hover:text-foreground"
             onClick={addExtraDocSlot}
+            disabled={!ownerConfirmedScan}
           >
             <Plus className="h-5 w-5 mr-2" />
             Scanează încă un document
