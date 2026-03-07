@@ -203,6 +203,7 @@ export default function OfertareRapida() {
   const [phone, setPhone] = useState('');
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [gdprAccepted, setGdprAccepted] = useState(false);
+  const [ownerConfirmed, setOwnerConfirmed] = useState(false);
   const [refCode] = useState(() => generateRefCode());
 
   const runScan = useCallback((file: File, setter: typeof setTalon) => {
@@ -322,8 +323,52 @@ export default function OfertareRapida() {
             </p>
           </div>
 
-          {/* Scanner Cards */}
-          <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-4">
+          {/* Owner confirmation checkbox - mandatory before scanning */}
+          <Card className="border-warning/50 bg-warning/5 max-w-2xl mx-auto mb-6">
+            <CardContent className="p-4">
+              <div className="flex items-start gap-3">
+                <Checkbox
+                  id="owner-confirm"
+                  checked={ownerConfirmed}
+                  onCheckedChange={(checked) => setOwnerConfirmed(checked === true)}
+                  className="mt-0.5 h-5 w-5"
+                />
+                <label htmlFor="owner-confirm" className="text-sm text-foreground leading-relaxed cursor-pointer">
+                  <strong>Confirm sub sancțiunea legii că sunt proprietarul autovehiculului</strong> și datele din documentele pe care le voi scana sunt corecte și îmi aparțin.
+                </label>
+              </div>
+              {!ownerConfirmed && (
+                <p className="text-xs text-muted-foreground mt-2 ml-8">
+                  ⚠️ Trebuie să bifezi această confirmare pentru a putea scana documentele.
+                </p>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Trust & Security badges */}
+          <div className="max-w-2xl mx-auto mb-6">
+            <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
+              <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-muted/50 border border-border">
+                <Shield className="h-4 w-4 text-accent" />
+                <span>Date criptate SSL</span>
+              </div>
+              <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-muted/50 border border-border">
+                <Shield className="h-4 w-4 text-accent" />
+                <span>Autorizat ASF</span>
+              </div>
+              <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-muted/50 border border-border">
+                <Shield className="h-4 w-4 text-accent" />
+                <span>Conform ANPC</span>
+              </div>
+              <div className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-muted/50 border border-border">
+                <Shield className="h-4 w-4 text-accent" />
+                <span>GDPR Compliant</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Scanner Cards - disabled until owner confirmed */}
+          <div className={`grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto mb-4 transition-opacity ${!ownerConfirmed ? 'opacity-40 pointer-events-none' : ''}`}>
             <div>
               <p className="text-sm font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
                 <span className="w-6 h-6 rounded-full bg-accent text-accent-foreground flex items-center justify-center text-xs font-bold">1</span>
@@ -341,7 +386,7 @@ export default function OfertareRapida() {
           </div>
 
           {/* Optional Contract slot */}
-          <div className="max-w-md mx-auto mb-8">
+          <div className={`max-w-md mx-auto mb-8 transition-opacity ${!ownerConfirmed ? 'opacity-40 pointer-events-none' : ''}`}>
             <p className="text-sm font-heading font-semibold text-foreground mb-2 flex items-center gap-2">
               <span className="w-6 h-6 rounded-full bg-muted text-muted-foreground flex items-center justify-center text-xs font-bold">3</span>
               Contract Vânzare-Cumpărare
