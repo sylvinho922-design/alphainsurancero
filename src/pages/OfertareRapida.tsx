@@ -345,6 +345,14 @@ export default function OfertareRapida() {
             </CardContent>
           </Card>
 
+          {/* Transilvania Broker Partner */}
+          <div className="max-w-2xl mx-auto mb-4">
+            <div className="flex items-center justify-center gap-3 px-5 py-3 rounded-xl bg-accent/10 border-2 border-accent/30">
+              <Shield className="h-6 w-6 text-accent flex-shrink-0" />
+              <span className="text-sm font-heading font-bold text-foreground">Partener autorizat Transilvania Broker</span>
+            </div>
+          </div>
+
           {/* Trust & Security badges */}
           <div className="max-w-2xl mx-auto mb-6">
             <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
