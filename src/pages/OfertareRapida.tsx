@@ -334,7 +334,7 @@ export default function OfertareRapida() {
                   className="mt-0.5 h-5 w-5"
                 />
                 <label htmlFor="owner-confirm" className="text-sm text-foreground leading-relaxed cursor-pointer">
-                  <strong>Confirm sub sancțiunea legii că sunt proprietarul autovehiculului</strong> și datele din documentele pe care le voi scana sunt corecte și îmi aparțin.
+                  <strong>Confirm că sunt proprietarul autovehiculului</strong> și datele din documentele pe care le voi scana sunt corecte și îmi aparțin.
                 </label>
               </div>
               {!ownerConfirmed && (

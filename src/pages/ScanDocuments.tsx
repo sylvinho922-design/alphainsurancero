@@ -367,7 +367,7 @@ export default function ScanDocuments() {
                 <div className="flex items-start gap-3">
                   <Checkbox id="confirmOwner" checked={confirmOwner} onCheckedChange={(v) => { setConfirmOwner(v === true); setShowConsentAlert(false); }} className="mt-0.5 h-5 w-5" />
                   <Label htmlFor="confirmOwner" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
-                    Confirm sub sancțiunea legii că sunt proprietarul vehiculului {verifiedPlate.trim() ? <strong className="text-foreground">{verifiedPlate.trim()}</strong> : ''} și datele scanate sunt corecte.
+                    Confirm că sunt proprietarul vehiculului {verifiedPlate.trim() ? <strong className="text-foreground">{verifiedPlate.trim()}</strong> : ''} și datele scanate sunt corecte.
                   </Label>
                 </div>
 
