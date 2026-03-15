@@ -367,7 +367,7 @@ export default function ScanDocuments() {
                 <div className="flex items-start gap-3">
                   <Checkbox id="confirmOwner" checked={confirmOwner} onCheckedChange={(v) => { setConfirmOwner(v === true); setShowConsentAlert(false); }} className="mt-0.5 h-5 w-5" />
                   <Label htmlFor="confirmOwner" className="text-sm text-muted-foreground leading-relaxed cursor-pointer">
-                    Confirm sub sancțiunea legii că sunt proprietarul vehiculului {verifiedPlate.trim() ? <strong className="text-foreground">{verifiedPlate.trim()}</strong> : ''} și datele scanate sunt corecte.
+                    Confirm că sunt proprietarul vehiculului {verifiedPlate.trim() ? <strong className="text-foreground">{verifiedPlate.trim()}</strong> : ''} și datele scanate sunt corecte.
                   </Label>
                 </div>
 
@@ -456,7 +456,7 @@ export default function ScanDocuments() {
                   className="mt-0.5 h-5 w-5"
                 />
                 <label htmlFor="owner-confirm-scan" className="text-sm text-foreground leading-relaxed cursor-pointer">
-                  <strong>Confirm sub sancțiunea legii că sunt proprietarul autovehiculului</strong> și datele din documentele pe care le voi scana sunt corecte și îmi aparțin.
+                  <strong>Confirm că sunt proprietarul autovehiculului</strong> și datele din documentele pe care le voi scana sunt corecte și îmi aparțin.
                 </label>
               </div>
               {!ownerConfirmedScan && (
@@ -466,6 +466,14 @@ export default function ScanDocuments() {
               )}
             </CardContent>
           </Card>
+
+          {/* Transilvania Broker Partner */}
+          <div className="mb-4">
+            <div className="flex items-center justify-center gap-3 px-5 py-3 rounded-xl bg-accent/10 border-2 border-accent/30">
+              <Shield className="h-6 w-6 text-accent flex-shrink-0" />
+              <span className="text-sm font-heading font-bold text-foreground">Partener autorizat Transilvania Broker</span>
+            </div>
+          </div>
 
           {/* Trust & Security badges */}
           <div className="mb-6">

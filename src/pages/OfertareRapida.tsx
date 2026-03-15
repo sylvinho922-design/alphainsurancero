@@ -334,7 +334,7 @@ export default function OfertareRapida() {
                   className="mt-0.5 h-5 w-5"
                 />
                 <label htmlFor="owner-confirm" className="text-sm text-foreground leading-relaxed cursor-pointer">
-                  <strong>Confirm sub sancțiunea legii că sunt proprietarul autovehiculului</strong> și datele din documentele pe care le voi scana sunt corecte și îmi aparțin.
+                  <strong>Confirm că sunt proprietarul autovehiculului</strong> și datele din documentele pe care le voi scana sunt corecte și îmi aparțin.
                 </label>
               </div>
               {!ownerConfirmed && (
@@ -344,6 +344,14 @@ export default function OfertareRapida() {
               )}
             </CardContent>
           </Card>
+
+          {/* Transilvania Broker Partner */}
+          <div className="max-w-2xl mx-auto mb-4">
+            <div className="flex items-center justify-center gap-3 px-5 py-3 rounded-xl bg-accent/10 border-2 border-accent/30">
+              <Shield className="h-6 w-6 text-accent flex-shrink-0" />
+              <span className="text-sm font-heading font-bold text-foreground">Partener autorizat Transilvania Broker</span>
+            </div>
+          </div>
 
           {/* Trust & Security badges */}
           <div className="max-w-2xl mx-auto mb-6">
